@@ -6,7 +6,7 @@ subject: 'Special Thing #140 / Matching Donations to Second Harvest!'
 publish_date: '2020-03-23T23:00:00Z'
 slug: special-thing-140-matching-donations-to-second
 description: ''
-image: https://www.thingelstad.com/uploads/2020/273055aabe.jpg
+image: https://files.thingelstad.com/weekly-thing/140-special/images/b51963954c29.jpg
 absolute_url: https://buttondown.com/weekly-thing/archive/special-thing-140-matching-donations-to-second/
 domains:
 - www.2harvest.org
@@ -22,8 +22,8 @@ links:
   heading_context: null
   section: null
 - text: Lucky the Dog
-  url: https://www.thingelstad.com/uploads/2020/273055aabe.jpg
-  domain: www.thingelstad.com
+  url: https://files.thingelstad.com/weekly-thing/140-special/images/b51963954c29.jpg
+  domain: files.thingelstad.com
   heading_context: null
   section: null
 word_count: 333
