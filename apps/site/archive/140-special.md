@@ -65,7 +65,7 @@ But, we can do much more. We can provide **another 85,140 meals for people in ne
 
 As a treat for all of you great folks, here is a picture of our new family dog. His name is Lucky. We just got him this weekend. He is also making a donation to Second Harvest for the match!
 
-![Lucky the Dog](https://www.thingelstad.com/uploads/2020/273055aabe.jpg)
+![Lucky the Dog](https://files.thingelstad.com/weekly-thing/140-special/images/b51963954c29.jpg)
 
 **[Thank you for donating to Second Harvest!](https://www.2harvest.org)**
 
