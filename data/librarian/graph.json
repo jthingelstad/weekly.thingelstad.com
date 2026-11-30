@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "data/librarian/corpus.json",
-  "generated_at": "2026-11-26T21:47:45.052314Z",
+  "generated_at": "2026-11-30T01:08:22.644601Z",
   "extraction_model": "heuristic",
   "issue_count": 356,
   "issues": {
@@ -58,7 +58,7 @@
       "similar_issues": [
         {
           "number": "2",
-          "score": 0.7874
+          "score": 0.787
         },
         {
           "number": "6",
@@ -66,7 +66,7 @@
         },
         {
           "number": "52",
-          "score": 0.7447
+          "score": 0.7437
         },
         {
           "number": "3",
@@ -77,8 +77,8 @@
           "score": 0.7243
         },
         {
-          "number": "105",
-          "score": 0.7195
+          "number": "27",
+          "score": 0.7193
         }
       ]
     },
@@ -132,7 +132,7 @@
       "similar_issues": [
         {
           "number": "1",
-          "score": 0.7874
+          "score": 0.787
         },
         {
           "number": "3",
@@ -140,19 +140,19 @@
         },
         {
           "number": "27",
-          "score": 0.766
+          "score": 0.7661
         },
         {
           "number": "52",
-          "score": 0.7561
+          "score": 0.7563
         },
         {
           "number": "39",
-          "score": 0.7483
+          "score": 0.7488
         },
         {
           "number": "4",
-          "score": 0.7428
+          "score": 0.7423
         }
       ]
     },
@@ -219,7 +219,7 @@
         },
         {
           "number": "52",
-          "score": 0.7117
+          "score": 0.7126
         },
         {
           "number": "4",
@@ -290,7 +290,7 @@
         },
         {
           "number": "2",
-          "score": 0.7428
+          "score": 0.7423
         },
         {
           "number": "1",
@@ -370,7 +370,7 @@
         },
         {
           "number": "2",
-          "score": 0.6794
+          "score": 0.6787
         },
         {
           "number": "20",
@@ -378,7 +378,7 @@
         },
         {
           "number": "52",
-          "score": 0.6657
+          "score": 0.6661
         }
       ]
     },
@@ -445,7 +445,7 @@
         },
         {
           "number": "2",
-          "score": 0.7297
+          "score": 0.7298
         },
         {
           "number": "38",
@@ -453,7 +453,7 @@
         },
         {
           "number": "112",
-          "score": 0.7257
+          "score": 0.7254
         }
       ]
     },
@@ -512,7 +512,7 @@
         },
         {
           "number": "2",
-          "score": 0.7344
+          "score": 0.7337
         },
         {
           "number": "6",
@@ -598,11 +598,11 @@
         },
         {
           "number": "61",
-          "score": 0.6534
+          "score": 0.6503
         },
         {
           "number": "57",
-          "score": 0.6391
+          "score": 0.6413
         }
       ]
     },
@@ -670,15 +670,15 @@
         },
         {
           "number": "57",
-          "score": 0.6697
+          "score": 0.6725
         },
         {
           "number": "155",
-          "score": 0.6573
+          "score": 0.6567
         },
         {
           "number": "114",
-          "score": 0.6528
+          "score": 0.6543
         }
       ]
     },
@@ -746,7 +746,7 @@
         },
         {
           "number": "2",
-          "score": 0.6689
+          "score": 0.6683
         },
         {
           "number": "6",
@@ -830,7 +830,7 @@
         },
         {
           "number": "2",
-          "score": 0.7057
+          "score": 0.7058
         }
       ]
     },
@@ -894,7 +894,7 @@
         },
         {
           "number": "2",
-          "score": 0.6751
+          "score": 0.6756
         },
         {
           "number": "17",
@@ -959,15 +959,15 @@
       "similar_issues": [
         {
           "number": "71",
-          "score": 0.6845
+          "score": 0.6841
         },
         {
           "number": "113",
-          "score": 0.6593
+          "score": 0.6611
         },
         {
           "number": "64",
-          "score": 0.6509
+          "score": 0.6504
         },
         {
           "number": "11",
@@ -978,8 +978,8 @@
           "score": 0.6357
         },
         {
-          "number": "155",
-          "score": 0.6349
+          "number": "3",
+          "score": 0.6342
         }
       ]
     },
@@ -1033,20 +1033,20 @@
       ],
       "similar_issues": [
         {
-          "number": "114",
-          "score": 0.7335
-        },
-        {
           "number": "17",
           "score": 0.7325
         },
         {
-          "number": "113",
-          "score": 0.7146
+          "number": "114",
+          "score": 0.7324
         },
         {
           "number": "57",
-          "score": 0.7127
+          "score": 0.7146
+        },
+        {
+          "number": "113",
+          "score": 0.7142
         },
         {
           "number": "11",
@@ -1054,7 +1054,7 @@
         },
         {
           "number": "112",
-          "score": 0.6986
+          "score": 0.6984
         }
       ]
     },
@@ -1112,7 +1112,7 @@
         },
         {
           "number": "114",
-          "score": 0.6558
+          "score": 0.653
         },
         {
           "number": "13",
@@ -1128,7 +1128,7 @@
         },
         {
           "number": "113",
-          "score": 0.6148
+          "score": 0.6143
         }
       ]
     },
@@ -1262,7 +1262,7 @@
         },
         {
           "number": "122",
-          "score": 0.7354
+          "score": 0.7359
         },
         {
           "number": "14",
@@ -1270,7 +1270,7 @@
         },
         {
           "number": "57",
-          "score": 0.7173
+          "score": 0.7208
         },
         {
           "number": "9",
@@ -1278,7 +1278,7 @@
         },
         {
           "number": "114",
-          "score": 0.7009
+          "score": 0.7026
         }
       ]
     },
@@ -1336,7 +1336,7 @@
         },
         {
           "number": "2",
-          "score": 0.6969
+          "score": 0.6964
         },
         {
           "number": "4",
@@ -1407,7 +1407,7 @@
       "similar_issues": [
         {
           "number": "117",
-          "score": 0.7347
+          "score": 0.7339
         },
         {
           "number": "17",
@@ -1423,7 +1423,7 @@
         },
         {
           "number": "120",
-          "score": 0.6677
+          "score": 0.663
         },
         {
           "number": "27",
@@ -1482,11 +1482,11 @@
       "similar_issues": [
         {
           "number": "72",
-          "score": 0.7108
+          "score": 0.7107
         },
         {
           "number": "262",
-          "score": 0.6942
+          "score": 0.6947
         },
         {
           "number": "4",
@@ -1502,7 +1502,7 @@
         },
         {
           "number": "196",
-          "score": 0.6521
+          "score": 0.6511
         }
       ]
     },
@@ -1561,7 +1561,7 @@
         },
         {
           "number": "120",
-          "score": 0.7019
+          "score": 0.7002
         },
         {
           "number": "11",
@@ -1577,7 +1577,7 @@
         },
         {
           "number": "73",
-          "score": 0.6821
+          "score": 0.6815
         }
       ]
     },
@@ -1634,7 +1634,7 @@
       "similar_issues": [
         {
           "number": "72",
-          "score": 0.6412
+          "score": 0.6413
         },
         {
           "number": "3",
@@ -1654,7 +1654,7 @@
         },
         {
           "number": "120",
-          "score": 0.6247
+          "score": 0.6217
         }
       ]
     },
@@ -1709,7 +1709,7 @@
       "similar_issues": [
         {
           "number": "42",
-          "score": 0.7691
+          "score": 0.7687
         },
         {
           "number": "27",
@@ -1721,15 +1721,15 @@
         },
         {
           "number": "2",
-          "score": 0.6973
+          "score": 0.6971
         },
         {
           "number": "56",
-          "score": 0.694
+          "score": 0.6936
         },
         {
           "number": "43",
-          "score": 0.6874
+          "score": 0.6875
         }
       ]
     },
@@ -1785,7 +1785,7 @@
       "similar_issues": [
         {
           "number": "77",
-          "score": 0.6746
+          "score": 0.6721
         },
         {
           "number": "25",
@@ -1796,16 +1796,16 @@
           "score": 0.646
         },
         {
-          "number": "120",
-          "score": 0.639
-        },
-        {
-          "number": "123",
-          "score": 0.6372
-        },
-        {
           "number": "23",
           "score": 0.6365
+        },
+        {
+          "number": "17",
+          "score": 0.6359
+        },
+        {
+          "number": "13",
+          "score": 0.6357
         }
       ]
     },
@@ -1866,20 +1866,20 @@
           "score": 0.6799
         },
         {
-          "number": "317",
-          "score": 0.6683
-        },
-        {
           "number": "28",
           "score": 0.6682
         },
         {
+          "number": "317",
+          "score": 0.6682
+        },
+        {
           "number": "77",
-          "score": 0.6645
+          "score": 0.6632
         },
         {
           "number": "51",
-          "score": 0.6609
+          "score": 0.6612
         }
       ]
     },
@@ -1942,7 +1942,7 @@
         },
         {
           "number": "124",
-          "score": 0.6852
+          "score": 0.6829
         },
         {
           "number": "28",
@@ -1954,7 +1954,7 @@
         },
         {
           "number": "123",
-          "score": 0.6738
+          "score": 0.6733
         }
       ]
     },
@@ -2020,7 +2020,7 @@
         },
         {
           "number": "2",
-          "score": 0.766
+          "score": 0.7661
         },
         {
           "number": "38",
@@ -2166,7 +2166,7 @@
         },
         {
           "number": "128",
-          "score": 0.7193
+          "score": 0.7185
         },
         {
           "number": "26",
@@ -2178,11 +2178,11 @@
         },
         {
           "number": "68",
-          "score": 0.6878
+          "score": 0.6884
         },
         {
           "number": "235",
-          "score": 0.6853
+          "score": 0.6855
         }
       ]
     },
@@ -2238,27 +2238,27 @@
       "similar_issues": [
         {
           "number": "33",
-          "score": 0.7332
+          "score": 0.7333
         },
         {
           "number": "31",
-          "score": 0.7122
+          "score": 0.7126
         },
         {
           "number": "129",
-          "score": 0.6863
-        },
-        {
-          "number": "130",
-          "score": 0.6802
+          "score": 0.6868
         },
         {
           "number": "34",
-          "score": 0.6772
+          "score": 0.6773
+        },
+        {
+          "number": "130",
+          "score": 0.677
         },
         {
           "number": "85",
-          "score": 0.6748
+          "score": 0.6709
         }
       ]
     },
@@ -2314,7 +2314,7 @@
       "similar_issues": [
         {
           "number": "30",
-          "score": 0.7122
+          "score": 0.7126
         },
         {
           "number": "33",
@@ -2322,11 +2322,11 @@
         },
         {
           "number": "129",
-          "score": 0.6609
+          "score": 0.6641
         },
         {
           "number": "130",
-          "score": 0.6488
+          "score": 0.6448
         },
         {
           "number": "32",
@@ -2334,7 +2334,7 @@
         },
         {
           "number": "85",
-          "score": 0.632
+          "score": 0.6295
         }
       ]
     },
@@ -2394,7 +2394,7 @@
         },
         {
           "number": "30",
-          "score": 0.5829
+          "score": 0.5834
         },
         {
           "number": "33",
@@ -2464,11 +2464,11 @@
       "similar_issues": [
         {
           "number": "30",
-          "score": 0.7332
+          "score": 0.7333
         },
         {
           "number": "85",
-          "score": 0.731
+          "score": 0.7298
         },
         {
           "number": "305",
@@ -2480,7 +2480,7 @@
         },
         {
           "number": "130",
-          "score": 0.7072
+          "score": 0.7048
         },
         {
           "number": "27",
@@ -2541,23 +2541,23 @@
         },
         {
           "number": "130",
-          "score": 0.6965
+          "score": 0.6934
         },
         {
           "number": "30",
-          "score": 0.6772
+          "score": 0.6773
         },
         {
           "number": "29",
           "score": 0.6569
         },
         {
-          "number": "85",
+          "number": "305",
           "score": 0.6545
         },
         {
-          "number": "305",
-          "score": 0.6545
+          "number": "38",
+          "score": 0.6514
         }
       ]
     },
@@ -2628,7 +2628,7 @@
         },
         {
           "number": "238",
-          "score": 0.637
+          "score": 0.6366
         },
         {
           "number": "306",
@@ -2700,15 +2700,15 @@
         },
         {
           "number": "130",
-          "score": 0.6632
+          "score": 0.6613
         },
         {
           "number": "238",
-          "score": 0.6513
+          "score": 0.6511
         },
         {
           "number": "131",
-          "score": 0.6464
+          "score": 0.6465
         }
       ]
     },
@@ -2772,7 +2772,7 @@
         },
         {
           "number": "78",
-          "score": 0.6129
+          "score": 0.6124
         },
         {
           "number": "38",
@@ -2849,7 +2849,7 @@
         },
         {
           "number": "52",
-          "score": 0.7312
+          "score": 0.7288
         },
         {
           "number": "6",
@@ -2861,7 +2861,7 @@
         },
         {
           "number": "2",
-          "score": 0.7122
+          "score": 0.714
         }
       ]
     },
@@ -2920,15 +2920,15 @@
         },
         {
           "number": "2",
-          "score": 0.7483
+          "score": 0.7488
         },
         {
           "number": "43",
-          "score": 0.747
+          "score": 0.7482
         },
         {
           "number": "42",
-          "score": 0.7326
+          "score": 0.732
         },
         {
           "number": "41",
@@ -2936,7 +2936,7 @@
         },
         {
           "number": "93",
-          "score": 0.731
+          "score": 0.7299
         }
       ]
     },
@@ -3004,7 +3004,7 @@
         },
         {
           "number": "94",
-          "score": 0.6657
+          "score": 0.6608
         },
         {
           "number": "337",
@@ -3012,7 +3012,7 @@
         },
         {
           "number": "42",
-          "score": 0.6395
+          "score": 0.6374
         }
       ]
     },
@@ -3069,7 +3069,7 @@
         },
         {
           "number": "42",
-          "score": 0.7014
+          "score": 0.6993
         },
         {
           "number": "40",
@@ -3077,7 +3077,7 @@
         },
         {
           "number": "43",
-          "score": 0.6841
+          "score": 0.6847
         },
         {
           "number": "38",
@@ -3142,27 +3142,27 @@
       "similar_issues": [
         {
           "number": "43",
-          "score": 0.7882
+          "score": 0.7894
         },
         {
           "number": "23",
-          "score": 0.7691
+          "score": 0.7687
         },
         {
           "number": "56",
-          "score": 0.7424
+          "score": 0.742
         },
         {
           "number": "39",
-          "score": 0.7326
+          "score": 0.732
         },
         {
           "number": "52",
-          "score": 0.7301
+          "score": 0.7287
         },
         {
           "number": "53",
-          "score": 0.7048
+          "score": 0.7013
         }
       ]
     },
@@ -3219,27 +3219,27 @@
       "similar_issues": [
         {
           "number": "42",
-          "score": 0.7882
+          "score": 0.7894
         },
         {
           "number": "39",
-          "score": 0.747
+          "score": 0.7482
         },
         {
           "number": "52",
-          "score": 0.7123
+          "score": 0.7119
         },
         {
           "number": "53",
-          "score": 0.7099
+          "score": 0.7098
         },
         {
           "number": "59",
-          "score": 0.694
+          "score": 0.6913
         },
         {
           "number": "3",
-          "score": 0.6919
+          "score": 0.6909
         }
       ]
     },
@@ -3293,27 +3293,27 @@
       "similar_issues": [
         {
           "number": "45",
-          "score": 0.7602
+          "score": 0.7624
         },
         {
           "number": "43",
-          "score": 0.6105
+          "score": 0.6088
         },
         {
           "number": "96",
-          "score": 0.6079
+          "score": 0.6033
         },
         {
           "number": "38",
-          "score": 0.6057
+          "score": 0.6032
         },
         {
           "number": "113",
-          "score": 0.5985
+          "score": 0.5971
         },
         {
           "number": "106",
-          "score": 0.5963
+          "score": 0.5943
         }
       ]
     },
@@ -3368,27 +3368,27 @@
       "similar_issues": [
         {
           "number": "44",
-          "score": 0.7602
-        },
-        {
-          "number": "47",
-          "score": 0.6571
+          "score": 0.7624
         },
         {
           "number": "43",
-          "score": 0.6565
+          "score": 0.6588
+        },
+        {
+          "number": "47",
+          "score": 0.6573
         },
         {
           "number": "113",
-          "score": 0.6471
+          "score": 0.6481
         },
         {
           "number": "41",
-          "score": 0.645
+          "score": 0.646
         },
         {
           "number": "38",
-          "score": 0.6319
+          "score": 0.6323
         }
       ]
     },
@@ -3445,27 +3445,27 @@
       "similar_issues": [
         {
           "number": "49",
-          "score": 0.6858
+          "score": 0.6865
         },
         {
           "number": "47",
-          "score": 0.665
+          "score": 0.6644
         },
         {
           "number": "43",
-          "score": 0.6627
+          "score": 0.6641
         },
         {
           "number": "48",
-          "score": 0.6315
+          "score": 0.6298
         },
         {
           "number": "39",
-          "score": 0.6267
+          "score": 0.6278
         },
         {
           "number": "42",
-          "score": 0.6226
+          "score": 0.6221
         }
       ]
     },
@@ -3521,27 +3521,27 @@
       "similar_issues": [
         {
           "number": "48",
-          "score": 0.8339
+          "score": 0.8311
         },
         {
           "number": "46",
-          "score": 0.665
+          "score": 0.6644
         },
         {
           "number": "316",
-          "score": 0.6627
-        },
-        {
-          "number": "43",
-          "score": 0.6571
+          "score": 0.6603
         },
         {
           "number": "45",
-          "score": 0.6571
+          "score": 0.6573
         },
         {
           "number": "52",
-          "score": 0.6564
+          "score": 0.6555
+        },
+        {
+          "number": "43",
+          "score": 0.6543
         }
       ]
     },
@@ -3597,27 +3597,27 @@
       "similar_issues": [
         {
           "number": "47",
-          "score": 0.8339
+          "score": 0.8311
         },
         {
           "number": "58",
-          "score": 0.6541
+          "score": 0.6522
         },
         {
           "number": "49",
-          "score": 0.6435
+          "score": 0.6434
         },
         {
           "number": "316",
-          "score": 0.6419
+          "score": 0.6394
         },
         {
           "number": "46",
-          "score": 0.6315
+          "score": 0.6298
         },
         {
           "number": "281",
-          "score": 0.6277
+          "score": 0.6285
         }
       ]
     },
@@ -3673,27 +3673,27 @@
       "similar_issues": [
         {
           "number": "46",
-          "score": 0.6858
+          "score": 0.6865
         },
         {
           "number": "103",
-          "score": 0.6711
+          "score": 0.6705
         },
         {
           "number": "43",
-          "score": 0.6566
+          "score": 0.6572
         },
         {
           "number": "47",
-          "score": 0.6457
+          "score": 0.644
         },
         {
           "number": "38",
-          "score": 0.6445
+          "score": 0.6436
         },
         {
           "number": "48",
-          "score": 0.6435
+          "score": 0.6434
         }
       ]
     },
@@ -3749,27 +3749,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7487
+          "score": 0.7483
         },
         {
           "number": "38",
-          "score": 0.7051
+          "score": 0.7034
         },
         {
           "number": "105",
-          "score": 0.6963
+          "score": 0.6984
         },
         {
           "number": "51",
-          "score": 0.6934
+          "score": 0.6932
         },
         {
           "number": "2",
-          "score": 0.6905
+          "score": 0.6908
         },
         {
           "number": "1",
-          "score": 0.6876
+          "score": 0.6865
         }
       ]
     },
@@ -3825,27 +3825,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7137
+          "score": 0.7149
         },
         {
           "number": "50",
-          "score": 0.6934
+          "score": 0.6932
         },
         {
           "number": "329",
-          "score": 0.68
+          "score": 0.6803
         },
         {
           "number": "42",
-          "score": 0.676
+          "score": 0.6739
         },
         {
           "number": "294",
-          "score": 0.6726
+          "score": 0.6728
         },
         {
           "number": "2",
-          "score": 0.6683
+          "score": 0.6673
         }
       ]
     },
@@ -3902,27 +3902,27 @@
       "similar_issues": [
         {
           "number": "2",
-          "score": 0.7561
+          "score": 0.7563
         },
         {
           "number": "105",
-          "score": 0.7538
+          "score": 0.7522
         },
         {
           "number": "50",
-          "score": 0.7487
+          "score": 0.7483
         },
         {
           "number": "1",
-          "score": 0.7447
+          "score": 0.7437
         },
         {
           "number": "54",
-          "score": 0.7447
+          "score": 0.741
         },
         {
           "number": "106",
-          "score": 0.7358
+          "score": 0.7353
         }
       ]
     },
@@ -3976,27 +3976,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7279
+          "score": 0.7256
         },
         {
           "number": "43",
-          "score": 0.7099
+          "score": 0.7098
         },
         {
           "number": "42",
-          "score": 0.7048
+          "score": 0.7013
         },
         {
           "number": "2",
-          "score": 0.6767
+          "score": 0.6748
         },
         {
           "number": "347",
-          "score": 0.6735
+          "score": 0.6716
         },
         {
           "number": "56",
-          "score": 0.6676
+          "score": 0.6663
         }
       ]
     },
@@ -4053,27 +4053,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7447
+          "score": 0.741
         },
         {
           "number": "106",
-          "score": 0.7166
+          "score": 0.7151
         },
         {
           "number": "55",
-          "score": 0.6925
+          "score": 0.6863
         },
         {
           "number": "105",
-          "score": 0.6844
+          "score": 0.6788
         },
         {
           "number": "59",
-          "score": 0.6774
+          "score": 0.6712
         },
         {
-          "number": "57",
-          "score": 0.6717
+          "number": "95",
+          "score": 0.6686
         }
       ]
     },
@@ -4129,27 +4129,27 @@
       "similar_issues": [
         {
           "number": "107",
-          "score": 0.7733
+          "score": 0.7687
         },
         {
           "number": "57",
-          "score": 0.7311
+          "score": 0.7272
         },
         {
           "number": "69",
-          "score": 0.7014
+          "score": 0.7016
         },
         {
           "number": "349",
-          "score": 0.6968
-        },
-        {
-          "number": "54",
-          "score": 0.6925
+          "score": 0.696
         },
         {
           "number": "17",
-          "score": 0.6917
+          "score": 0.6895
+        },
+        {
+          "number": "54",
+          "score": 0.6863
         }
       ]
     },
@@ -4205,27 +4205,27 @@
       "similar_issues": [
         {
           "number": "42",
-          "score": 0.7424
+          "score": 0.742
         },
         {
           "number": "23",
-          "score": 0.694
+          "score": 0.6936
         },
         {
           "number": "52",
-          "score": 0.6869
+          "score": 0.688
         },
         {
           "number": "4",
-          "score": 0.683
-        },
-        {
-          "number": "195",
-          "score": 0.6769
+          "score": 0.6828
         },
         {
           "number": "295",
-          "score": 0.6755
+          "score": 0.6758
+        },
+        {
+          "number": "6",
+          "score": 0.6745
         }
       ]
     },
@@ -4280,27 +4280,27 @@
       "similar_issues": [
         {
           "number": "69",
-          "score": 0.7589
+          "score": 0.7625
         },
         {
           "number": "55",
-          "score": 0.7311
-        },
-        {
-          "number": "59",
-          "score": 0.7282
+          "score": 0.7272
         },
         {
           "number": "114",
-          "score": 0.7269
+          "score": 0.7255
         },
         {
-          "number": "115",
-          "score": 0.7186
+          "number": "59",
+          "score": 0.7254
         },
         {
           "number": "17",
-          "score": 0.7173
+          "score": 0.7208
+        },
+        {
+          "number": "115",
+          "score": 0.7166
         }
       ]
     },
@@ -4356,27 +4356,27 @@
       "similar_issues": [
         {
           "number": "59",
-          "score": 0.6922
-        },
-        {
-          "number": "48",
-          "score": 0.6541
-        },
-        {
-          "number": "9",
-          "score": 0.6515
+          "score": 0.6937
         },
         {
           "number": "52",
-          "score": 0.6509
+          "score": 0.6526
+        },
+        {
+          "number": "48",
+          "score": 0.6522
+        },
+        {
+          "number": "9",
+          "score": 0.6513
         },
         {
           "number": "47",
-          "score": 0.6467
+          "score": 0.6466
         },
         {
           "number": "57",
-          "score": 0.6439
+          "score": 0.6443
         }
       ]
     },
@@ -4431,27 +4431,27 @@
       "similar_issues": [
         {
           "number": "57",
-          "score": 0.7282
+          "score": 0.7254
         },
         {
           "number": "112",
-          "score": 0.702
+          "score": 0.6993
         },
         {
           "number": "52",
-          "score": 0.6948
-        },
-        {
-          "number": "43",
-          "score": 0.694
+          "score": 0.6942
         },
         {
           "number": "58",
-          "score": 0.6922
+          "score": 0.6937
+        },
+        {
+          "number": "43",
+          "score": 0.6913
         },
         {
           "number": "6",
-          "score": 0.681
+          "score": 0.6774
         }
       ]
     },
@@ -4507,27 +4507,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.6638
+          "score": 0.6642
         },
         {
           "number": "4",
-          "score": 0.6612
-        },
-        {
-          "number": "62",
-          "score": 0.6607
+          "score": 0.659
         },
         {
           "number": "39",
-          "score": 0.6576
+          "score": 0.6573
+        },
+        {
+          "number": "62",
+          "score": 0.6571
         },
         {
           "number": "112",
-          "score": 0.6563
+          "score": 0.6555
         },
         {
-          "number": "2",
-          "score": 0.6513
+          "number": "38",
+          "score": 0.6514
         }
       ]
     },
@@ -4584,27 +4584,27 @@
       "similar_issues": [
         {
           "number": "8",
-          "score": 0.6534
+          "score": 0.6503
         },
         {
           "number": "9",
-          "score": 0.6391
+          "score": 0.6358
         },
         {
           "number": "11",
-          "score": 0.6385
+          "score": 0.6351
         },
         {
           "number": "17",
-          "score": 0.6365
+          "score": 0.6342
         },
         {
           "number": "349",
-          "score": 0.6254
+          "score": 0.6236
         },
         {
           "number": "290",
-          "score": 0.6209
+          "score": 0.6201
         }
       ]
     },
@@ -4660,27 +4660,27 @@
       "similar_issues": [
         {
           "number": "114",
-          "score": 0.7319
+          "score": 0.7325
         },
         {
           "number": "106",
-          "score": 0.7015
+          "score": 0.7034
         },
         {
           "number": "112",
-          "score": 0.6928
+          "score": 0.693
         },
         {
           "number": "52",
-          "score": 0.6916
+          "score": 0.6906
         },
         {
           "number": "55",
-          "score": 0.6866
+          "score": 0.6834
         },
         {
           "number": "14",
-          "score": 0.6787
+          "score": 0.6788
         }
       ]
     },
@@ -4735,27 +4735,27 @@
       "similar_issues": [
         {
           "number": "62",
-          "score": 0.6618
+          "score": 0.6597
         },
         {
           "number": "113",
-          "score": 0.6333
+          "score": 0.6319
         },
         {
           "number": "106",
-          "score": 0.628
+          "score": 0.6293
         },
         {
           "number": "43",
-          "score": 0.6234
+          "score": 0.6263
         },
         {
           "number": "13",
-          "score": 0.62
+          "score": 0.621
         },
         {
-          "number": "112",
-          "score": 0.6166
+          "number": "183",
+          "score": 0.6202
         }
       ]
     },
@@ -4811,27 +4811,27 @@
       "similar_issues": [
         {
           "number": "13",
-          "score": 0.6509
-        },
-        {
-          "number": "84",
-          "score": 0.6336
+          "score": 0.6504
         },
         {
           "number": "86",
-          "score": 0.633
+          "score": 0.6294
+        },
+        {
+          "number": "84",
+          "score": 0.6278
         },
         {
           "number": "71",
-          "score": 0.618
+          "score": 0.6163
         },
         {
           "number": "25",
-          "score": 0.6109
+          "score": 0.6085
         },
         {
           "number": "128",
-          "score": 0.6069
+          "score": 0.6042
         }
       ]
     },
@@ -4885,27 +4885,27 @@
       "similar_issues": [
         {
           "number": "66",
-          "score": 0.8116
+          "score": 0.813
         },
         {
           "number": "67",
-          "score": 0.7355
+          "score": 0.7338
         },
         {
           "number": "9",
-          "score": 0.6079
+          "score": 0.6058
         },
         {
           "number": "58",
-          "score": 0.6069
+          "score": 0.6035
         },
         {
           "number": "13",
-          "score": 0.5893
+          "score": 0.5884
         },
         {
           "number": "57",
-          "score": 0.5883
+          "score": 0.583
         }
       ]
     },
@@ -4960,27 +4960,27 @@
       "similar_issues": [
         {
           "number": "65",
-          "score": 0.8116
+          "score": 0.813
         },
         {
           "number": "67",
-          "score": 0.6275
+          "score": 0.6252
         },
         {
           "number": "9",
-          "score": 0.6143
+          "score": 0.6147
         },
         {
           "number": "13",
-          "score": 0.6013
+          "score": 0.6006
         },
         {
           "number": "58",
-          "score": 0.5987
+          "score": 0.5993
         },
         {
           "number": "61",
-          "score": 0.5869
+          "score": 0.5888
         }
       ]
     },
@@ -5035,27 +5035,27 @@
       "similar_issues": [
         {
           "number": "65",
-          "score": 0.7355
+          "score": 0.7338
         },
         {
           "number": "66",
-          "score": 0.6275
+          "score": 0.6252
         },
         {
           "number": "9",
-          "score": 0.6239
+          "score": 0.6226
         },
         {
           "number": "106",
-          "score": 0.5936
+          "score": 0.5937
         },
         {
           "number": "57",
-          "score": 0.593
+          "score": 0.5934
         },
         {
-          "number": "47",
-          "score": 0.5918
+          "number": "60",
+          "score": 0.5901
         }
       ]
     },
@@ -5108,27 +5108,27 @@
       "similar_issues": [
         {
           "number": "29",
-          "score": 0.6878
+          "score": 0.6884
         },
         {
           "number": "73",
-          "score": 0.6755
+          "score": 0.6752
         },
         {
           "number": "106",
-          "score": 0.6026
+          "score": 0.6034
         },
         {
           "number": "120",
-          "score": 0.5962
+          "score": 0.5948
         },
         {
           "number": "52",
-          "score": 0.5883
+          "score": 0.5893
         },
         {
           "number": "54",
-          "score": 0.5872
+          "score": 0.5886
         }
       ]
     },
@@ -5183,27 +5183,27 @@
       "similar_issues": [
         {
           "number": "57",
-          "score": 0.7589
+          "score": 0.7625
         },
         {
           "number": "55",
-          "score": 0.7014
+          "score": 0.7016
         },
         {
           "number": "17",
-          "score": 0.6977
+          "score": 0.6989
         },
         {
           "number": "115",
-          "score": 0.6773
-        },
-        {
-          "number": "156",
-          "score": 0.6463
+          "score": 0.6772
         },
         {
           "number": "114",
-          "score": 0.6446
+          "score": 0.6477
+        },
+        {
+          "number": "156",
+          "score": 0.6473
         }
       ]
     },
@@ -5256,27 +5256,27 @@
       "similar_issues": [
         {
           "number": "117",
-          "score": 0.6096
+          "score": 0.6097
         },
         {
           "number": "120",
-          "score": 0.5897
+          "score": 0.5909
         },
         {
           "number": "328",
-          "score": 0.5893
+          "score": 0.5891
         },
         {
           "number": "73",
-          "score": 0.5877
+          "score": 0.5875
         },
         {
           "number": "264",
-          "score": 0.5829
+          "score": 0.5831
         },
         {
           "number": "114",
-          "score": 0.5799
+          "score": 0.5829
         }
       ]
     },
@@ -5331,11 +5331,11 @@
       "similar_issues": [
         {
           "number": "13",
-          "score": 0.6845
+          "score": 0.6841
         },
         {
           "number": "77",
-          "score": 0.6507
+          "score": 0.6492
         },
         {
           "number": "24",
@@ -5343,15 +5343,15 @@
         },
         {
           "number": "73",
-          "score": 0.6438
+          "score": 0.6445
         },
         {
           "number": "58",
-          "score": 0.6317
+          "score": 0.6325
         },
         {
-          "number": "64",
-          "score": 0.618
+          "number": "9",
+          "score": 0.6166
         }
       ]
     },
@@ -5406,27 +5406,27 @@
       "similar_issues": [
         {
           "number": "20",
-          "score": 0.7108
+          "score": 0.7107
         },
         {
           "number": "73",
-          "score": 0.7015
-        },
-        {
-          "number": "120",
-          "score": 0.6683
+          "score": 0.7011
         },
         {
           "number": "327",
           "score": 0.6675
         },
         {
+          "number": "120",
+          "score": 0.6652
+        },
+        {
           "number": "262",
-          "score": 0.6431
+          "score": 0.643
         },
         {
           "number": "22",
-          "score": 0.6412
+          "score": 0.6413
         }
       ]
     },
@@ -5481,27 +5481,27 @@
       "similar_issues": [
         {
           "number": "72",
-          "score": 0.7015
+          "score": 0.7011
         },
         {
           "number": "327",
-          "score": 0.6923
+          "score": 0.6915
         },
         {
           "number": "120",
-          "score": 0.6911
+          "score": 0.6878
         },
         {
           "number": "21",
-          "score": 0.6821
+          "score": 0.6815
         },
         {
           "number": "68",
-          "score": 0.6755
+          "score": 0.6752
         },
         {
           "number": "123",
-          "score": 0.6589
+          "score": 0.657
         }
       ]
     },
@@ -5557,27 +5557,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6608
+          "score": 0.6629
         },
         {
           "number": "73",
-          "score": 0.652
+          "score": 0.6523
         },
         {
           "number": "162",
-          "score": 0.6504
-        },
-        {
-          "number": "229",
-          "score": 0.6479
+          "score": 0.649
         },
         {
           "number": "122",
           "score": 0.6473
         },
         {
-          "number": "264",
-          "score": 0.6306
+          "number": "229",
+          "score": 0.6462
+        },
+        {
+          "number": "123",
+          "score": 0.6303
         }
       ]
     },
@@ -5633,7 +5633,7 @@
       "similar_issues": [
         {
           "number": "247",
-          "score": 0.6672
+          "score": 0.6612
         },
         {
           "number": "111",
@@ -5641,19 +5641,19 @@
         },
         {
           "number": "109",
-          "score": 0.6068
+          "score": 0.6057
         },
         {
           "number": "74",
-          "score": 0.6018
+          "score": 0.6015
         },
         {
           "number": "26",
-          "score": 0.5955
+          "score": 0.5937
         },
         {
           "number": "120",
-          "score": 0.5824
+          "score": 0.5835
         }
       ]
     },
@@ -5710,27 +5710,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.5411
-        },
-        {
-          "number": "46",
-          "score": 0.5287
+          "score": 0.5412
         },
         {
           "number": "120",
-          "score": 0.5274
+          "score": 0.5295
+        },
+        {
+          "number": "46",
+          "score": 0.5268
         },
         {
           "number": "330",
-          "score": 0.5256
+          "score": 0.5237
         },
         {
           "number": "298",
-          "score": 0.5234
+          "score": 0.5222
         },
         {
           "number": "29",
-          "score": 0.5219
+          "score": 0.5211
         }
       ]
     },
@@ -5787,27 +5787,27 @@
       "similar_issues": [
         {
           "number": "84",
-          "score": 0.7017
+          "score": 0.7011
         },
         {
           "number": "123",
-          "score": 0.6982
+          "score": 0.7001
         },
         {
           "number": "3",
-          "score": 0.6889
+          "score": 0.6884
         },
         {
           "number": "78",
-          "score": 0.6837
+          "score": 0.683
         },
         {
           "number": "24",
-          "score": 0.6746
+          "score": 0.6721
         },
         {
           "number": "25",
-          "score": 0.6645
+          "score": 0.6632
         }
       ]
     },
@@ -5862,27 +5862,27 @@
       "similar_issues": [
         {
           "number": "77",
-          "score": 0.6837
+          "score": 0.683
         },
         {
           "number": "84",
-          "score": 0.6526
+          "score": 0.6534
         },
         {
           "number": "88",
-          "score": 0.6472
+          "score": 0.6504
         },
         {
           "number": "89",
-          "score": 0.6443
+          "score": 0.645
         },
         {
           "number": "337",
-          "score": 0.6237
+          "score": 0.6232
         },
         {
           "number": "37",
-          "score": 0.6129
+          "score": 0.6124
         }
       ]
     },
@@ -5938,28 +5938,28 @@
       ],
       "similar_issues": [
         {
-          "number": "42",
-          "score": 0.671
-        },
-        {
           "number": "196",
-          "score": 0.6696
+          "score": 0.6716
         },
         {
-          "number": "85",
-          "score": 0.6613
+          "number": "42",
+          "score": 0.6707
         },
         {
           "number": "90",
-          "score": 0.6609
+          "score": 0.6611
         },
         {
-          "number": "27",
-          "score": 0.6449
+          "number": "85",
+          "score": 0.6583
         },
         {
           "number": "43",
-          "score": 0.6442
+          "score": 0.6488
+        },
+        {
+          "number": "27",
+          "score": 0.6471
         }
       ]
     },
@@ -6013,7 +6013,7 @@
       "similar_issues": [
         {
           "number": "127",
-          "score": 0.7533
+          "score": 0.7542
         },
         {
           "number": "81",
@@ -6021,19 +6021,19 @@
         },
         {
           "number": "213",
-          "score": 0.7065
+          "score": 0.7038
         },
         {
           "number": "101",
-          "score": 0.6203
+          "score": 0.6223
         },
         {
           "number": "217",
-          "score": 0.6073
+          "score": 0.6066
         },
         {
           "number": "198",
-          "score": 0.5904
+          "score": 0.5895
         }
       ]
     },
@@ -6093,23 +6093,23 @@
         },
         {
           "number": "128",
-          "score": 0.7139
+          "score": 0.7121
         },
         {
           "number": "271",
-          "score": 0.6806
+          "score": 0.6804
         },
         {
           "number": "85",
-          "score": 0.6753
+          "score": 0.6747
         },
         {
           "number": "235",
-          "score": 0.6727
+          "score": 0.6718
         },
         {
           "number": "29",
-          "score": 0.6615
+          "score": 0.6621
         }
       ]
     },
@@ -6165,27 +6165,27 @@
       "similar_issues": [
         {
           "number": "85",
-          "score": 0.6582
+          "score": 0.6508
         },
         {
           "number": "30",
-          "score": 0.6382
+          "score": 0.6384
         },
         {
           "number": "129",
-          "score": 0.636
+          "score": 0.6295
         },
         {
           "number": "83",
-          "score": 0.6246
+          "score": 0.6255
         },
         {
           "number": "106",
-          "score": 0.599
+          "score": 0.5987
         },
         {
-          "number": "42",
-          "score": 0.5929
+          "number": "33",
+          "score": 0.5926
         }
       ]
     },
@@ -6239,27 +6239,27 @@
       "similar_issues": [
         {
           "number": "85",
-          "score": 0.7356
+          "score": 0.7337
         },
         {
           "number": "43",
-          "score": 0.6889
+          "score": 0.689
         },
         {
           "number": "39",
-          "score": 0.6854
+          "score": 0.6857
         },
         {
           "number": "88",
-          "score": 0.6754
-        },
-        {
-          "number": "130",
-          "score": 0.6718
+          "score": 0.6756
         },
         {
           "number": "93",
-          "score": 0.6711
+          "score": 0.6699
+        },
+        {
+          "number": "130",
+          "score": 0.6692
         }
       ]
     },
@@ -6315,27 +6315,27 @@
       "similar_issues": [
         {
           "number": "77",
-          "score": 0.7017
+          "score": 0.7011
         },
         {
           "number": "85",
-          "score": 0.6937
+          "score": 0.6915
         },
         {
           "number": "88",
-          "score": 0.6906
+          "score": 0.6881
         },
         {
           "number": "86",
-          "score": 0.6863
+          "score": 0.6833
         },
         {
           "number": "89",
-          "score": 0.6793
+          "score": 0.6792
         },
         {
           "number": "83",
-          "score": 0.6667
+          "score": 0.6629
         }
       ]
     },
@@ -6391,27 +6391,27 @@
       "similar_issues": [
         {
           "number": "86",
-          "score": 0.7585
+          "score": 0.7573
         },
         {
           "number": "83",
-          "score": 0.7356
+          "score": 0.7337
         },
         {
           "number": "33",
-          "score": 0.731
+          "score": 0.7298
         },
         {
           "number": "87",
-          "score": 0.7004
+          "score": 0.6972
         },
         {
           "number": "305",
-          "score": 0.6977
+          "score": 0.6951
         },
         {
           "number": "84",
-          "score": 0.6937
+          "score": 0.6915
         }
       ]
     },
@@ -6468,27 +6468,27 @@
       "similar_issues": [
         {
           "number": "85",
-          "score": 0.7585
+          "score": 0.7573
         },
         {
           "number": "84",
-          "score": 0.6863
+          "score": 0.6833
         },
         {
           "number": "83",
-          "score": 0.6657
+          "score": 0.6621
         },
         {
           "number": "33",
-          "score": 0.6649
+          "score": 0.6613
         },
         {
           "number": "130",
-          "score": 0.6522
+          "score": 0.651
         },
         {
           "number": "87",
-          "score": 0.6506
+          "score": 0.648
         }
       ]
     },
@@ -6543,27 +6543,27 @@
       "similar_issues": [
         {
           "number": "85",
-          "score": 0.7004
+          "score": 0.6972
         },
         {
           "number": "33",
-          "score": 0.6764
+          "score": 0.6759
         },
         {
           "number": "88",
-          "score": 0.669
+          "score": 0.6662
         },
         {
           "number": "89",
-          "score": 0.6635
-        },
-        {
-          "number": "93",
-          "score": 0.6574
+          "score": 0.6624
         },
         {
           "number": "38",
-          "score": 0.657
+          "score": 0.6617
+        },
+        {
+          "number": "93",
+          "score": 0.6524
         }
       ]
     },
@@ -6619,27 +6619,27 @@
       "similar_issues": [
         {
           "number": "89",
-          "score": 0.7719
+          "score": 0.7717
         },
         {
           "number": "38",
-          "score": 0.6945
+          "score": 0.6994
         },
         {
           "number": "95",
-          "score": 0.6937
+          "score": 0.6946
         },
         {
           "number": "84",
-          "score": 0.6906
+          "score": 0.6881
         },
         {
           "number": "130",
-          "score": 0.6861
+          "score": 0.6853
         },
         {
           "number": "27",
-          "score": 0.6813
+          "score": 0.6824
         }
       ]
     },
@@ -6693,27 +6693,27 @@
       "similar_issues": [
         {
           "number": "88",
-          "score": 0.7719
+          "score": 0.7717
         },
         {
           "number": "103",
-          "score": 0.7093
+          "score": 0.709
         },
         {
           "number": "95",
-          "score": 0.6968
+          "score": 0.6984
         },
         {
           "number": "84",
-          "score": 0.6793
+          "score": 0.6792
         },
         {
           "number": "94",
-          "score": 0.671
+          "score": 0.6678
         },
         {
           "number": "87",
-          "score": 0.6635
+          "score": 0.6624
         }
       ]
     },
@@ -6766,27 +6766,27 @@
       "similar_issues": [
         {
           "number": "94",
-          "score": 0.67
+          "score": 0.6662
         },
         {
           "number": "92",
-          "score": 0.6634
+          "score": 0.6642
         },
         {
           "number": "79",
-          "score": 0.6609
+          "score": 0.6611
         },
         {
           "number": "130",
-          "score": 0.6564
+          "score": 0.656
         },
         {
           "number": "88",
-          "score": 0.6554
+          "score": 0.6546
         },
         {
-          "number": "276",
-          "score": 0.6516
+          "number": "38",
+          "score": 0.6527
         }
       ]
     },
@@ -6841,27 +6841,27 @@
       "similar_issues": [
         {
           "number": "94",
-          "score": 0.6892
+          "score": 0.6887
         },
         {
           "number": "103",
-          "score": 0.6333
+          "score": 0.6334
         },
         {
           "number": "90",
-          "score": 0.6142
+          "score": 0.6115
         },
         {
           "number": "92",
-          "score": 0.6112
+          "score": 0.6066
         },
         {
           "number": "95",
-          "score": 0.5991
+          "score": 0.6012
         },
         {
           "number": "161",
-          "score": 0.5956
+          "score": 0.5979
         }
       ]
     },
@@ -6916,27 +6916,27 @@
       "similar_issues": [
         {
           "number": "93",
-          "score": 0.7316
+          "score": 0.7291
         },
         {
           "number": "94",
-          "score": 0.7063
+          "score": 0.7008
         },
         {
           "number": "95",
-          "score": 0.6928
+          "score": 0.6916
         },
         {
           "number": "96",
-          "score": 0.6853
+          "score": 0.6782
         },
         {
           "number": "39",
-          "score": 0.6743
+          "score": 0.6768
         },
         {
           "number": "90",
-          "score": 0.6634
+          "score": 0.6642
         }
       ]
     },
@@ -6988,28 +6988,28 @@
       ],
       "similar_issues": [
         {
-          "number": "92",
-          "score": 0.7316
-        },
-        {
           "number": "39",
-          "score": 0.731
+          "score": 0.7299
         },
         {
-          "number": "100",
-          "score": 0.7174
+          "number": "92",
+          "score": 0.7291
         },
         {
           "number": "130",
-          "score": 0.7133
+          "score": 0.7125
+        },
+        {
+          "number": "100",
+          "score": 0.7107
         },
         {
           "number": "94",
-          "score": 0.7055
+          "score": 0.7039
         },
         {
-          "number": "113",
-          "score": 0.695
+          "number": "38",
+          "score": 0.7
         }
       ]
     },
@@ -7064,28 +7064,28 @@
       ],
       "similar_issues": [
         {
-          "number": "92",
-          "score": 0.7063
+          "number": "93",
+          "score": 0.7039
         },
         {
-          "number": "93",
-          "score": 0.7055
+          "number": "92",
+          "score": 0.7008
         },
         {
           "number": "95",
-          "score": 0.6959
+          "score": 0.6962
         },
         {
           "number": "103",
-          "score": 0.6911
+          "score": 0.6891
         },
         {
           "number": "91",
-          "score": 0.6892
+          "score": 0.6887
         },
         {
           "number": "39",
-          "score": 0.6787
+          "score": 0.6759
         }
       ]
     },
@@ -7139,27 +7139,27 @@
       "similar_issues": [
         {
           "number": "105",
-          "score": 0.7619
+          "score": 0.7618
         },
         {
           "number": "2",
-          "score": 0.7241
+          "score": 0.7255
         },
         {
           "number": "106",
-          "score": 0.7015
-        },
-        {
-          "number": "120",
-          "score": 0.7002
+          "score": 0.7047
         },
         {
           "number": "52",
-          "score": 0.6981
+          "score": 0.7002
         },
         {
-          "number": "89",
-          "score": 0.6968
+          "number": "120",
+          "score": 0.6999
+        },
+        {
+          "number": "17",
+          "score": 0.6984
         }
       ]
     },
@@ -7215,27 +7215,27 @@
       "similar_issues": [
         {
           "number": "99",
-          "score": 0.7276
+          "score": 0.7196
         },
         {
           "number": "95",
-          "score": 0.6932
+          "score": 0.6902
         },
         {
           "number": "92",
-          "score": 0.6853
-        },
-        {
-          "number": "101",
-          "score": 0.6661
+          "score": 0.6782
         },
         {
           "number": "106",
-          "score": 0.6628
+          "score": 0.6624
         },
         {
-          "number": "129",
-          "score": 0.6468
+          "number": "101",
+          "score": 0.6588
+        },
+        {
+          "number": "21",
+          "score": 0.6381
         }
       ]
     },
@@ -7290,27 +7290,27 @@
       "similar_issues": [
         {
           "number": "185",
-          "score": 0.6569
+          "score": 0.6526
         },
         {
           "number": "13",
-          "score": 0.6314
+          "score": 0.6291
         },
         {
           "number": "156",
-          "score": 0.5952
+          "score": 0.5942
         },
         {
           "number": "3",
-          "score": 0.5845
+          "score": 0.5817
         },
         {
-          "number": "84",
-          "score": 0.5812
+          "number": "120",
+          "score": 0.5794
         },
         {
           "number": "63",
-          "score": 0.5799
+          "score": 0.5782
         }
       ]
     },
@@ -7366,27 +7366,27 @@
       "similar_issues": [
         {
           "number": "101",
-          "score": 0.6109
-        },
-        {
-          "number": "96",
           "score": 0.6002
         },
         {
-          "number": "129",
-          "score": 0.5804
+          "number": "96",
+          "score": 0.5871
         },
         {
           "number": "117",
-          "score": 0.5783
-        },
-        {
-          "number": "99",
-          "score": 0.5771
+          "score": 0.5726
         },
         {
           "number": "62",
-          "score": 0.5719
+          "score": 0.5703
+        },
+        {
+          "number": "129",
+          "score": 0.5668
+        },
+        {
+          "number": "120",
+          "score": 0.5662
         }
       ]
     },
@@ -7440,27 +7440,27 @@
       "similar_issues": [
         {
           "number": "96",
-          "score": 0.7276
+          "score": 0.7196
         },
         {
           "number": "101",
-          "score": 0.6816
+          "score": 0.6772
         },
         {
           "number": "100",
-          "score": 0.649
+          "score": 0.6406
         },
         {
           "number": "95",
-          "score": 0.6338
+          "score": 0.633
         },
         {
           "number": "21",
-          "score": 0.6233
+          "score": 0.6266
         },
         {
           "number": "47",
-          "score": 0.617
+          "score": 0.6172
         }
       ]
     },
@@ -7514,27 +7514,27 @@
       "similar_issues": [
         {
           "number": "101",
-          "score": 0.7641
+          "score": 0.7586
         },
         {
           "number": "105",
-          "score": 0.7247
+          "score": 0.7109
         },
         {
           "number": "93",
-          "score": 0.7174
-        },
-        {
-          "number": "102",
-          "score": 0.7046
+          "score": 0.7107
         },
         {
           "number": "120",
-          "score": 0.7043
+          "score": 0.6999
+        },
+        {
+          "number": "102",
+          "score": 0.6948
         },
         {
           "number": "95",
-          "score": 0.6829
+          "score": 0.6732
         }
       ]
     },
@@ -7590,27 +7590,27 @@
       "similar_issues": [
         {
           "number": "100",
-          "score": 0.7641
+          "score": 0.7586
         },
         {
           "number": "102",
-          "score": 0.6967
-        },
-        {
-          "number": "99",
-          "score": 0.6816
+          "score": 0.6919
         },
         {
           "number": "316",
-          "score": 0.6789
-        },
-        {
-          "number": "95",
-          "score": 0.6765
+          "score": 0.6777
         },
         {
           "number": "106",
-          "score": 0.6761
+          "score": 0.6775
+        },
+        {
+          "number": "99",
+          "score": 0.6772
+        },
+        {
+          "number": "95",
+          "score": 0.676
         }
       ]
     },
@@ -7666,27 +7666,27 @@
       "similar_issues": [
         {
           "number": "100",
-          "score": 0.7046
+          "score": 0.6948
         },
         {
           "number": "101",
-          "score": 0.6967
+          "score": 0.6919
         },
         {
           "number": "95",
-          "score": 0.678
+          "score": 0.6769
         },
         {
           "number": "107",
-          "score": 0.6651
-        },
-        {
-          "number": "106",
-          "score": 0.6584
+          "score": 0.6642
         },
         {
           "number": "285",
-          "score": 0.6583
+          "score": 0.6612
+        },
+        {
+          "number": "106",
+          "score": 0.6599
         }
       ]
     },
@@ -7740,27 +7740,27 @@
       "similar_issues": [
         {
           "number": "89",
-          "score": 0.7093
+          "score": 0.709
         },
         {
           "number": "94",
-          "score": 0.6911
+          "score": 0.6891
         },
         {
           "number": "88",
-          "score": 0.6716
+          "score": 0.6706
         },
         {
           "number": "49",
-          "score": 0.6711
+          "score": 0.6705
         },
         {
           "number": "102",
-          "score": 0.6579
+          "score": 0.6585
         },
         {
           "number": "77",
-          "score": 0.6554
+          "score": 0.6558
         }
       ]
     },
@@ -7814,27 +7814,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.6478
+          "score": 0.6479
         },
         {
           "number": "105",
-          "score": 0.6432
+          "score": 0.6315
         },
         {
           "number": "120",
-          "score": 0.6325
+          "score": 0.6268
         },
         {
           "number": "95",
-          "score": 0.6244
+          "score": 0.6169
         },
         {
           "number": "112",
-          "score": 0.615
+          "score": 0.6119
         },
         {
           "number": "52",
-          "score": 0.6135
+          "score": 0.6079
         }
       ]
     },
@@ -7889,27 +7889,27 @@
       "similar_issues": [
         {
           "number": "95",
-          "score": 0.7619
+          "score": 0.7618
         },
         {
           "number": "52",
-          "score": 0.7538
+          "score": 0.7522
         },
         {
           "number": "120",
-          "score": 0.7359
+          "score": 0.7315
         },
         {
           "number": "2",
-          "score": 0.7263
-        },
-        {
-          "number": "100",
           "score": 0.7247
         },
         {
           "number": "112",
-          "score": 0.7246
+          "score": 0.7225
+        },
+        {
+          "number": "106",
+          "score": 0.7214
         }
       ]
     },
@@ -7965,27 +7965,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7358
+          "score": 0.7353
         },
         {
           "number": "120",
-          "score": 0.7348
+          "score": 0.731
         },
         {
           "number": "105",
-          "score": 0.7204
+          "score": 0.7214
         },
         {
           "number": "54",
-          "score": 0.7166
-        },
-        {
-          "number": "62",
-          "score": 0.7015
+          "score": 0.7151
         },
         {
           "number": "95",
-          "score": 0.7015
+          "score": 0.7047
+        },
+        {
+          "number": "62",
+          "score": 0.7034
         }
       ]
     },
@@ -8041,27 +8041,27 @@
       "similar_issues": [
         {
           "number": "55",
-          "score": 0.7733
+          "score": 0.7687
         },
         {
           "number": "349",
-          "score": 0.7385
+          "score": 0.7374
         },
         {
           "number": "320",
-          "score": 0.727
+          "score": 0.7234
         },
         {
           "number": "106",
-          "score": 0.6966
+          "score": 0.6945
         },
         {
           "number": "17",
-          "score": 0.692
+          "score": 0.6891
         },
         {
           "number": "57",
-          "score": 0.686
+          "score": 0.6856
         }
       ]
     },
@@ -8117,27 +8117,27 @@
       "similar_issues": [
         {
           "number": "125",
-          "score": 0.688
+          "score": 0.6843
         },
         {
           "number": "112",
-          "score": 0.6212
-        },
-        {
-          "number": "100",
-          "score": 0.6136
-        },
-        {
-          "number": "57",
-          "score": 0.6068
-        },
-        {
-          "number": "59",
-          "score": 0.6042
+          "score": 0.6201
         },
         {
           "number": "136",
-          "score": 0.5975
+          "score": 0.6055
+        },
+        {
+          "number": "57",
+          "score": 0.6049
+        },
+        {
+          "number": "100",
+          "score": 0.6043
+        },
+        {
+          "number": "59",
+          "score": 0.6025
         }
       ]
     },
@@ -8193,27 +8193,27 @@
       "similar_issues": [
         {
           "number": "57",
-          "score": 0.708
+          "score": 0.7064
         },
         {
           "number": "289",
-          "score": 0.6471
+          "score": 0.6466
         },
         {
           "number": "69",
-          "score": 0.6318
+          "score": 0.6333
         },
         {
           "number": "115",
-          "score": 0.6232
-        },
-        {
-          "number": "111",
-          "score": 0.6079
+          "score": 0.6201
         },
         {
           "number": "75",
-          "score": 0.6068
+          "score": 0.6057
+        },
+        {
+          "number": "111",
+          "score": 0.6035
         }
       ]
     },
@@ -8269,27 +8269,27 @@
       "similar_issues": [
         {
           "number": "115",
-          "score": 0.6754
+          "score": 0.6723
         },
         {
           "number": "57",
-          "score": 0.6706
+          "score": 0.6663
         },
         {
           "number": "111",
-          "score": 0.6655
+          "score": 0.663
         },
         {
           "number": "114",
-          "score": 0.6468
+          "score": 0.6423
         },
         {
           "number": "11",
-          "score": 0.6393
+          "score": 0.6391
         },
         {
           "number": "112",
-          "score": 0.6332
+          "score": 0.6306
         }
       ]
     },
@@ -8346,23 +8346,23 @@
       "similar_issues": [
         {
           "number": "11",
-          "score": 0.6667
+          "score": 0.6656
         },
         {
           "number": "110",
-          "score": 0.6655
+          "score": 0.663
         },
         {
           "number": "13",
-          "score": 0.6309
+          "score": 0.6303
         },
         {
           "number": "112",
-          "score": 0.6294
+          "score": 0.6268
         },
         {
           "number": "191",
-          "score": 0.6256
+          "score": 0.6239
         },
         {
           "number": "75",
@@ -8420,27 +8420,27 @@
       "similar_issues": [
         {
           "number": "113",
-          "score": 0.7667
+          "score": 0.7661
         },
         {
           "number": "6",
-          "score": 0.7257
+          "score": 0.7254
         },
         {
           "number": "105",
-          "score": 0.7246
-        },
-        {
-          "number": "114",
-          "score": 0.714
+          "score": 0.7225
         },
         {
           "number": "27",
-          "score": 0.7126
+          "score": 0.7122
+        },
+        {
+          "number": "114",
+          "score": 0.7117
         },
         {
           "number": "4",
-          "score": 0.7124
+          "score": 0.7116
         }
       ]
     },
@@ -8494,27 +8494,27 @@
       "similar_issues": [
         {
           "number": "112",
-          "score": 0.7667
+          "score": 0.7661
         },
         {
           "number": "14",
-          "score": 0.7146
-        },
-        {
-          "number": "130",
-          "score": 0.7128
+          "score": 0.7142
         },
         {
           "number": "11",
           "score": 0.7111
         },
         {
-          "number": "114",
-          "score": 0.711
+          "number": "130",
+          "score": 0.7107
         },
         {
-          "number": "120",
-          "score": 0.7031
+          "number": "114",
+          "score": 0.7078
+        },
+        {
+          "number": "38",
+          "score": 0.6996
         }
       ]
     },
@@ -8567,28 +8567,28 @@
       ],
       "similar_issues": [
         {
-          "number": "14",
-          "score": 0.7335
+          "number": "62",
+          "score": 0.7325
         },
         {
-          "number": "62",
-          "score": 0.7319
+          "number": "14",
+          "score": 0.7324
         },
         {
           "number": "57",
-          "score": 0.7269
+          "score": 0.7255
         },
         {
           "number": "115",
-          "score": 0.7225
+          "score": 0.7228
         },
         {
           "number": "120",
-          "score": 0.7162
+          "score": 0.7182
         },
         {
           "number": "112",
-          "score": 0.714
+          "score": 0.7117
         }
       ]
     },
@@ -8643,27 +8643,27 @@
       "similar_issues": [
         {
           "number": "114",
-          "score": 0.7225
+          "score": 0.7228
         },
         {
           "number": "57",
-          "score": 0.7186
+          "score": 0.7166
         },
         {
           "number": "17",
-          "score": 0.6931
+          "score": 0.6927
         },
         {
           "number": "14",
-          "score": 0.6808
+          "score": 0.6797
         },
         {
           "number": "69",
-          "score": 0.6773
+          "score": 0.6772
         },
         {
           "number": "110",
-          "score": 0.6754
+          "score": 0.6723
         }
       ]
     },
@@ -8717,27 +8717,27 @@
       "similar_issues": [
         {
           "number": "17",
-          "score": 0.6537
+          "score": 0.6516
         },
         {
           "number": "69",
-          "score": 0.6346
-        },
-        {
-          "number": "115",
-          "score": 0.6274
+          "score": 0.6345
         },
         {
           "number": "114",
-          "score": 0.6235
+          "score": 0.6274
+        },
+        {
+          "number": "115",
+          "score": 0.6265
         },
         {
           "number": "156",
-          "score": 0.6228
+          "score": 0.6243
         },
         {
           "number": "120",
-          "score": 0.6195
+          "score": 0.6212
         }
       ]
     },
@@ -8793,27 +8793,27 @@
       "similar_issues": [
         {
           "number": "19",
-          "score": 0.7347
+          "score": 0.7339
         },
         {
           "number": "120",
-          "score": 0.6903
+          "score": 0.6851
         },
         {
           "number": "27",
-          "score": 0.6636
-        },
-        {
-          "number": "113",
-          "score": 0.6619
+          "score": 0.6628
         },
         {
           "number": "62",
-          "score": 0.6608
+          "score": 0.6606
+        },
+        {
+          "number": "113",
+          "score": 0.6586
         },
         {
           "number": "73",
-          "score": 0.6555
+          "score": 0.6551
         }
       ]
     },
@@ -8868,27 +8868,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6968
+          "score": 0.6928
         },
         {
           "number": "38",
-          "score": 0.6656
+          "score": 0.6695
         },
         {
           "number": "27",
-          "score": 0.6608
+          "score": 0.6605
         },
         {
           "number": "113",
-          "score": 0.6579
+          "score": 0.6563
         },
         {
           "number": "21",
-          "score": 0.6518
+          "score": 0.652
         },
         {
-          "number": "195",
-          "score": 0.6481
+          "number": "294",
+          "score": 0.6474
         }
       ]
     },
@@ -8943,27 +8943,27 @@
       "similar_issues": [
         {
           "number": "125",
-          "score": 0.6171
+          "score": 0.6116
         },
         {
           "number": "118",
-          "score": 0.5933
-        },
-        {
-          "number": "113",
-          "score": 0.5811
+          "score": 0.5934
         },
         {
           "number": "329",
-          "score": 0.5798
+          "score": 0.5818
         },
         {
-          "number": "120",
-          "score": 0.579
+          "number": "113",
+          "score": 0.5806
         },
         {
           "number": "21",
-          "score": 0.5738
+          "score": 0.5771
+        },
+        {
+          "number": "120",
+          "score": 0.5762
         }
       ]
     },
@@ -9015,28 +9015,28 @@
       ],
       "similar_issues": [
         {
-          "number": "105",
-          "score": 0.7359
+          "number": "123",
+          "score": 0.7322
         },
         {
-          "number": "123",
-          "score": 0.7358
+          "number": "105",
+          "score": 0.7315
         },
         {
           "number": "106",
-          "score": 0.7348
-        },
-        {
-          "number": "122",
-          "score": 0.7222
-        },
-        {
-          "number": "52",
-          "score": 0.7169
+          "score": 0.731
         },
         {
           "number": "114",
-          "score": 0.7162
+          "score": 0.7182
+        },
+        {
+          "number": "122",
+          "score": 0.7159
+        },
+        {
+          "number": "52",
+          "score": 0.7129
         }
       ]
     },
@@ -9092,27 +9092,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6502
+          "score": 0.6438
         },
         {
           "number": "122",
-          "score": 0.6451
+          "score": 0.6391
         },
         {
           "number": "106",
-          "score": 0.6375
+          "score": 0.6381
         },
         {
           "number": "129",
-          "score": 0.62
+          "score": 0.619
         },
         {
-          "number": "318",
-          "score": 0.6069
+          "number": "302",
+          "score": 0.607
         },
         {
           "number": "95",
-          "score": 0.6066
+          "score": 0.6068
         }
       ]
     },
@@ -9169,27 +9169,27 @@
       "similar_issues": [
         {
           "number": "17",
-          "score": 0.7354
+          "score": 0.7359
         },
         {
           "number": "120",
-          "score": 0.7222
+          "score": 0.7159
         },
         {
           "number": "161",
-          "score": 0.7139
+          "score": 0.7141
         },
         {
           "number": "123",
-          "score": 0.7128
+          "score": 0.7082
         },
         {
           "number": "194",
-          "score": 0.6993
+          "score": 0.6978
         },
         {
           "number": "229",
-          "score": 0.6966
+          "score": 0.694
         }
       ]
     },
@@ -9244,27 +9244,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.7358
+          "score": 0.7322
         },
         {
           "number": "122",
-          "score": 0.7128
+          "score": 0.7082
         },
         {
           "number": "124",
-          "score": 0.7044
+          "score": 0.7041
         },
         {
           "number": "77",
-          "score": 0.6982
+          "score": 0.7001
         },
         {
-          "number": "330",
-          "score": 0.677
+          "number": "26",
+          "score": 0.6733
         },
         {
           "number": "17",
-          "score": 0.6744
+          "score": 0.6731
         }
       ]
     },
@@ -9319,27 +9319,27 @@
       "similar_issues": [
         {
           "number": "123",
-          "score": 0.7044
+          "score": 0.7041
         },
         {
           "number": "26",
-          "score": 0.6852
+          "score": 0.6829
         },
         {
           "number": "120",
-          "score": 0.6591
-        },
-        {
-          "number": "27",
-          "score": 0.6265
+          "score": 0.6552
         },
         {
           "number": "29",
-          "score": 0.6261
+          "score": 0.6238
+        },
+        {
+          "number": "27",
+          "score": 0.6222
         },
         {
           "number": "302",
-          "score": 0.6194
+          "score": 0.6165
         }
       ]
     },
@@ -9396,27 +9396,27 @@
       "similar_issues": [
         {
           "number": "108",
-          "score": 0.688
+          "score": 0.6843
         },
         {
           "number": "119",
-          "score": 0.6171
-        },
-        {
-          "number": "27",
-          "score": 0.594
-        },
-        {
-          "number": "120",
-          "score": 0.5899
+          "score": 0.6116
         },
         {
           "number": "136",
-          "score": 0.5892
+          "score": 0.5926
         },
         {
-          "number": "329",
-          "score": 0.5846
+          "number": "27",
+          "score": 0.5916
+        },
+        {
+          "number": "120",
+          "score": 0.5845
+        },
+        {
+          "number": "238",
+          "score": 0.5823
         }
       ]
     },
@@ -9470,28 +9470,28 @@
       ],
       "similar_issues": [
         {
-          "number": "27",
-          "score": 0.6417
+          "number": "26",
+          "score": 0.6411
         },
         {
-          "number": "26",
-          "score": 0.6414
+          "number": "27",
+          "score": 0.6401
         },
         {
           "number": "120",
-          "score": 0.6307
-        },
-        {
-          "number": "129",
-          "score": 0.6279
+          "score": 0.6294
         },
         {
           "number": "231",
-          "score": 0.623
+          "score": 0.6193
         },
         {
-          "number": "93",
-          "score": 0.6135
+          "number": "129",
+          "score": 0.6171
+        },
+        {
+          "number": "328",
+          "score": 0.6138
         }
       ]
     },
@@ -9547,27 +9547,27 @@
       "similar_issues": [
         {
           "number": "80",
-          "score": 0.7533
+          "score": 0.7542
         },
         {
           "number": "213",
-          "score": 0.6955
+          "score": 0.6964
         },
         {
           "number": "81",
-          "score": 0.6564
-        },
-        {
-          "number": "129",
-          "score": 0.6238
+          "score": 0.6557
         },
         {
           "number": "217",
-          "score": 0.6178
+          "score": 0.6189
         },
         {
-          "number": "101",
-          "score": 0.6158
+          "number": "129",
+          "score": 0.6168
+        },
+        {
+          "number": "198",
+          "score": 0.6143
         }
       ]
     },
@@ -9623,27 +9623,27 @@
       "similar_issues": [
         {
           "number": "29",
-          "score": 0.7193
+          "score": 0.7185
         },
         {
           "number": "81",
-          "score": 0.7139
+          "score": 0.7121
         },
         {
           "number": "235",
-          "score": 0.7
+          "score": 0.6974
         },
         {
           "number": "271",
-          "score": 0.6902
+          "score": 0.6899
+        },
+        {
+          "number": "334",
+          "score": 0.6719
         },
         {
           "number": "205",
-          "score": 0.6724
-        },
-        {
-          "number": "120",
-          "score": 0.6703
+          "score": 0.6706
         }
       ]
     },
@@ -9699,27 +9699,27 @@
       "similar_issues": [
         {
           "number": "130",
-          "score": 0.6897
+          "score": 0.6911
         },
         {
           "number": "30",
-          "score": 0.6863
-        },
-        {
-          "number": "120",
-          "score": 0.6834
+          "score": 0.6868
         },
         {
           "number": "33",
-          "score": 0.6805
+          "score": 0.6838
         },
         {
           "number": "27",
-          "score": 0.679
+          "score": 0.6827
+        },
+        {
+          "number": "120",
+          "score": 0.6788
         },
         {
           "number": "85",
-          "score": 0.6741
+          "score": 0.6727
         }
       ]
     },
@@ -9775,27 +9775,27 @@
       "similar_issues": [
         {
           "number": "169",
-          "score": 0.7344
+          "score": 0.7329
         },
         {
           "number": "93",
-          "score": 0.7133
+          "score": 0.7125
         },
         {
           "number": "120",
-          "score": 0.7131
+          "score": 0.7125
         },
         {
           "number": "113",
-          "score": 0.7128
+          "score": 0.7107
         },
         {
           "number": "131",
-          "score": 0.7106
+          "score": 0.7092
         },
         {
           "number": "33",
-          "score": 0.7072
+          "score": 0.7048
         }
       ]
     },
@@ -9853,27 +9853,27 @@
       "similar_issues": [
         {
           "number": "130",
-          "score": 0.7106
+          "score": 0.7092
         },
         {
           "number": "38",
-          "score": 0.6672
+          "score": 0.6673
         },
         {
           "number": "238",
-          "score": 0.6672
+          "score": 0.6665
         },
         {
           "number": "113",
-          "score": 0.6553
+          "score": 0.6562
         },
         {
           "number": "30",
-          "score": 0.6472
+          "score": 0.6474
         },
         {
           "number": "36",
-          "score": 0.6464
+          "score": 0.6465
         }
       ]
     },
@@ -9928,27 +9928,27 @@
       "similar_issues": [
         {
           "number": "42",
-          "score": 0.6518
+          "score": 0.651
         },
         {
           "number": "196",
-          "score": 0.647
+          "score": 0.6463
         },
         {
           "number": "130",
-          "score": 0.6431
+          "score": 0.6413
         },
         {
           "number": "52",
-          "score": 0.6372
+          "score": 0.6377
         },
         {
           "number": "43",
-          "score": 0.6345
+          "score": 0.6363
         },
         {
           "number": "131",
-          "score": 0.6342
+          "score": 0.6341
         }
       ]
     },
@@ -10005,11 +10005,11 @@
       "similar_issues": [
         {
           "number": "93",
-          "score": 0.6703
+          "score": 0.6725
         },
         {
           "number": "39",
-          "score": 0.6443
+          "score": 0.6442
         },
         {
           "number": "4",
@@ -10017,15 +10017,15 @@
         },
         {
           "number": "38",
-          "score": 0.6358
+          "score": 0.6356
         },
         {
           "number": "130",
-          "score": 0.6288
+          "score": 0.6291
         },
         {
           "number": "201",
-          "score": 0.6262
+          "score": 0.6265
         }
       ]
     },
@@ -10082,27 +10082,27 @@
       "similar_issues": [
         {
           "number": "302",
-          "score": 0.6085
+          "score": 0.61
         },
         {
           "number": "39",
-          "score": 0.5927
+          "score": 0.5935
         },
         {
           "number": "93",
-          "score": 0.5741
+          "score": 0.5709
         },
         {
           "number": "38",
-          "score": 0.5641
-        },
-        {
-          "number": "239",
-          "score": 0.5616
+          "score": 0.565
         },
         {
           "number": "133",
-          "score": 0.5609
+          "score": 0.562
+        },
+        {
+          "number": "239",
+          "score": 0.561
         }
       ]
     },
@@ -10158,27 +10158,27 @@
       "similar_issues": [
         {
           "number": "41",
-          "score": 0.6129
-        },
-        {
-          "number": "212",
-          "score": 0.6118
+          "score": 0.6122
         },
         {
           "number": "308",
-          "score": 0.61
+          "score": 0.6098
         },
         {
           "number": "341",
-          "score": 0.6095
+          "score": 0.6098
+        },
+        {
+          "number": "212",
+          "score": 0.6096
         },
         {
           "number": "42",
-          "score": 0.6084
+          "score": 0.6065
         },
         {
           "number": "302",
-          "score": 0.6042
+          "score": 0.6041
         }
       ]
     },
@@ -10234,27 +10234,27 @@
       "similar_issues": [
         {
           "number": "108",
-          "score": 0.5975
+          "score": 0.6055
         },
         {
           "number": "39",
-          "score": 0.5965
+          "score": 0.5964
         },
         {
           "number": "125",
-          "score": 0.5892
+          "score": 0.5926
         },
         {
           "number": "238",
-          "score": 0.5547
+          "score": 0.554
         },
         {
           "number": "38",
-          "score": 0.5507
+          "score": 0.5502
         },
         {
           "number": "139",
-          "score": 0.5452
+          "score": 0.5451
         }
       ]
     },
@@ -10310,27 +10310,27 @@
       "similar_issues": [
         {
           "number": "222",
-          "score": 0.634
+          "score": 0.6329
         },
         {
           "number": "319",
-          "score": 0.6274
+          "score": 0.6269
         },
         {
           "number": "207",
-          "score": 0.6239
+          "score": 0.6232
         },
         {
           "number": "346",
-          "score": 0.6229
+          "score": 0.6222
         },
         {
           "number": "272",
-          "score": 0.6212
+          "score": 0.6207
         },
         {
           "number": "31",
-          "score": 0.615
+          "score": 0.6147
         }
       ]
     },
@@ -10388,23 +10388,23 @@
       "similar_issues": [
         {
           "number": "139",
-          "score": 0.6543
+          "score": 0.6542
         },
         {
           "number": "38",
-          "score": 0.6272
+          "score": 0.627
         },
         {
           "number": "143",
-          "score": 0.6171
-        },
-        {
-          "number": "338",
-          "score": 0.5898
+          "score": 0.617
         },
         {
           "number": "238",
           "score": 0.5895
+        },
+        {
+          "number": "338",
+          "score": 0.5894
         },
         {
           "number": "228",
@@ -10464,27 +10464,27 @@
       "similar_issues": [
         {
           "number": "138",
-          "score": 0.6543
+          "score": 0.6542
         },
         {
           "number": "238",
-          "score": 0.6489
+          "score": 0.6484
         },
         {
           "number": "39",
-          "score": 0.6372
-        },
-        {
-          "number": "228",
-          "score": 0.6187
+          "score": 0.6371
         },
         {
           "number": "101",
-          "score": 0.6174
+          "score": 0.619
+        },
+        {
+          "number": "228",
+          "score": 0.618
         },
         {
           "number": "239",
-          "score": 0.6157
+          "score": 0.6154
         }
       ]
     },
@@ -10541,27 +10541,27 @@
       "similar_issues": [
         {
           "number": "142",
-          "score": 0.5726
+          "score": 0.5721
         },
         {
           "number": "143",
-          "score": 0.5638
+          "score": 0.5633
         },
         {
           "number": "145",
-          "score": 0.5602
+          "score": 0.5593
         },
         {
           "number": "147",
-          "score": 0.5584
+          "score": 0.5575
         },
         {
           "number": "144",
-          "score": 0.555
+          "score": 0.5545
         },
         {
-          "number": "148",
-          "score": 0.5539
+          "number": "139",
+          "score": 0.5532
         }
       ]
     },
@@ -10575,7 +10575,7 @@
         "Lucky",
         "Special Thing",
         "buttondown.email",
-        "thingelstad.com",
+        "files.thingelstad.com",
         "Another",
         "As Covid-19",
         "Blue Cross Blue Shield",
@@ -10592,27 +10592,27 @@
       "similar_issues": [
         {
           "number": "141",
-          "score": 0.7746
+          "score": 0.7733
         },
         {
           "number": "245",
-          "score": 0.5386
+          "score": 0.5358
         },
         {
           "number": "244",
-          "score": 0.5294
+          "score": 0.5269
         },
         {
           "number": "302",
-          "score": 0.4824
+          "score": 0.4798
         },
         {
           "number": "272",
-          "score": 0.4663
+          "score": 0.464
         },
         {
           "number": "120",
-          "score": 0.457
+          "score": 0.4628
         }
       ]
     },
@@ -10666,11 +10666,11 @@
       "similar_issues": [
         {
           "number": "140-special",
-          "score": 0.7746
+          "score": 0.7733
         },
         {
           "number": "245",
-          "score": 0.573
+          "score": 0.5735
         },
         {
           "number": "244",
@@ -10678,15 +10678,15 @@
         },
         {
           "number": "147",
-          "score": 0.5468
-        },
-        {
-          "number": "302",
-          "score": 0.5439
+          "score": 0.5473
         },
         {
           "number": "120",
-          "score": 0.5437
+          "score": 0.5457
+        },
+        {
+          "number": "302",
+          "score": 0.5441
         }
       ]
     },
@@ -10741,27 +10741,27 @@
       "similar_issues": [
         {
           "number": "143",
-          "score": 0.6308
+          "score": 0.6305
         },
         {
           "number": "185",
-          "score": 0.6165
+          "score": 0.6159
         },
         {
           "number": "145",
-          "score": 0.6146
+          "score": 0.6132
         },
         {
           "number": "139",
-          "score": 0.595
+          "score": 0.5949
         },
         {
           "number": "307",
-          "score": 0.5805
+          "score": 0.5801
         },
         {
           "number": "238",
-          "score": 0.5781
+          "score": 0.577
         }
       ]
     },
@@ -10815,27 +10815,27 @@
       "similar_issues": [
         {
           "number": "145",
-          "score": 0.736
+          "score": 0.7357
         },
         {
           "number": "142",
-          "score": 0.6308
+          "score": 0.6305
         },
         {
           "number": "138",
-          "score": 0.6171
+          "score": 0.617
         },
         {
           "number": "139",
-          "score": 0.6036
+          "score": 0.6038
         },
         {
           "number": "147",
-          "score": 0.5963
+          "score": 0.5958
         },
         {
           "number": "113",
-          "score": 0.5931
+          "score": 0.5942
         }
       ]
     },
@@ -10891,27 +10891,27 @@
       "similar_issues": [
         {
           "number": "139",
-          "score": 0.593
+          "score": 0.5931
         },
         {
           "number": "140",
-          "score": 0.555
+          "score": 0.5545
         },
         {
           "number": "143",
-          "score": 0.5485
+          "score": 0.5484
         },
         {
           "number": "178",
-          "score": 0.5476
+          "score": 0.5472
         },
         {
           "number": "314",
-          "score": 0.5423
+          "score": 0.5419
         },
         {
           "number": "46",
-          "score": 0.5407
+          "score": 0.5409
         }
       ]
     },
@@ -10967,27 +10967,27 @@
       "similar_issues": [
         {
           "number": "143",
-          "score": 0.736
+          "score": 0.7357
         },
         {
           "number": "146",
-          "score": 0.6842
+          "score": 0.6834
         },
         {
           "number": "142",
-          "score": 0.6146
-        },
-        {
-          "number": "107",
-          "score": 0.6103
+          "score": 0.6132
         },
         {
           "number": "190",
-          "score": 0.6085
+          "score": 0.6075
+        },
+        {
+          "number": "107",
+          "score": 0.6061
         },
         {
           "number": "139",
-          "score": 0.6068
+          "score": 0.6057
         }
       ]
     },
@@ -11041,11 +11041,11 @@
       "similar_issues": [
         {
           "number": "145",
-          "score": 0.6842
+          "score": 0.6834
         },
         {
           "number": "107",
-          "score": 0.6515
+          "score": 0.6497
         },
         {
           "number": "307",
@@ -11053,15 +11053,15 @@
         },
         {
           "number": "106",
-          "score": 0.6181
+          "score": 0.6191
         },
         {
           "number": "337",
-          "score": 0.6081
+          "score": 0.6087
         },
         {
           "number": "306",
-          "score": 0.6074
+          "score": 0.6083
         }
       ]
     },
@@ -11117,27 +11117,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.6342
+          "score": 0.6331
         },
         {
           "number": "148",
-          "score": 0.6145
-        },
-        {
-          "number": "52",
-          "score": 0.6105
+          "score": 0.612
         },
         {
           "number": "347",
-          "score": 0.6093
+          "score": 0.6087
+        },
+        {
+          "number": "52",
+          "score": 0.608
         },
         {
           "number": "355",
-          "score": 0.6045
+          "score": 0.6038
         },
         {
           "number": "159",
-          "score": 0.6039
+          "score": 0.6033
         }
       ]
     },
@@ -11192,27 +11192,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.6623
+          "score": 0.6615
         },
         {
           "number": "52",
-          "score": 0.6514
+          "score": 0.6487
         },
         {
           "number": "168",
-          "score": 0.6471
+          "score": 0.646
         },
         {
           "number": "150",
-          "score": 0.6241
+          "score": 0.6218
+        },
+        {
+          "number": "105",
+          "score": 0.6191
         },
         {
           "number": "324",
-          "score": 0.616
-        },
-        {
-          "number": "147",
-          "score": 0.6145
+          "score": 0.6148
         }
       ]
     },
@@ -11267,27 +11267,27 @@
       "similar_issues": [
         {
           "number": "302",
-          "score": 0.5921
+          "score": 0.5903
         },
         {
           "number": "128",
-          "score": 0.5681
+          "score": 0.5639
         },
         {
           "number": "235",
-          "score": 0.5624
+          "score": 0.5605
         },
         {
           "number": "43",
-          "score": 0.5575
+          "score": 0.5553
         },
         {
           "number": "52",
-          "score": 0.548
+          "score": 0.5473
         },
         {
           "number": "319",
-          "score": 0.545
+          "score": 0.5429
         }
       ]
     },
@@ -11344,27 +11344,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.6801
+          "score": 0.6794
         },
         {
           "number": "105",
-          "score": 0.6534
+          "score": 0.6615
         },
         {
           "number": "263",
-          "score": 0.644
+          "score": 0.6445
         },
         {
           "number": "120",
-          "score": 0.6369
+          "score": 0.6385
         },
         {
           "number": "100",
-          "score": 0.6363
+          "score": 0.6369
         },
         {
-          "number": "106",
-          "score": 0.636
+          "number": "2",
+          "score": 0.6366
         }
       ]
     },
@@ -11421,27 +11421,27 @@
       "similar_issues": [
         {
           "number": "152",
-          "score": 0.6342
+          "score": 0.6336
         },
         {
           "number": "153",
-          "score": 0.6321
+          "score": 0.6318
         },
         {
           "number": "182",
-          "score": 0.6082
+          "score": 0.6078
         },
         {
           "number": "147",
-          "score": 0.6003
+          "score": 0.5996
         },
         {
           "number": "337",
-          "score": 0.5999
+          "score": 0.5994
         },
         {
           "number": "339",
-          "score": 0.5954
+          "score": 0.5952
         }
       ]
     },
@@ -11496,26 +11496,26 @@
       "similar_issues": [
         {
           "number": "153",
-          "score": 0.6542
+          "score": 0.6541
         },
         {
           "number": "151",
-          "score": 0.6342
+          "score": 0.6336
         },
         {
           "number": "112",
-          "score": 0.6152
-        },
-        {
-          "number": "52",
-          "score": 0.6109
+          "score": 0.615
         },
         {
           "number": "191",
           "score": 0.6101
         },
         {
-          "number": "238",
+          "number": "52",
+          "score": 0.6088
+        },
+        {
+          "number": "202",
           "score": 0.597
         }
       ]
@@ -11572,27 +11572,27 @@
       "similar_issues": [
         {
           "number": "152",
-          "score": 0.6542
+          "score": 0.6541
         },
         {
           "number": "191",
-          "score": 0.6528
+          "score": 0.6524
         },
         {
           "number": "151",
-          "score": 0.6321
+          "score": 0.6318
         },
         {
           "number": "111",
-          "score": 0.6012
+          "score": 0.601
         },
         {
           "number": "143",
-          "score": 0.5902
+          "score": 0.5898
         },
         {
           "number": "11",
-          "score": 0.583
+          "score": 0.5823
         }
       ]
     },
@@ -11646,27 +11646,27 @@
       "similar_issues": [
         {
           "number": "223",
-          "score": 0.7227
+          "score": 0.7221
         },
         {
           "number": "4",
-          "score": 0.6959
+          "score": 0.6952
         },
         {
           "number": "190",
-          "score": 0.6648
+          "score": 0.6659
         },
         {
           "number": "57",
-          "score": 0.6634
+          "score": 0.6648
         },
         {
           "number": "5",
-          "score": 0.6618
+          "score": 0.6608
         },
         {
           "number": "192",
-          "score": 0.6567
+          "score": 0.6545
         }
       ]
     },
@@ -11721,27 +11721,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.7019
+          "score": 0.6952
         },
         {
           "number": "21",
-          "score": 0.676
+          "score": 0.6754
         },
         {
           "number": "57",
-          "score": 0.6653
+          "score": 0.6641
         },
         {
           "number": "17",
-          "score": 0.6612
+          "score": 0.6608
         },
         {
           "number": "9",
-          "score": 0.6573
+          "score": 0.6567
         },
         {
-          "number": "195",
-          "score": 0.6503
+          "number": "52",
+          "score": 0.6504
         }
       ]
     },
@@ -11796,15 +11796,15 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.7016
+          "score": 0.7008
         },
         {
           "number": "115",
-          "score": 0.6578
+          "score": 0.6566
         },
         {
           "number": "17",
-          "score": 0.6531
+          "score": 0.6538
         },
         {
           "number": "106",
@@ -11812,11 +11812,11 @@
         },
         {
           "number": "69",
-          "score": 0.6463
+          "score": 0.6473
         },
         {
           "number": "114",
-          "score": 0.6417
+          "score": 0.644
         }
       ]
     },
@@ -11870,27 +11870,27 @@
       "similar_issues": [
         {
           "number": "17",
-          "score": 0.6591
+          "score": 0.6575
         },
         {
           "number": "21",
-          "score": 0.6295
-        },
-        {
-          "number": "195",
-          "score": 0.622
+          "score": 0.6286
         },
         {
           "number": "120",
-          "score": 0.6212
+          "score": 0.6209
         },
         {
           "number": "14",
-          "score": 0.619
+          "score": 0.6176
+        },
+        {
+          "number": "195",
+          "score": 0.6175
         },
         {
           "number": "302",
-          "score": 0.6182
+          "score": 0.617
         }
       ]
     },
@@ -11947,27 +11947,27 @@
       "similar_issues": [
         {
           "number": "71",
-          "score": 0.568
-        },
-        {
-          "number": "120",
-          "score": 0.5607
+          "score": 0.5669
         },
         {
           "number": "185",
           "score": 0.5596
         },
         {
-          "number": "128",
-          "score": 0.5453
+          "number": "120",
+          "score": 0.5594
         },
         {
-          "number": "157",
+          "number": "128",
           "score": 0.544
         },
         {
-          "number": "64",
-          "score": 0.5392
+          "number": "157",
+          "score": 0.5435
+        },
+        {
+          "number": "118",
+          "score": 0.5389
         }
       ]
     },
@@ -12023,27 +12023,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6646
+          "score": 0.6552
         },
         {
           "number": "228",
-          "score": 0.6459
+          "score": 0.6449
         },
         {
           "number": "235",
-          "score": 0.6371
-        },
-        {
-          "number": "106",
-          "score": 0.63
+          "score": 0.6365
         },
         {
           "number": "300",
-          "score": 0.6297
+          "score": 0.6294
+        },
+        {
+          "number": "106",
+          "score": 0.6286
         },
         {
           "number": "27",
-          "score": 0.6286
+          "score": 0.6279
         }
       ]
     },
@@ -12102,23 +12102,23 @@
         },
         {
           "number": "106",
-          "score": 0.6422
+          "score": 0.6406
         },
         {
           "number": "161",
-          "score": 0.637
+          "score": 0.6365
         },
         {
           "number": "292",
-          "score": 0.6345
-        },
-        {
-          "number": "162",
-          "score": 0.6291
+          "score": 0.6333
         },
         {
           "number": "296",
-          "score": 0.6288
+          "score": 0.6284
+        },
+        {
+          "number": "162",
+          "score": 0.6273
         }
       ]
     },
@@ -12173,19 +12173,19 @@
       "similar_issues": [
         {
           "number": "122",
-          "score": 0.7139
+          "score": 0.7141
         },
         {
           "number": "162",
-          "score": 0.6871
+          "score": 0.687
         },
         {
           "number": "302",
-          "score": 0.6633
+          "score": 0.6634
         },
         {
           "number": "354",
-          "score": 0.6629
+          "score": 0.6633
         },
         {
           "number": "212",
@@ -12193,7 +12193,7 @@
         },
         {
           "number": "296",
-          "score": 0.6603
+          "score": 0.6599
         }
       ]
     },
@@ -12248,27 +12248,27 @@
       "similar_issues": [
         {
           "number": "161",
-          "score": 0.6871
+          "score": 0.687
         },
         {
           "number": "122",
-          "score": 0.6736
-        },
-        {
-          "number": "74",
-          "score": 0.6504
+          "score": 0.6729
         },
         {
           "number": "302",
-          "score": 0.6501
+          "score": 0.65
+        },
+        {
+          "number": "74",
+          "score": 0.649
         },
         {
           "number": "305",
-          "score": 0.6463
+          "score": 0.6459
         },
         {
           "number": "264",
-          "score": 0.6448
+          "score": 0.6444
         }
       ]
     },
@@ -12325,27 +12325,27 @@
       "similar_issues": [
         {
           "number": "26",
-          "score": 0.6217
-        },
-        {
-          "number": "159",
-          "score": 0.603
+          "score": 0.6212
         },
         {
           "number": "123",
-          "score": 0.602
+          "score": 0.6023
+        },
+        {
+          "number": "159",
+          "score": 0.6022
         },
         {
           "number": "128",
-          "score": 0.5926
+          "score": 0.5899
         },
         {
           "number": "29",
-          "score": 0.5868
+          "score": 0.5865
         },
         {
           "number": "235",
-          "score": 0.5854
+          "score": 0.5845
         }
       ]
     },
@@ -12400,27 +12400,27 @@
       "similar_issues": [
         {
           "number": "159",
-          "score": 0.5807
+          "score": 0.5816
         },
         {
           "number": "302",
-          "score": 0.5797
+          "score": 0.5805
         },
         {
           "number": "166",
-          "score": 0.5647
+          "score": 0.5653
         },
         {
           "number": "294",
-          "score": 0.5622
+          "score": 0.563
         },
         {
           "number": "133",
-          "score": 0.5613
+          "score": 0.5615
         },
         {
-          "number": "272",
-          "score": 0.5573
+          "number": "27",
+          "score": 0.558
         }
       ]
     },
@@ -12476,27 +12476,27 @@
       "similar_issues": [
         {
           "number": "265",
-          "score": 0.6963
+          "score": 0.6971
         },
         {
           "number": "27",
-          "score": 0.6766
+          "score": 0.6758
         },
         {
           "number": "105",
-          "score": 0.6601
+          "score": 0.6635
         },
         {
           "number": "114",
-          "score": 0.6405
+          "score": 0.6454
+        },
+        {
+          "number": "95",
+          "score": 0.6321
         },
         {
           "number": "195",
-          "score": 0.6333
-        },
-        {
-          "number": "38",
-          "score": 0.6305
+          "score": 0.6306
         }
       ]
     },
@@ -12552,27 +12552,27 @@
       "similar_issues": [
         {
           "number": "106",
-          "score": 0.6241
-        },
-        {
-          "number": "120",
-          "score": 0.6075
-        },
-        {
-          "number": "238",
-          "score": 0.604
+          "score": 0.6225
         },
         {
           "number": "319",
-          "score": 0.6032
+          "score": 0.6031
+        },
+        {
+          "number": "238",
+          "score": 0.6018
         },
         {
           "number": "337",
-          "score": 0.5998
+          "score": 0.599
         },
         {
           "number": "332",
-          "score": 0.5971
+          "score": 0.5959
+        },
+        {
+          "number": "266",
+          "score": 0.5957
         }
       ]
     },
@@ -12628,27 +12628,27 @@
       "similar_issues": [
         {
           "number": "29",
-          "score": 0.6781
+          "score": 0.6799
         },
         {
           "number": "27",
-          "score": 0.6618
+          "score": 0.6621
         },
         {
           "number": "176",
-          "score": 0.6569
+          "score": 0.6573
         },
         {
           "number": "267",
-          "score": 0.6538
+          "score": 0.657
         },
         {
           "number": "207",
-          "score": 0.6472
+          "score": 0.6476
         },
         {
-          "number": "120",
-          "score": 0.6381
+          "number": "335",
+          "score": 0.6399
         }
       ]
     },
@@ -12702,24 +12702,24 @@
       ],
       "similar_issues": [
         {
-          "number": "148",
-          "score": 0.6471
+          "number": "129",
+          "score": 0.6497
         },
         {
-          "number": "129",
-          "score": 0.6418
+          "number": "148",
+          "score": 0.646
         },
         {
           "number": "85",
-          "score": 0.6417
+          "score": 0.6419
         },
         {
           "number": "334",
-          "score": 0.6294
+          "score": 0.6295
         },
         {
           "number": "208",
-          "score": 0.6109
+          "score": 0.6113
         },
         {
           "number": "271",
@@ -12777,27 +12777,27 @@
       "similar_issues": [
         {
           "number": "130",
-          "score": 0.7344
+          "score": 0.7329
         },
         {
           "number": "207",
-          "score": 0.6858
+          "score": 0.6862
         },
         {
           "number": "120",
-          "score": 0.6516
+          "score": 0.6489
         },
         {
           "number": "238",
-          "score": 0.6456
+          "score": 0.6452
         },
         {
           "number": "305",
-          "score": 0.6455
+          "score": 0.6452
         },
         {
           "number": "85",
-          "score": 0.642
+          "score": 0.6418
         }
       ]
     },
@@ -12851,27 +12851,27 @@
       "similar_issues": [
         {
           "number": "238",
-          "score": 0.6746
+          "score": 0.6751
         },
         {
           "number": "38",
-          "score": 0.6698
+          "score": 0.6707
         },
         {
           "number": "130",
-          "score": 0.6691
+          "score": 0.6661
         },
         {
           "number": "207",
-          "score": 0.6538
+          "score": 0.6559
         },
         {
           "number": "93",
-          "score": 0.6487
+          "score": 0.6442
         },
         {
-          "number": "52",
-          "score": 0.642
+          "number": "27",
+          "score": 0.6407
         }
       ]
     },
@@ -12926,27 +12926,27 @@
       "similar_issues": [
         {
           "number": "172",
-          "score": 0.6471
+          "score": 0.6477
         },
         {
           "number": "174",
-          "score": 0.6388
+          "score": 0.6379
         },
         {
           "number": "175",
-          "score": 0.6313
-        },
-        {
-          "number": "173",
-          "score": 0.6201
+          "score": 0.6318
         },
         {
           "number": "337",
           "score": 0.6192
         },
         {
+          "number": "173",
+          "score": 0.6191
+        },
+        {
           "number": "306",
-          "score": 0.6034
+          "score": 0.6035
         }
       ]
     },
@@ -13004,27 +13004,27 @@
       "similar_issues": [
         {
           "number": "173",
-          "score": 0.6751
+          "score": 0.6737
         },
         {
           "number": "177",
-          "score": 0.6624
-        },
-        {
-          "number": "174",
-          "score": 0.6495
+          "score": 0.6604
         },
         {
           "number": "171",
+          "score": 0.6477
+        },
+        {
+          "number": "174",
           "score": 0.6471
         },
         {
           "number": "210",
-          "score": 0.6384
+          "score": 0.6386
         },
         {
           "number": "212",
-          "score": 0.6377
+          "score": 0.6369
         }
       ]
     },
@@ -13078,27 +13078,27 @@
       "similar_issues": [
         {
           "number": "174",
-          "score": 0.6904
+          "score": 0.6892
         },
         {
           "number": "175",
-          "score": 0.6772
+          "score": 0.676
         },
         {
           "number": "172",
-          "score": 0.6751
+          "score": 0.6737
         },
         {
           "number": "177",
-          "score": 0.6684
-        },
-        {
-          "number": "93",
-          "score": 0.6266
+          "score": 0.6669
         },
         {
           "number": "212",
-          "score": 0.6253
+          "score": 0.625
+        },
+        {
+          "number": "93",
+          "score": 0.6244
         }
       ]
     },
@@ -13153,27 +13153,27 @@
       "similar_issues": [
         {
           "number": "173",
-          "score": 0.6904
+          "score": 0.6892
         },
         {
           "number": "175",
-          "score": 0.6741
+          "score": 0.6727
         },
         {
           "number": "39",
-          "score": 0.6678
+          "score": 0.6675
         },
         {
           "number": "178",
-          "score": 0.651
+          "score": 0.6504
         },
         {
           "number": "172",
-          "score": 0.6495
+          "score": 0.6471
         },
         {
           "number": "2",
-          "score": 0.6397
+          "score": 0.6415
         }
       ]
     },
@@ -13229,27 +13229,27 @@
       "similar_issues": [
         {
           "number": "173",
-          "score": 0.6772
+          "score": 0.676
         },
         {
           "number": "174",
-          "score": 0.6741
+          "score": 0.6727
         },
         {
           "number": "177",
-          "score": 0.6595
+          "score": 0.6583
         },
         {
           "number": "171",
-          "score": 0.6313
+          "score": 0.6318
         },
         {
           "number": "172",
-          "score": 0.6236
+          "score": 0.622
         },
         {
           "number": "178",
-          "score": 0.608
+          "score": 0.6072
         }
       ]
     },
@@ -13303,28 +13303,28 @@
       ],
       "similar_issues": [
         {
-          "number": "167",
-          "score": 0.6569
+          "number": "276",
+          "score": 0.6579
         },
         {
-          "number": "276",
-          "score": 0.6566
+          "number": "167",
+          "score": 0.6573
         },
         {
           "number": "260",
-          "score": 0.6546
+          "score": 0.6539
         },
         {
           "number": "95",
-          "score": 0.6431
+          "score": 0.6449
         },
         {
           "number": "43",
-          "score": 0.6369
+          "score": 0.6375
         },
         {
-          "number": "38",
-          "score": 0.6359
+          "number": "267",
+          "score": 0.6366
         }
       ]
     },
@@ -13381,27 +13381,27 @@
       "similar_issues": [
         {
           "number": "173",
-          "score": 0.6684
+          "score": 0.6669
         },
         {
           "number": "172",
-          "score": 0.6624
+          "score": 0.6604
         },
         {
           "number": "175",
-          "score": 0.6595
+          "score": 0.6583
         },
         {
           "number": "181",
-          "score": 0.6576
+          "score": 0.6563
         },
         {
           "number": "174",
-          "score": 0.6289
+          "score": 0.6277
         },
         {
           "number": "216",
-          "score": 0.6172
+          "score": 0.6161
         }
       ]
     },
@@ -13456,23 +13456,23 @@
       "similar_issues": [
         {
           "number": "174",
-          "score": 0.651
+          "score": 0.6504
         },
         {
           "number": "278",
-          "score": 0.6297
+          "score": 0.6307
         },
         {
           "number": "281",
-          "score": 0.6184
+          "score": 0.6188
         },
         {
           "number": "307",
-          "score": 0.6146
+          "score": 0.6147
         },
         {
           "number": "38",
-          "score": 0.613
+          "score": 0.6132
         },
         {
           "number": "106",
@@ -13529,27 +13529,27 @@
       "similar_issues": [
         {
           "number": "279",
-          "score": 0.6615
+          "score": 0.6619
         },
         {
           "number": "95",
-          "score": 0.6465
+          "score": 0.6454
         },
         {
           "number": "176",
-          "score": 0.6316
+          "score": 0.6323
         },
         {
           "number": "267",
-          "score": 0.6237
+          "score": 0.6238
         },
         {
           "number": "3",
-          "score": 0.6185
+          "score": 0.6186
         },
         {
           "number": "192",
-          "score": 0.6179
+          "score": 0.617
         }
       ]
     },
@@ -13605,27 +13605,27 @@
       "similar_issues": [
         {
           "number": "321",
-          "score": 0.6
+          "score": 0.6004
         },
         {
           "number": "238",
-          "score": 0.5978
+          "score": 0.597
         },
         {
           "number": "43",
-          "score": 0.5878
+          "score": 0.5893
         },
         {
           "number": "131",
-          "score": 0.5786
+          "score": 0.5781
         },
         {
           "number": "280",
-          "score": 0.5771
+          "score": 0.5774
         },
         {
           "number": "271",
-          "score": 0.5735
+          "score": 0.5745
         }
       ]
     },
@@ -13681,19 +13681,19 @@
       "similar_issues": [
         {
           "number": "177",
-          "score": 0.6576
+          "score": 0.6563
         },
         {
           "number": "278",
-          "score": 0.6479
+          "score": 0.6478
         },
         {
           "number": "216",
-          "score": 0.6144
+          "score": 0.6139
         },
         {
           "number": "331",
-          "score": 0.6119
+          "score": 0.612
         },
         {
           "number": "284",
@@ -13756,27 +13756,27 @@
       "similar_issues": [
         {
           "number": "151",
-          "score": 0.6082
+          "score": 0.6078
         },
         {
           "number": "224",
-          "score": 0.5927
-        },
-        {
-          "number": "106",
-          "score": 0.5744
+          "score": 0.5925
         },
         {
           "number": "181",
-          "score": 0.5742
+          "score": 0.5737
+        },
+        {
+          "number": "106",
+          "score": 0.5733
         },
         {
           "number": "49",
-          "score": 0.5515
+          "score": 0.5506
         },
         {
           "number": "337",
-          "score": 0.5507
+          "score": 0.5501
         }
       ]
     },
@@ -13832,27 +13832,27 @@
       "similar_issues": [
         {
           "number": "337",
-          "score": 0.6582
+          "score": 0.6586
         },
         {
           "number": "161",
-          "score": 0.6279
-        },
-        {
-          "number": "212",
-          "score": 0.6174
-        },
-        {
-          "number": "107",
-          "score": 0.6159
+          "score": 0.6276
         },
         {
           "number": "63",
-          "score": 0.6156
+          "score": 0.6202
+        },
+        {
+          "number": "212",
+          "score": 0.618
         },
         {
           "number": "338",
-          "score": 0.6155
+          "score": 0.6157
+        },
+        {
+          "number": "107",
+          "score": 0.6152
         }
       ]
     },
@@ -13909,27 +13909,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.6581
+          "score": 0.6556
         },
         {
           "number": "2",
-          "score": 0.6513
+          "score": 0.6501
         },
         {
           "number": "7",
-          "score": 0.6415
+          "score": 0.6405
         },
         {
           "number": "320",
-          "score": 0.6328
+          "score": 0.6321
+        },
+        {
+          "number": "200",
+          "score": 0.631
         },
         {
           "number": "324",
-          "score": 0.6313
-        },
-        {
-          "number": "337",
-          "score": 0.6312
+          "score": 0.6304
         }
       ]
     },
@@ -13983,28 +13983,28 @@
       ],
       "similar_issues": [
         {
-          "number": "97",
-          "score": 0.6569
-        },
-        {
           "number": "105",
-          "score": 0.6525
+          "score": 0.6559
         },
         {
-          "number": "120",
-          "score": 0.6453
+          "number": "97",
+          "score": 0.6526
         },
         {
           "number": "285",
-          "score": 0.6432
+          "score": 0.6439
+        },
+        {
+          "number": "120",
+          "score": 0.6428
         },
         {
           "number": "106",
-          "score": 0.6405
+          "score": 0.6406
         },
         {
           "number": "156",
-          "score": 0.6341
+          "score": 0.6335
         }
       ]
     },
@@ -14060,27 +14060,27 @@
       "similar_issues": [
         {
           "number": "288",
-          "score": 0.6586
+          "score": 0.6585
         },
         {
           "number": "52",
-          "score": 0.6578
+          "score": 0.6568
         },
         {
           "number": "105",
-          "score": 0.6554
+          "score": 0.6545
         },
         {
           "number": "188",
-          "score": 0.6402
+          "score": 0.6395
         },
         {
           "number": "192",
-          "score": 0.6313
+          "score": 0.6304
         },
         {
-          "number": "100",
-          "score": 0.6257
+          "number": "4",
+          "score": 0.6247
         }
       ]
     },
@@ -14138,7 +14138,7 @@
       "similar_issues": [
         {
           "number": "196",
-          "score": 0.6266
+          "score": 0.6254
         },
         {
           "number": "1",
@@ -14146,19 +14146,19 @@
         },
         {
           "number": "201",
-          "score": 0.6135
+          "score": 0.6138
         },
         {
           "number": "4",
-          "score": 0.6026
+          "score": 0.6029
         },
         {
           "number": "327",
-          "score": 0.5993
+          "score": 0.5994
         },
         {
           "number": "56",
-          "score": 0.5991
+          "score": 0.599
         }
       ]
     },
@@ -14215,27 +14215,27 @@
       "similar_issues": [
         {
           "number": "186",
-          "score": 0.6402
+          "score": 0.6395
         },
         {
           "number": "288",
-          "score": 0.6215
+          "score": 0.6217
         },
         {
           "number": "192",
-          "score": 0.6183
+          "score": 0.6179
         },
         {
           "number": "289",
-          "score": 0.6175
+          "score": 0.6173
         },
         {
           "number": "225",
-          "score": 0.6154
+          "score": 0.6156
         },
         {
           "number": "107",
-          "score": 0.6089
+          "score": 0.606
         }
       ]
     },
@@ -14290,27 +14290,27 @@
       "similar_issues": [
         {
           "number": "59",
-          "score": 0.6194
+          "score": 0.6159
         },
         {
           "number": "222",
-          "score": 0.6036
+          "score": 0.6031
         },
         {
           "number": "324",
-          "score": 0.5943
+          "score": 0.5938
         },
         {
           "number": "290",
-          "score": 0.5835
+          "score": 0.5839
         },
         {
           "number": "192",
-          "score": 0.5797
+          "score": 0.5788
         },
         {
           "number": "57",
-          "score": 0.5757
+          "score": 0.5759
         }
       ]
     },
@@ -14365,28 +14365,28 @@
       ],
       "similar_issues": [
         {
-          "number": "223",
-          "score": 0.6761
+          "number": "57",
+          "score": 0.678
         },
         {
-          "number": "57",
-          "score": 0.6744
+          "number": "223",
+          "score": 0.6769
         },
         {
           "number": "106",
-          "score": 0.6696
+          "score": 0.6697
         },
         {
           "number": "154",
-          "score": 0.6648
+          "score": 0.6659
         },
         {
           "number": "349",
-          "score": 0.6636
+          "score": 0.6637
         },
         {
           "number": "337",
-          "score": 0.6579
+          "score": 0.6597
         }
       ]
     },
@@ -14440,27 +14440,27 @@
       "similar_issues": [
         {
           "number": "112",
-          "score": 0.6615
+          "score": 0.6609
         },
         {
           "number": "59",
-          "score": 0.6554
+          "score": 0.6531
         },
         {
           "number": "153",
-          "score": 0.6528
+          "score": 0.6524
         },
         {
           "number": "190",
-          "score": 0.6441
+          "score": 0.6444
         },
         {
           "number": "192",
-          "score": 0.6429
+          "score": 0.6425
         },
         {
-          "number": "207",
-          "score": 0.6288
+          "number": "337",
+          "score": 0.6289
         }
       ]
     },
@@ -14517,27 +14517,27 @@
       "similar_issues": [
         {
           "number": "112",
-          "score": 0.6891
+          "score": 0.6889
         },
         {
           "number": "324",
-          "score": 0.6756
+          "score": 0.6753
         },
         {
           "number": "57",
-          "score": 0.6684
+          "score": 0.6696
         },
         {
           "number": "225",
-          "score": 0.6675
+          "score": 0.6676
         },
         {
           "number": "113",
-          "score": 0.6671
+          "score": 0.6663
         },
         {
           "number": "222",
-          "score": 0.6657
+          "score": 0.6642
         }
       ]
     },
@@ -14592,27 +14592,27 @@
       "similar_issues": [
         {
           "number": "242",
-          "score": 0.6705
+          "score": 0.6716
         },
         {
           "number": "192",
-          "score": 0.6596
+          "score": 0.66
         },
         {
           "number": "222",
-          "score": 0.655
+          "score": 0.6554
         },
         {
           "number": "326",
-          "score": 0.6442
+          "score": 0.6453
         },
         {
           "number": "114",
-          "score": 0.6432
+          "score": 0.6425
         },
         {
           "number": "17",
-          "score": 0.6338
+          "score": 0.6335
         }
       ]
     },
@@ -14665,27 +14665,27 @@
       "similar_issues": [
         {
           "number": "122",
-          "score": 0.6993
+          "score": 0.6978
         },
         {
           "number": "17",
-          "score": 0.6611
+          "score": 0.6587
         },
         {
           "number": "330",
-          "score": 0.6592
+          "score": 0.6574
         },
         {
           "number": "296",
-          "score": 0.6559
+          "score": 0.6544
         },
         {
           "number": "302",
-          "score": 0.6503
+          "score": 0.6487
         },
         {
-          "number": "195",
-          "score": 0.63
+          "number": "212",
+          "score": 0.6271
         }
       ]
     },
@@ -14741,27 +14741,27 @@
       "similar_issues": [
         {
           "number": "295",
-          "score": 0.6787
+          "score": 0.6759
         },
         {
           "number": "56",
-          "score": 0.6769
+          "score": 0.6725
         },
         {
           "number": "95",
-          "score": 0.67
+          "score": 0.6725
         },
         {
           "number": "334",
-          "score": 0.6623
+          "score": 0.6601
         },
         {
           "number": "106",
-          "score": 0.6616
+          "score": 0.6593
         },
         {
-          "number": "120",
-          "score": 0.6553
+          "number": "105",
+          "score": 0.6528
         }
       ]
     },
@@ -14817,27 +14817,27 @@
       "similar_issues": [
         {
           "number": "197",
-          "score": 0.7084
+          "score": 0.7065
         },
         {
           "number": "262",
-          "score": 0.6807
+          "score": 0.6787
         },
         {
           "number": "79",
-          "score": 0.6696
+          "score": 0.6716
         },
         {
           "number": "120",
-          "score": 0.6621
+          "score": 0.6577
         },
         {
           "number": "324",
-          "score": 0.6567
+          "score": 0.6563
         },
         {
           "number": "20",
-          "score": 0.6521
+          "score": 0.6511
         }
       ]
     },
@@ -14891,27 +14891,27 @@
       "similar_issues": [
         {
           "number": "196",
-          "score": 0.7084
+          "score": 0.7065
         },
         {
           "number": "329",
-          "score": 0.6416
-        },
-        {
-          "number": "195",
-          "score": 0.6305
+          "score": 0.6399
         },
         {
           "number": "52",
-          "score": 0.6301
+          "score": 0.6294
         },
         {
-          "number": "120",
-          "score": 0.623
+          "number": "195",
+          "score": 0.6264
         },
         {
           "number": "262",
-          "score": 0.6206
+          "score": 0.6194
+        },
+        {
+          "number": "95",
+          "score": 0.6175
         }
       ]
     },
@@ -14967,23 +14967,23 @@
       "similar_issues": [
         {
           "number": "196",
-          "score": 0.6221
+          "score": 0.6212
         },
         {
           "number": "127",
-          "score": 0.6132
+          "score": 0.6143
         },
         {
           "number": "80",
-          "score": 0.5904
+          "score": 0.5895
         },
         {
           "number": "72",
-          "score": 0.5879
+          "score": 0.5876
         },
         {
           "number": "81",
-          "score": 0.5821
+          "score": 0.5808
         },
         {
           "number": "327",
@@ -15041,28 +15041,28 @@
       ],
       "similar_issues": [
         {
-          "number": "100",
-          "score": 0.662
+          "number": "93",
+          "score": 0.663
         },
         {
-          "number": "93",
-          "score": 0.6615
+          "number": "100",
+          "score": 0.6625
         },
         {
           "number": "201",
-          "score": 0.6598
+          "score": 0.6591
         },
         {
           "number": "120",
-          "score": 0.6439
+          "score": 0.6418
         },
         {
           "number": "294",
-          "score": 0.6317
+          "score": 0.6313
         },
         {
           "number": "101",
-          "score": 0.6244
+          "score": 0.6265
         }
       ]
     },
@@ -15116,27 +15116,27 @@
       "similar_issues": [
         {
           "number": "201",
-          "score": 0.7453
+          "score": 0.7452
         },
         {
           "number": "100",
-          "score": 0.6731
+          "score": 0.6666
         },
         {
           "number": "120",
-          "score": 0.6608
+          "score": 0.6563
         },
         {
           "number": "302",
-          "score": 0.6334
+          "score": 0.6345
         },
         {
           "number": "184",
-          "score": 0.6294
+          "score": 0.631
         },
         {
-          "number": "155",
-          "score": 0.6263
+          "number": "207",
+          "score": 0.6273
         }
       ]
     },
@@ -15192,27 +15192,27 @@
       "similar_issues": [
         {
           "number": "200",
-          "score": 0.7453
+          "score": 0.7452
         },
         {
           "number": "294",
-          "score": 0.6899
+          "score": 0.6904
         },
         {
           "number": "329",
-          "score": 0.6775
+          "score": 0.678
         },
         {
           "number": "302",
-          "score": 0.6759
+          "score": 0.6762
         },
         {
           "number": "120",
-          "score": 0.673
+          "score": 0.6715
         },
         {
           "number": "27",
-          "score": 0.6661
+          "score": 0.6664
         }
       ]
     },
@@ -15267,27 +15267,27 @@
       "similar_issues": [
         {
           "number": "152",
-          "score": 0.5964
+          "score": 0.597
         },
         {
           "number": "232",
-          "score": 0.5895
+          "score": 0.5907
         },
         {
           "number": "266",
-          "score": 0.5816
-        },
-        {
-          "number": "238",
           "score": 0.5811
         },
         {
+          "number": "238",
+          "score": 0.581
+        },
+        {
           "number": "27",
-          "score": 0.5799
+          "score": 0.5802
         },
         {
           "number": "2",
-          "score": 0.5785
+          "score": 0.5793
         }
       ]
     },
@@ -15344,27 +15344,27 @@
       "similar_issues": [
         {
           "number": "332",
-          "score": 0.6722
+          "score": 0.6713
         },
         {
           "number": "355",
-          "score": 0.6674
-        },
-        {
-          "number": "269",
-          "score": 0.632
+          "score": 0.6665
         },
         {
           "number": "333",
-          "score": 0.6318
+          "score": 0.6312
+        },
+        {
+          "number": "269",
+          "score": 0.6306
         },
         {
           "number": "299",
-          "score": 0.6242
+          "score": 0.6232
         },
         {
-          "number": "301",
-          "score": 0.618
+          "number": "233",
+          "score": 0.617
         }
       ]
     },
@@ -15420,27 +15420,27 @@
       "similar_issues": [
         {
           "number": "207",
-          "score": 0.6526
+          "score": 0.652
         },
         {
           "number": "302",
-          "score": 0.6113
+          "score": 0.6121
         },
         {
           "number": "294",
-          "score": 0.5868
+          "score": 0.5863
         },
         {
           "number": "205",
-          "score": 0.5806
-        },
-        {
-          "number": "201",
-          "score": 0.5765
+          "score": 0.5816
         },
         {
           "number": "272",
-          "score": 0.5764
+          "score": 0.5775
+        },
+        {
+          "number": "201",
+          "score": 0.5763
         }
       ]
     },
@@ -15497,27 +15497,27 @@
       "similar_issues": [
         {
           "number": "235",
-          "score": 0.706
-        },
-        {
-          "number": "128",
-          "score": 0.6724
+          "score": 0.7062
         },
         {
           "number": "208",
-          "score": 0.6704
+          "score": 0.6714
+        },
+        {
+          "number": "128",
+          "score": 0.6706
         },
         {
           "number": "29",
-          "score": 0.6619
+          "score": 0.6618
         },
         {
           "number": "271",
-          "score": 0.6424
+          "score": 0.6422
         },
         {
           "number": "206",
-          "score": 0.6405
+          "score": 0.641
         }
       ]
     },
@@ -15573,27 +15573,27 @@
       "similar_issues": [
         {
           "number": "236",
-          "score": 0.6773
+          "score": 0.6764
         },
         {
           "number": "129",
-          "score": 0.6416
+          "score": 0.6432
         },
         {
           "number": "205",
-          "score": 0.6405
+          "score": 0.641
         },
         {
           "number": "207",
-          "score": 0.6297
+          "score": 0.6295
         },
         {
           "number": "208",
-          "score": 0.6248
+          "score": 0.6245
         },
         {
           "number": "168",
-          "score": 0.6095
+          "score": 0.6093
         }
       ]
     },
@@ -15650,27 +15650,27 @@
       "similar_issues": [
         {
           "number": "130",
-          "score": 0.6899
+          "score": 0.688
         },
         {
           "number": "169",
-          "score": 0.6858
+          "score": 0.6862
         },
         {
           "number": "238",
-          "score": 0.681
+          "score": 0.6812
         },
         {
           "number": "93",
-          "score": 0.6641
-        },
-        {
-          "number": "85",
-          "score": 0.658
+          "score": 0.6602
         },
         {
           "number": "272",
-          "score": 0.6575
+          "score": 0.6596
+        },
+        {
+          "number": "336",
+          "score": 0.6592
         }
       ]
     },
@@ -15725,11 +15725,11 @@
       "similar_issues": [
         {
           "number": "205",
-          "score": 0.6704
+          "score": 0.6714
         },
         {
           "number": "337",
-          "score": 0.6509
+          "score": 0.6508
         },
         {
           "number": "272",
@@ -15737,7 +15737,7 @@
         },
         {
           "number": "306",
-          "score": 0.6396
+          "score": 0.6394
         },
         {
           "number": "305",
@@ -15745,7 +15745,7 @@
         },
         {
           "number": "238",
-          "score": 0.6351
+          "score": 0.6341
         }
       ]
     },
@@ -15801,7 +15801,7 @@
       "similar_issues": [
         {
           "number": "238",
-          "score": 0.6402
+          "score": 0.6393
         },
         {
           "number": "89",
@@ -15809,11 +15809,11 @@
         },
         {
           "number": "239",
-          "score": 0.6364
+          "score": 0.636
         },
         {
           "number": "329",
-          "score": 0.6273
+          "score": 0.627
         },
         {
           "number": "219",
@@ -15821,7 +15821,7 @@
         },
         {
           "number": "306",
-          "score": 0.6171
+          "score": 0.6168
         }
       ]
     },
@@ -15876,7 +15876,7 @@
       "similar_issues": [
         {
           "number": "212",
-          "score": 0.6791
+          "score": 0.6782
         },
         {
           "number": "241",
@@ -15884,19 +15884,19 @@
         },
         {
           "number": "317",
-          "score": 0.6488
+          "score": 0.6484
         },
         {
           "number": "337",
-          "score": 0.648
+          "score": 0.6478
         },
         {
           "number": "302",
-          "score": 0.6462
+          "score": 0.6461
         },
         {
           "number": "172",
-          "score": 0.6384
+          "score": 0.6386
         }
       ]
     },
@@ -15950,27 +15950,27 @@
       "similar_issues": [
         {
           "number": "212",
-          "score": 0.6611
+          "score": 0.6596
         },
         {
           "number": "239",
-          "score": 0.6448
+          "score": 0.6438
         },
         {
           "number": "131",
-          "score": 0.6301
+          "score": 0.6282
         },
         {
           "number": "238",
-          "score": 0.6235
-        },
-        {
-          "number": "241",
-          "score": 0.6166
+          "score": 0.6231
         },
         {
           "number": "93",
-          "score": 0.6165
+          "score": 0.6178
+        },
+        {
+          "number": "129",
+          "score": 0.6177
         }
       ]
     },
@@ -16024,27 +16024,27 @@
       "similar_issues": [
         {
           "number": "302",
-          "score": 0.6956
+          "score": 0.6955
         },
         {
           "number": "337",
-          "score": 0.6829
+          "score": 0.6826
         },
         {
           "number": "306",
-          "score": 0.6824
+          "score": 0.6819
         },
         {
           "number": "210",
-          "score": 0.6791
-        },
-        {
-          "number": "317",
-          "score": 0.6734
+          "score": 0.6782
         },
         {
           "number": "272",
-          "score": 0.6727
+          "score": 0.6726
+        },
+        {
+          "number": "317",
+          "score": 0.6726
         }
       ]
     },
@@ -16095,27 +16095,27 @@
       "similar_issues": [
         {
           "number": "80",
-          "score": 0.7065
+          "score": 0.7038
         },
         {
           "number": "127",
-          "score": 0.6955
+          "score": 0.6964
         },
         {
           "number": "214",
-          "score": 0.6572
+          "score": 0.6595
         },
         {
           "number": "243",
-          "score": 0.6565
+          "score": 0.6586
         },
         {
           "number": "217",
-          "score": 0.6451
+          "score": 0.6449
         },
         {
           "number": "220",
-          "score": 0.6318
+          "score": 0.6291
         }
       ]
     },
@@ -16168,27 +16168,27 @@
       "similar_issues": [
         {
           "number": "217",
-          "score": 0.7188
+          "score": 0.7171
         },
         {
           "number": "215",
-          "score": 0.7103
+          "score": 0.7088
         },
         {
           "number": "245",
-          "score": 0.6817
+          "score": 0.6808
         },
         {
           "number": "244",
-          "score": 0.6659
+          "score": 0.6643
         },
         {
           "number": "243",
-          "score": 0.6606
+          "score": 0.6603
         },
         {
           "number": "213",
-          "score": 0.6572
+          "score": 0.6595
         }
       ]
     },
@@ -16243,27 +16243,27 @@
       "similar_issues": [
         {
           "number": "214",
-          "score": 0.7103
+          "score": 0.7088
         },
         {
           "number": "217",
-          "score": 0.6938
+          "score": 0.6935
         },
         {
           "number": "243",
-          "score": 0.6684
+          "score": 0.6687
         },
         {
           "number": "245",
-          "score": 0.6516
+          "score": 0.6518
         },
         {
           "number": "218",
-          "score": 0.6389
+          "score": 0.6388
         },
         {
           "number": "213",
-          "score": 0.6212
+          "score": 0.6214
         }
       ]
     },
@@ -16317,27 +16317,27 @@
       "similar_issues": [
         {
           "number": "193",
-          "score": 0.6178
+          "score": 0.6183
         },
         {
           "number": "177",
-          "score": 0.6172
+          "score": 0.6161
         },
         {
           "number": "181",
-          "score": 0.6144
+          "score": 0.6139
         },
         {
           "number": "220",
-          "score": 0.5986
-        },
-        {
-          "number": "245",
-          "score": 0.5972
+          "score": 0.5958
         },
         {
           "number": "311",
-          "score": 0.5955
+          "score": 0.5945
+        },
+        {
+          "number": "245",
+          "score": 0.5909
         }
       ]
     },
@@ -16392,19 +16392,19 @@
       "similar_issues": [
         {
           "number": "214",
-          "score": 0.7188
+          "score": 0.7171
         },
         {
           "number": "215",
-          "score": 0.6938
+          "score": 0.6935
         },
         {
           "number": "243",
-          "score": 0.6623
+          "score": 0.6619
         },
         {
           "number": "213",
-          "score": 0.6451
+          "score": 0.6449
         },
         {
           "number": "245",
@@ -16412,7 +16412,7 @@
         },
         {
           "number": "220",
-          "score": 0.637
+          "score": 0.6369
         }
       ]
     },
@@ -16468,27 +16468,27 @@
       "similar_issues": [
         {
           "number": "316",
-          "score": 0.6854
+          "score": 0.685
         },
         {
           "number": "215",
-          "score": 0.6389
-        },
-        {
-          "number": "217",
-          "score": 0.6334
+          "score": 0.6388
         },
         {
           "number": "101",
-          "score": 0.6309
+          "score": 0.6364
+        },
+        {
+          "number": "217",
+          "score": 0.6321
         },
         {
           "number": "238",
-          "score": 0.6279
+          "score": 0.6286
         },
         {
           "number": "47",
-          "score": 0.627
+          "score": 0.6246
         }
       ]
     },
@@ -16541,27 +16541,27 @@
       "similar_issues": [
         {
           "number": "319",
-          "score": 0.6884
+          "score": 0.6879
         },
         {
           "number": "52",
-          "score": 0.6667
+          "score": 0.6653
         },
         {
           "number": "222",
-          "score": 0.6516
+          "score": 0.6504
         },
         {
           "number": "105",
-          "score": 0.643
+          "score": 0.6454
         },
         {
           "number": "288",
-          "score": 0.6425
+          "score": 0.642
         },
         {
           "number": "113",
-          "score": 0.6216
+          "score": 0.6223
         }
       ]
     },
@@ -16617,27 +16617,27 @@
       "similar_issues": [
         {
           "number": "222",
-          "score": 0.6554
+          "score": 0.6548
         },
         {
           "number": "217",
-          "score": 0.637
+          "score": 0.6369
         },
         {
           "number": "213",
-          "score": 0.6318
-        },
-        {
-          "number": "243",
-          "score": 0.6276
-        },
-        {
-          "number": "228",
-          "score": 0.6271
+          "score": 0.6291
         },
         {
           "number": "321",
           "score": 0.6271
+        },
+        {
+          "number": "228",
+          "score": 0.6266
+        },
+        {
+          "number": "243",
+          "score": 0.6259
         }
       ]
     },
@@ -16693,27 +16693,27 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.6316
+          "score": 0.6317
         },
         {
           "number": "2",
-          "score": 0.6224
+          "score": 0.6213
         },
         {
           "number": "317",
-          "score": 0.6181
-        },
-        {
-          "number": "105",
-          "score": 0.6153
+          "score": 0.6182
         },
         {
           "number": "1",
-          "score": 0.6146
+          "score": 0.6148
+        },
+        {
+          "number": "105",
+          "score": 0.6148
         },
         {
           "number": "319",
-          "score": 0.6066
+          "score": 0.6064
         }
       ]
     },
@@ -16770,27 +16770,27 @@
       "similar_issues": [
         {
           "number": "324",
-          "score": 0.7012
+          "score": 0.7005
         },
         {
           "number": "326",
-          "score": 0.6829
+          "score": 0.6823
         },
         {
           "number": "329",
-          "score": 0.6761
+          "score": 0.6754
         },
         {
           "number": "52",
-          "score": 0.6699
+          "score": 0.6687
         },
         {
           "number": "340",
-          "score": 0.6683
+          "score": 0.6676
         },
         {
-          "number": "192",
-          "score": 0.6657
+          "number": "225",
+          "score": 0.6643
         }
       ]
     },
@@ -16848,27 +16848,27 @@
       "similar_issues": [
         {
           "number": "154",
-          "score": 0.7227
+          "score": 0.7221
         },
         {
           "number": "190",
-          "score": 0.6761
+          "score": 0.6769
         },
         {
           "number": "4",
-          "score": 0.672
+          "score": 0.6729
         },
         {
           "number": "57",
-          "score": 0.6659
+          "score": 0.6685
         },
         {
           "number": "5",
-          "score": 0.6638
+          "score": 0.6643
         },
         {
           "number": "224",
-          "score": 0.6523
+          "score": 0.6514
         }
       ]
     },
@@ -16923,27 +16923,27 @@
       "similar_issues": [
         {
           "number": "222",
-          "score": 0.6562
+          "score": 0.6538
         },
         {
           "number": "223",
-          "score": 0.6523
+          "score": 0.6514
         },
         {
           "number": "225",
-          "score": 0.6458
+          "score": 0.646
         },
         {
           "number": "324",
-          "score": 0.6307
-        },
-        {
-          "number": "106",
-          "score": 0.6228
+          "score": 0.6304
         },
         {
           "number": "294",
-          "score": 0.6223
+          "score": 0.6236
+        },
+        {
+          "number": "106",
+          "score": 0.6231
         }
       ]
     },
@@ -16997,19 +16997,19 @@
       "similar_issues": [
         {
           "number": "325",
-          "score": 0.6951
+          "score": 0.6954
         },
         {
           "number": "324",
-          "score": 0.6766
+          "score": 0.6765
         },
         {
           "number": "112",
-          "score": 0.6716
+          "score": 0.6713
         },
         {
           "number": "192",
-          "score": 0.6675
+          "score": 0.6676
         },
         {
           "number": "222",
@@ -17017,7 +17017,7 @@
         },
         {
           "number": "317",
-          "score": 0.651
+          "score": 0.6515
         }
       ]
     },
@@ -17074,27 +17074,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6745
+          "score": 0.671
         },
         {
           "number": "21",
-          "score": 0.6612
+          "score": 0.6622
         },
         {
           "number": "260",
-          "score": 0.6539
+          "score": 0.6557
         },
         {
           "number": "113",
-          "score": 0.6501
+          "score": 0.65
+        },
+        {
+          "number": "11",
+          "score": 0.6481
         },
         {
           "number": "17",
-          "score": 0.6473
-        },
-        {
-          "number": "14",
-          "score": 0.6469
+          "score": 0.6471
         }
       ]
     },
@@ -17150,27 +17150,27 @@
       "similar_issues": [
         {
           "number": "302",
-          "score": 0.6232
+          "score": 0.6244
         },
         {
           "number": "337",
-          "score": 0.6155
+          "score": 0.6161
         },
         {
           "number": "229",
-          "score": 0.6103
+          "score": 0.6097
         },
         {
           "number": "224",
-          "score": 0.6001
+          "score": 0.6005
         },
         {
           "number": "351",
-          "score": 0.5975
+          "score": 0.5969
         },
         {
           "number": "284",
-          "score": 0.5934
+          "score": 0.5949
         }
       ]
     },
@@ -17224,27 +17224,27 @@
       "similar_issues": [
         {
           "number": "120",
-          "score": 0.6638
+          "score": 0.6585
         },
         {
           "number": "222",
-          "score": 0.6573
+          "score": 0.6574
         },
         {
           "number": "238",
-          "score": 0.6474
+          "score": 0.6469
         },
         {
           "number": "159",
-          "score": 0.6459
+          "score": 0.6449
         },
         {
           "number": "329",
-          "score": 0.6422
+          "score": 0.6417
         },
         {
           "number": "106",
-          "score": 0.6415
+          "score": 0.6403
         }
       ]
     },
@@ -17301,27 +17301,27 @@
       "similar_issues": [
         {
           "number": "298",
-          "score": 0.7024
+          "score": 0.7012
         },
         {
           "number": "330",
-          "score": 0.7018
+          "score": 0.7008
         },
         {
           "number": "122",
-          "score": 0.6966
-        },
-        {
-          "number": "352",
           "score": 0.694
         },
         {
+          "number": "352",
+          "score": 0.6918
+        },
+        {
           "number": "302",
-          "score": 0.6898
+          "score": 0.6869
         },
         {
           "number": "264",
-          "score": 0.681
+          "score": 0.6797
         }
       ]
     },
@@ -17376,27 +17376,27 @@
       "similar_issues": [
         {
           "number": "330",
-          "score": 0.6092
+          "score": 0.6111
         },
         {
           "number": "24",
-          "score": 0.6053
+          "score": 0.604
         },
         {
           "number": "25",
-          "score": 0.6015
+          "score": 0.6018
         },
         {
           "number": "294",
-          "score": 0.5994
+          "score": 0.5981
         },
         {
           "number": "280",
-          "score": 0.5944
+          "score": 0.5929
         },
         {
           "number": "238",
-          "score": 0.5921
+          "score": 0.5894
         }
       ]
     },
@@ -17449,27 +17449,27 @@
       "similar_issues": [
         {
           "number": "232",
-          "score": 0.6394
+          "score": 0.639
         },
         {
           "number": "329",
-          "score": 0.6248
+          "score": 0.6247
         },
         {
           "number": "126",
-          "score": 0.623
+          "score": 0.6193
         },
         {
           "number": "228",
-          "score": 0.6093
+          "score": 0.6092
         },
         {
           "number": "92",
-          "score": 0.6017
+          "score": 0.603
         },
         {
           "number": "235",
-          "score": 0.6014
+          "score": 0.6012
         }
       ]
     },
@@ -17523,27 +17523,27 @@
       "similar_issues": [
         {
           "number": "334",
-          "score": 0.6723
+          "score": 0.6721
         },
         {
           "number": "302",
-          "score": 0.66
+          "score": 0.6596
         },
         {
           "number": "329",
-          "score": 0.6575
+          "score": 0.6567
         },
         {
           "number": "332",
-          "score": 0.6436
+          "score": 0.6434
         },
         {
           "number": "231",
-          "score": 0.6394
+          "score": 0.639
         },
         {
           "number": "205",
-          "score": 0.6317
+          "score": 0.6318
         }
       ]
     },
@@ -17598,27 +17598,27 @@
       "similar_issues": [
         {
           "number": "234",
-          "score": 0.6303
+          "score": 0.6308
         },
         {
           "number": "203",
-          "score": 0.6178
+          "score": 0.617
         },
         {
           "number": "237",
-          "score": 0.6105
-        },
-        {
-          "number": "333",
-          "score": 0.6027
+          "score": 0.613
         },
         {
           "number": "193",
-          "score": 0.6022
+          "score": 0.6054
+        },
+        {
+          "number": "333",
+          "score": 0.6052
         },
         {
           "number": "331",
-          "score": 0.6022
+          "score": 0.6039
         }
       ]
     },
@@ -17673,27 +17673,27 @@
       "similar_issues": [
         {
           "number": "235",
-          "score": 0.6372
-        },
-        {
-          "number": "238",
-          "score": 0.6307
-        },
-        {
-          "number": "302",
-          "score": 0.6304
+          "score": 0.6367
         },
         {
           "number": "233",
-          "score": 0.6303
+          "score": 0.6308
+        },
+        {
+          "number": "302",
+          "score": 0.63
+        },
+        {
+          "number": "238",
+          "score": 0.6284
         },
         {
           "number": "239",
-          "score": 0.6256
+          "score": 0.624
         },
         {
           "number": "167",
-          "score": 0.6216
+          "score": 0.6215
         }
       ]
     },
@@ -17747,27 +17747,27 @@
       "similar_issues": [
         {
           "number": "205",
-          "score": 0.706
+          "score": 0.7062
         },
         {
           "number": "271",
-          "score": 0.7007
+          "score": 0.7013
         },
         {
           "number": "128",
-          "score": 0.7
+          "score": 0.6974
         },
         {
           "number": "29",
-          "score": 0.6853
+          "score": 0.6855
         },
         {
           "number": "81",
-          "score": 0.6727
+          "score": 0.6718
         },
         {
           "number": "334",
-          "score": 0.6675
+          "score": 0.6676
         }
       ]
     },
@@ -17823,23 +17823,23 @@
       "similar_issues": [
         {
           "number": "206",
-          "score": 0.6773
+          "score": 0.6764
         },
         {
           "number": "129",
-          "score": 0.6387
+          "score": 0.6429
         },
         {
           "number": "334",
-          "score": 0.6242
+          "score": 0.6251
         },
         {
           "number": "332",
-          "score": 0.6004
+          "score": 0.6003
         },
         {
           "number": "235",
-          "score": 0.5985
+          "score": 0.5979
         },
         {
           "number": "249",
@@ -17901,27 +17901,27 @@
       "similar_issues": [
         {
           "number": "245",
-          "score": 0.6368
+          "score": 0.6337
         },
         {
           "number": "207",
-          "score": 0.6313
+          "score": 0.6291
         },
         {
           "number": "31",
-          "score": 0.6308
+          "score": 0.6286
         },
         {
           "number": "244",
-          "score": 0.6282
+          "score": 0.627
         },
         {
           "number": "234",
-          "score": 0.6176
+          "score": 0.6172
         },
         {
-          "number": "220",
-          "score": 0.6145
+          "number": "233",
+          "score": 0.613
         }
       ]
     },
@@ -17977,27 +17977,27 @@
       "similar_issues": [
         {
           "number": "38",
-          "score": 0.7119
+          "score": 0.7111
         },
         {
           "number": "272",
-          "score": 0.6991
+          "score": 0.6983
         },
         {
           "number": "239",
-          "score": 0.6846
+          "score": 0.6833
         },
         {
           "number": "207",
-          "score": 0.681
+          "score": 0.6812
         },
         {
           "number": "39",
-          "score": 0.6809
+          "score": 0.6808
         },
         {
           "number": "170",
-          "score": 0.6746
+          "score": 0.6751
         }
       ]
     },
@@ -18052,27 +18052,27 @@
       "similar_issues": [
         {
           "number": "238",
-          "score": 0.6846
+          "score": 0.6833
         },
         {
           "number": "38",
-          "score": 0.6765
+          "score": 0.6755
         },
         {
           "number": "39",
-          "score": 0.6757
+          "score": 0.6754
         },
         {
           "number": "93",
-          "score": 0.6598
+          "score": 0.659
         },
         {
           "number": "302",
-          "score": 0.6509
+          "score": 0.6501
         },
         {
           "number": "29",
-          "score": 0.6487
+          "score": 0.6488
         }
       ]
     },
@@ -18127,27 +18127,27 @@
       "similar_issues": [
         {
           "number": "313",
-          "score": 0.5876
+          "score": 0.5858
         },
         {
           "number": "314",
-          "score": 0.5783
+          "score": 0.5773
         },
         {
           "number": "106",
-          "score": 0.5772
-        },
-        {
-          "number": "82",
-          "score": 0.573
+          "score": 0.5759
         },
         {
           "number": "324",
-          "score": 0.5722
+          "score": 0.5713
+        },
+        {
+          "number": "82",
+          "score": 0.5709
         },
         {
           "number": "239",
-          "score": 0.5694
+          "score": 0.5675
         }
       ]
     },
@@ -18207,23 +18207,23 @@
         },
         {
           "number": "279",
-          "score": 0.6207
+          "score": 0.6189
         },
         {
           "number": "337",
-          "score": 0.6186
+          "score": 0.6174
         },
         {
           "number": "211",
-          "score": 0.6166
+          "score": 0.6172
         },
         {
           "number": "338",
-          "score": 0.6068
+          "score": 0.6066
         },
         {
           "number": "302",
-          "score": 0.6012
+          "score": 0.6009
         }
       ]
     },
@@ -18278,27 +18278,27 @@
       "similar_issues": [
         {
           "number": "193",
-          "score": 0.6705
+          "score": 0.6716
         },
         {
           "number": "222",
-          "score": 0.6524
+          "score": 0.6514
         },
         {
           "number": "302",
-          "score": 0.6506
+          "score": 0.651
         },
         {
           "number": "329",
-          "score": 0.6355
+          "score": 0.6356
         },
         {
           "number": "207",
-          "score": 0.6274
+          "score": 0.6285
         },
         {
           "number": "272",
-          "score": 0.6265
+          "score": 0.627
         }
       ]
     },
@@ -18354,27 +18354,27 @@
       "similar_issues": [
         {
           "number": "244",
-          "score": 0.718
+          "score": 0.7177
         },
         {
           "number": "215",
-          "score": 0.6684
+          "score": 0.6687
         },
         {
           "number": "217",
-          "score": 0.6623
+          "score": 0.6619
         },
         {
           "number": "214",
-          "score": 0.6606
+          "score": 0.6603
         },
         {
           "number": "213",
-          "score": 0.6565
+          "score": 0.6586
         },
         {
           "number": "245",
-          "score": 0.6535
+          "score": 0.6543
         }
       ]
     },
@@ -18430,27 +18430,27 @@
       "similar_issues": [
         {
           "number": "245",
-          "score": 0.7551
+          "score": 0.7542
         },
         {
           "number": "243",
-          "score": 0.718
+          "score": 0.7177
         },
         {
           "number": "214",
-          "score": 0.6659
+          "score": 0.6643
         },
         {
           "number": "237",
-          "score": 0.6282
+          "score": 0.627
         },
         {
           "number": "217",
-          "score": 0.6189
+          "score": 0.6186
         },
         {
           "number": "215",
-          "score": 0.614
+          "score": 0.6137
         }
       ]
     },
@@ -18506,19 +18506,19 @@
       "similar_issues": [
         {
           "number": "244",
-          "score": 0.7551
+          "score": 0.7542
         },
         {
           "number": "214",
-          "score": 0.6817
+          "score": 0.6808
         },
         {
           "number": "243",
-          "score": 0.6535
+          "score": 0.6543
         },
         {
           "number": "215",
-          "score": 0.6516
+          "score": 0.6518
         },
         {
           "number": "217",
@@ -18526,7 +18526,7 @@
         },
         {
           "number": "237",
-          "score": 0.6368
+          "score": 0.6337
         }
       ]
     },
@@ -18581,27 +18581,27 @@
       "similar_issues": [
         {
           "number": "280",
-          "score": 0.6151
+          "score": 0.6125
         },
         {
           "number": "224",
-          "score": 0.5916
+          "score": 0.5901
         },
         {
           "number": "172",
-          "score": 0.585
+          "score": 0.5832
         },
         {
           "number": "337",
-          "score": 0.5819
-        },
-        {
-          "number": "186",
-          "score": 0.578
+          "score": 0.5801
         },
         {
           "number": "106",
-          "score": 0.5771
+          "score": 0.577
+        },
+        {
+          "number": "45",
+          "score": 0.576
         }
       ]
     },
@@ -18657,27 +18657,27 @@
       "similar_issues": [
         {
           "number": "75",
-          "score": 0.6672
+          "score": 0.6612
         },
         {
           "number": "111",
-          "score": 0.5686
+          "score": 0.5654
         },
         {
           "number": "253",
-          "score": 0.5567
+          "score": 0.5538
         },
         {
           "number": "316",
-          "score": 0.5487
+          "score": 0.5462
         },
         {
           "number": "329",
-          "score": 0.5467
+          "score": 0.5437
         },
         {
           "number": "319",
-          "score": 0.543
+          "score": 0.5397
         }
       ]
     },
@@ -18732,27 +18732,27 @@
       "similar_issues": [
         {
           "number": "56",
-          "score": 0.6253
+          "score": 0.6248
         },
         {
           "number": "159",
-          "score": 0.6225
+          "score": 0.6207
         },
         {
           "number": "42",
-          "score": 0.616
+          "score": 0.6147
         },
         {
           "number": "52",
-          "score": 0.6096
+          "score": 0.6088
         },
         {
           "number": "50",
-          "score": 0.6045
+          "score": 0.6038
         },
         {
           "number": "312",
-          "score": 0.6036
+          "score": 0.603
         }
       ]
     },
@@ -18808,7 +18808,7 @@
       "similar_issues": [
         {
           "number": "334",
-          "score": 0.6126
+          "score": 0.6123
         },
         {
           "number": "236",
@@ -18816,19 +18816,19 @@
         },
         {
           "number": "321",
-          "score": 0.59
+          "score": 0.5899
         },
         {
           "number": "333",
-          "score": 0.5869
+          "score": 0.5868
         },
         {
           "number": "193",
-          "score": 0.5818
+          "score": 0.5816
         },
         {
           "number": "274",
-          "score": 0.5814
+          "score": 0.581
         }
       ]
     },
@@ -18884,27 +18884,27 @@
       "similar_issues": [
         {
           "number": "252",
-          "score": 0.6677
+          "score": 0.6644
         },
         {
           "number": "321",
-          "score": 0.6174
+          "score": 0.6165
         },
         {
           "number": "313",
-          "score": 0.613
+          "score": 0.6117
         },
         {
           "number": "324",
-          "score": 0.5975
+          "score": 0.5959
         },
         {
           "number": "319",
-          "score": 0.5934
+          "score": 0.5929
         },
         {
           "number": "306",
-          "score": 0.5918
+          "score": 0.5916
         }
       ]
     },
@@ -18959,27 +18959,27 @@
       "similar_issues": [
         {
           "number": "321",
-          "score": 0.5886
+          "score": 0.588
         },
         {
           "number": "340",
-          "score": 0.5787
+          "score": 0.5773
         },
         {
           "number": "339",
-          "score": 0.5755
+          "score": 0.5745
         },
         {
           "number": "281",
-          "score": 0.5623
+          "score": 0.5616
         },
         {
           "number": "302",
-          "score": 0.5612
+          "score": 0.5601
         },
         {
           "number": "222",
-          "score": 0.5455
+          "score": 0.5434
         }
       ]
     },
@@ -19036,27 +19036,27 @@
       "similar_issues": [
         {
           "number": "250",
-          "score": 0.6677
+          "score": 0.6644
         },
         {
           "number": "321",
-          "score": 0.6262
+          "score": 0.6254
         },
         {
           "number": "302",
-          "score": 0.6151
+          "score": 0.6165
         },
         {
           "number": "306",
-          "score": 0.5996
+          "score": 0.6005
         },
         {
           "number": "329",
-          "score": 0.5969
+          "score": 0.5973
         },
         {
           "number": "313",
-          "score": 0.5899
+          "score": 0.5881
         }
       ]
     },
@@ -19114,27 +19114,27 @@
       "similar_issues": [
         {
           "number": "317",
-          "score": 0.656
+          "score": 0.6541
         },
         {
           "number": "316",
-          "score": 0.6278
+          "score": 0.6239
         },
         {
           "number": "222",
-          "score": 0.6256
+          "score": 0.6207
         },
         {
           "number": "3",
-          "score": 0.6203
+          "score": 0.6177
         },
         {
           "number": "329",
-          "score": 0.6182
+          "score": 0.6142
         },
         {
           "number": "106",
-          "score": 0.6181
+          "score": 0.6115
         }
       ]
     },
@@ -19190,27 +19190,27 @@
       "similar_issues": [
         {
           "number": "294",
-          "score": 0.6082
-        },
-        {
-          "number": "184",
-          "score": 0.6015
-        },
-        {
-          "number": "285",
-          "score": 0.601
+          "score": 0.6085
         },
         {
           "number": "317",
-          "score": 0.6002
+          "score": 0.6009
         },
         {
-          "number": "102",
-          "score": 0.5988
+          "number": "285",
+          "score": 0.6005
         },
         {
-          "number": "54",
-          "score": 0.5979
+          "number": "184",
+          "score": 0.5976
+        },
+        {
+          "number": "191",
+          "score": 0.595
+        },
+        {
+          "number": "52",
+          "score": 0.5939
         }
       ]
     },
@@ -19264,27 +19264,27 @@
       "similar_issues": [
         {
           "number": "324",
-          "score": 0.6203
+          "score": 0.6179
         },
         {
           "number": "306",
-          "score": 0.615
+          "score": 0.6137
         },
         {
           "number": "56",
-          "score": 0.6119
+          "score": 0.6109
         },
         {
           "number": "302",
-          "score": 0.6057
+          "score": 0.6049
         },
         {
           "number": "52",
-          "score": 0.5958
+          "score": 0.5962
         },
         {
           "number": "347",
-          "score": 0.5908
+          "score": 0.5895
         }
       ]
     },
@@ -19341,27 +19341,27 @@
       "similar_issues": [
         {
           "number": "274",
-          "score": 0.5814
+          "score": 0.581
         },
         {
           "number": "52",
-          "score": 0.5807
-        },
-        {
-          "number": "319",
-          "score": 0.5787
+          "score": 0.5801
         },
         {
           "number": "38",
-          "score": 0.5784
+          "score": 0.5776
         },
         {
           "number": "186",
-          "score": 0.5756
+          "score": 0.577
         },
         {
-          "number": "257",
-          "score": 0.5704
+          "number": "319",
+          "score": 0.5761
+        },
+        {
+          "number": "176",
+          "score": 0.5707
         }
       ]
     },
@@ -19418,19 +19418,19 @@
       "similar_issues": [
         {
           "number": "302",
-          "score": 0.609
+          "score": 0.6091
         },
         {
           "number": "57",
           "score": 0.6046
         },
         {
-          "number": "260",
-          "score": 0.6011
+          "number": "290",
+          "score": 0.6012
         },
         {
-          "number": "290",
-          "score": 0.5998
+          "number": "260",
+          "score": 0.6
         },
         {
           "number": "222",
@@ -19438,7 +19438,7 @@
         },
         {
           "number": "192",
-          "score": 0.5958
+          "score": 0.5952
         }
       ]
     },
@@ -19494,27 +19494,27 @@
       "similar_issues": [
         {
           "number": "259",
-          "score": 0.6978
+          "score": 0.6987
         },
         {
           "number": "337",
-          "score": 0.6164
+          "score": 0.6172
         },
         {
           "number": "270",
-          "score": 0.596
+          "score": 0.5965
         },
         {
           "number": "328",
-          "score": 0.591
+          "score": 0.593
         },
         {
           "number": "297",
-          "score": 0.5852
+          "score": 0.5861
         },
         {
           "number": "321",
-          "score": 0.5735
+          "score": 0.5739
         }
       ]
     },
@@ -19570,27 +19570,27 @@
       "similar_issues": [
         {
           "number": "258",
-          "score": 0.6978
+          "score": 0.6987
         },
         {
           "number": "294",
-          "score": 0.609
+          "score": 0.6086
         },
         {
           "number": "337",
-          "score": 0.5945
+          "score": 0.5953
         },
         {
           "number": "222",
-          "score": 0.5925
+          "score": 0.5901
         },
         {
-          "number": "59",
-          "score": 0.59
+          "number": "299",
+          "score": 0.5836
         },
         {
           "number": "4",
-          "score": 0.5854
+          "score": 0.5832
         }
       ]
     },
@@ -19644,27 +19644,27 @@
       "similar_issues": [
         {
           "number": "11",
-          "score": 0.6787
+          "score": 0.6764
         },
         {
           "number": "302",
-          "score": 0.673
+          "score": 0.6727
         },
         {
           "number": "290",
-          "score": 0.666
-        },
-        {
-          "number": "324",
-          "score": 0.6628
-        },
-        {
-          "number": "292",
-          "score": 0.6621
+          "score": 0.6676
         },
         {
           "number": "62",
-          "score": 0.6608
+          "score": 0.6622
+        },
+        {
+          "number": "292",
+          "score": 0.6613
+        },
+        {
+          "number": "324",
+          "score": 0.6612
         }
       ]
     },
@@ -19720,23 +19720,23 @@
       "similar_issues": [
         {
           "number": "226",
-          "score": 0.6362
+          "score": 0.6361
         },
         {
           "number": "266",
-          "score": 0.6307
+          "score": 0.6306
         },
         {
           "number": "62",
-          "score": 0.6269
+          "score": 0.6267
         },
         {
           "number": "292",
-          "score": 0.6253
+          "score": 0.6252
         },
         {
           "number": "114",
-          "score": 0.6232
+          "score": 0.6196
         },
         {
           "number": "106",
@@ -19795,15 +19795,15 @@
       "similar_issues": [
         {
           "number": "20",
-          "score": 0.6942
+          "score": 0.6947
         },
         {
           "number": "327",
-          "score": 0.6823
+          "score": 0.6812
         },
         {
           "number": "196",
-          "score": 0.6807
+          "score": 0.6787
         },
         {
           "number": "4",
@@ -19811,11 +19811,11 @@
         },
         {
           "number": "5",
-          "score": 0.6447
+          "score": 0.6444
         },
         {
           "number": "72",
-          "score": 0.6431
+          "score": 0.643
         }
       ]
     },
@@ -19886,12 +19886,12 @@
           "score": 0.6739
         },
         {
-          "number": "38",
-          "score": 0.6689
+          "number": "52",
+          "score": 0.6698
         },
         {
-          "number": "52",
-          "score": 0.668
+          "number": "38",
+          "score": 0.6689
         }
       ]
     },
@@ -19947,16 +19947,16 @@
       ],
       "similar_issues": [
         {
-          "number": "229",
-          "score": 0.681
-        },
-        {
           "number": "330",
           "score": 0.6801
         },
         {
+          "number": "229",
+          "score": 0.6797
+        },
+        {
           "number": "120",
-          "score": 0.6641
+          "score": 0.6656
         },
         {
           "number": "328",
@@ -20032,7 +20032,7 @@
         },
         {
           "number": "165",
-          "score": 0.6963
+          "score": 0.6971
         },
         {
           "number": "294",
@@ -20108,12 +20108,12 @@
           "score": 0.6444
         },
         {
-          "number": "229",
-          "score": 0.6347
-        },
-        {
           "number": "264",
           "score": 0.6334
+        },
+        {
+          "number": "229",
+          "score": 0.6319
         },
         {
           "number": "296",
@@ -20121,7 +20121,7 @@
         },
         {
           "number": "261",
-          "score": 0.6307
+          "score": 0.6306
         }
       ]
     },
@@ -20177,7 +20177,7 @@
       "similar_issues": [
         {
           "number": "212",
-          "score": 0.6623
+          "score": 0.6627
         },
         {
           "number": "272",
@@ -20193,7 +20193,7 @@
         },
         {
           "number": "167",
-          "score": 0.6538
+          "score": 0.657
         },
         {
           "number": "329",
@@ -20273,7 +20273,7 @@
         },
         {
           "number": "278",
-          "score": 0.6319
+          "score": 0.6318
         }
       ]
     },
@@ -20349,8 +20349,8 @@
           "score": 0.6334
         },
         {
-          "number": "203",
-          "score": 0.632
+          "number": "301",
+          "score": 0.6318
         }
       ]
     },
@@ -20427,8 +20427,8 @@
           "score": 0.6202
         },
         {
-          "number": "327",
-          "score": 0.6154
+          "number": "27",
+          "score": 0.6152
         }
       ]
     },
@@ -20486,7 +20486,7 @@
       "similar_issues": [
         {
           "number": "235",
-          "score": 0.7007
+          "score": 0.7013
         },
         {
           "number": "29",
@@ -20494,7 +20494,7 @@
         },
         {
           "number": "128",
-          "score": 0.6902
+          "score": 0.6899
         },
         {
           "number": "334",
@@ -20502,7 +20502,7 @@
         },
         {
           "number": "81",
-          "score": 0.6806
+          "score": 0.6804
         },
         {
           "number": "329",
@@ -20571,7 +20571,7 @@
         },
         {
           "number": "238",
-          "score": 0.6991
+          "score": 0.6983
         },
         {
           "number": "329",
@@ -20739,7 +20739,7 @@
         },
         {
           "number": "235",
-          "score": 0.6519
+          "score": 0.6515
         }
       ]
     },
@@ -20876,7 +20876,7 @@
         },
         {
           "number": "278",
-          "score": 0.6946
+          "score": 0.6945
         },
         {
           "number": "263",
@@ -20967,8 +20967,8 @@
           "score": 0.6287
         },
         {
-          "number": "94",
-          "score": 0.6285
+          "number": "103",
+          "score": 0.6272
         }
       ]
     },
@@ -21025,27 +21025,27 @@
       "similar_issues": [
         {
           "number": "281",
-          "score": 0.7138
+          "score": 0.7137
         },
         {
           "number": "285",
-          "score": 0.7126
+          "score": 0.7125
         },
         {
           "number": "276",
-          "score": 0.6946
+          "score": 0.6945
         },
         {
           "number": "95",
-          "score": 0.6782
+          "score": 0.6797
         },
         {
           "number": "337",
-          "score": 0.6742
+          "score": 0.674
         },
         {
           "number": "298",
-          "score": 0.6688
+          "score": 0.6686
         }
       ]
     },
@@ -21102,15 +21102,15 @@
       "similar_issues": [
         {
           "number": "179",
-          "score": 0.6615
+          "score": 0.6619
         },
         {
           "number": "229",
-          "score": 0.6416
+          "score": 0.6421
         },
         {
           "number": "278",
-          "score": 0.6401
+          "score": 0.64
         },
         {
           "number": "296",
@@ -21179,7 +21179,7 @@
       "similar_issues": [
         {
           "number": "314",
-          "score": 0.6562
+          "score": 0.656
         },
         {
           "number": "288",
@@ -21187,7 +21187,7 @@
         },
         {
           "number": "278",
-          "score": 0.6359
+          "score": 0.6358
         },
         {
           "number": "316",
@@ -21257,7 +21257,7 @@
       "similar_issues": [
         {
           "number": "278",
-          "score": 0.7138
+          "score": 0.7137
         },
         {
           "number": "285",
@@ -21276,8 +21276,8 @@
           "score": 0.6496
         },
         {
-          "number": "47",
-          "score": 0.6477
+          "number": "51",
+          "score": 0.6474
         }
       ]
     },
@@ -21340,7 +21340,7 @@
         },
         {
           "number": "238",
-          "score": 0.6363
+          "score": 0.6358
         },
         {
           "number": "302",
@@ -21348,7 +21348,7 @@
         },
         {
           "number": "191",
-          "score": 0.6277
+          "score": 0.6267
         },
         {
           "number": "290",
@@ -21420,12 +21420,12 @@
           "score": 0.6444
         },
         {
-          "number": "43",
-          "score": 0.6414
+          "number": "59",
+          "score": 0.6428
         },
         {
-          "number": "59",
-          "score": 0.6403
+          "number": "43",
+          "score": 0.6394
         },
         {
           "number": "302",
@@ -21505,8 +21505,8 @@
           "score": 0.6377
         },
         {
-          "number": "106",
-          "score": 0.6292
+          "number": "337",
+          "score": 0.629
         }
       ]
     },
@@ -21564,7 +21564,7 @@
       "similar_issues": [
         {
           "number": "278",
-          "score": 0.7126
+          "score": 0.7125
         },
         {
           "number": "281",
@@ -21640,7 +21640,7 @@
       "similar_issues": [
         {
           "number": "317",
-          "score": 0.708
+          "score": 0.7078
         },
         {
           "number": "294",
@@ -21656,7 +21656,7 @@
         },
         {
           "number": "212",
-          "score": 0.6505
+          "score": 0.6499
         },
         {
           "number": "288",
@@ -21729,7 +21729,7 @@
         },
         {
           "number": "107",
-          "score": 0.643
+          "score": 0.6426
         },
         {
           "number": "329",
@@ -21737,7 +21737,7 @@
         },
         {
           "number": "57",
-          "score": 0.6361
+          "score": 0.6384
         }
       ]
     },
@@ -21797,7 +21797,7 @@
         },
         {
           "number": "52",
-          "score": 0.6859
+          "score": 0.6853
         },
         {
           "number": "298",
@@ -21805,7 +21805,7 @@
         },
         {
           "number": "2",
-          "score": 0.6668
+          "score": 0.6667
         },
         {
           "number": "285",
@@ -21813,7 +21813,7 @@
         },
         {
           "number": "105",
-          "score": 0.661
+          "score": 0.6611
         }
       ]
     },
@@ -21871,7 +21871,7 @@
       "similar_issues": [
         {
           "number": "107",
-          "score": 0.6622
+          "score": 0.6594
         },
         {
           "number": "349",
@@ -21883,7 +21883,7 @@
         },
         {
           "number": "109",
-          "score": 0.6471
+          "score": 0.6466
         },
         {
           "number": "319",
@@ -21954,20 +21954,20 @@
           "score": 0.6691
         },
         {
+          "number": "260",
+          "score": 0.6676
+        },
+        {
           "number": "302",
           "score": 0.6669
         },
         {
-          "number": "260",
-          "score": 0.666
+          "number": "192",
+          "score": 0.6593
         },
         {
           "number": "222",
-          "score": 0.6598
-        },
-        {
-          "number": "320",
-          "score": 0.6584
+          "score": 0.6593
         }
       ]
     },
@@ -22041,7 +22041,7 @@
         },
         {
           "number": "58",
-          "score": 0.5356
+          "score": 0.5354
         }
       ]
     },
@@ -22097,7 +22097,11 @@
       "similar_issues": [
         {
           "number": "57",
-          "score": 0.6794
+          "score": 0.687
+        },
+        {
+          "number": "114",
+          "score": 0.6805
         },
         {
           "number": "324",
@@ -22112,12 +22116,8 @@
           "score": 0.6727
         },
         {
-          "number": "114",
-          "score": 0.6717
-        },
-        {
           "number": "260",
-          "score": 0.6621
+          "score": 0.6613
         }
       ]
     },
@@ -22179,12 +22179,12 @@
           "score": 0.6243
         },
         {
-          "number": "327",
-          "score": 0.6143
+          "number": "223",
+          "score": 0.6148
         },
         {
-          "number": "223",
-          "score": 0.6131
+          "number": "327",
+          "score": 0.6142
         },
         {
           "number": "269",
@@ -22261,15 +22261,15 @@
         },
         {
           "number": "201",
-          "score": 0.6899
+          "score": 0.6904
         },
         {
           "number": "114",
-          "score": 0.6803
+          "score": 0.6821
         },
         {
           "number": "51",
-          "score": 0.6726
+          "score": 0.6728
         }
       ]
     },
@@ -22325,16 +22325,16 @@
       ],
       "similar_issues": [
         {
-          "number": "195",
-          "score": 0.6787
-        },
-        {
           "number": "265",
           "score": 0.6772
         },
         {
+          "number": "195",
+          "score": 0.6759
+        },
+        {
           "number": "56",
-          "score": 0.6755
+          "score": 0.6758
         },
         {
           "number": "294",
@@ -22410,11 +22410,11 @@
         },
         {
           "number": "229",
-          "score": 0.6765
+          "score": 0.6748
         },
         {
           "number": "122",
-          "score": 0.6764
+          "score": 0.6746
         },
         {
           "number": "294",
@@ -22553,12 +22553,12 @@
       ],
       "similar_issues": [
         {
-          "number": "229",
-          "score": 0.7024
-        },
-        {
           "number": "328",
           "score": 0.702
+        },
+        {
+          "number": "229",
+          "score": 0.7012
         },
         {
           "number": "302",
@@ -22713,7 +22713,7 @@
         },
         {
           "number": "159",
-          "score": 0.6297
+          "score": 0.6294
         },
         {
           "number": "308",
@@ -22794,7 +22794,7 @@
         },
         {
           "number": "229",
-          "score": 0.6784
+          "score": 0.6763
         },
         {
           "number": "328",
@@ -23108,8 +23108,8 @@
           "score": 0.6981
         },
         {
-          "number": "85",
-          "score": 0.6977
+          "number": "337",
+          "score": 0.6963
         }
       ]
     },
@@ -23181,7 +23181,7 @@
         },
         {
           "number": "212",
-          "score": 0.6824
+          "score": 0.6819
         },
         {
           "number": "329",
@@ -23397,7 +23397,7 @@
       "similar_issues": [
         {
           "number": "319",
-          "score": 0.6764
+          "score": 0.6763
         },
         {
           "number": "308",
@@ -23405,7 +23405,7 @@
         },
         {
           "number": "337",
-          "score": 0.6605
+          "score": 0.6606
         },
         {
           "number": "302",
@@ -23413,11 +23413,11 @@
         },
         {
           "number": "339",
-          "score": 0.653
+          "score": 0.6531
         },
         {
           "number": "306",
-          "score": 0.6413
+          "score": 0.6414
         }
       ]
     },
@@ -23475,7 +23475,7 @@
       "similar_issues": [
         {
           "number": "321",
-          "score": 0.6895
+          "score": 0.6897
         },
         {
           "number": "330",
@@ -23483,11 +23483,11 @@
         },
         {
           "number": "329",
-          "score": 0.6651
+          "score": 0.665
         },
         {
           "number": "331",
-          "score": 0.6552
+          "score": 0.6554
         },
         {
           "number": "302",
@@ -23495,7 +23495,7 @@
         },
         {
           "number": "222",
-          "score": 0.6383
+          "score": 0.638
         }
       ]
     },
@@ -23641,7 +23641,7 @@
         },
         {
           "number": "52",
-          "score": 0.6522
+          "score": 0.6506
         },
         {
           "number": "314",
@@ -23649,7 +23649,7 @@
         },
         {
           "number": "112",
-          "score": 0.6499
+          "score": 0.6496
         }
       ]
     },
@@ -23715,7 +23715,7 @@
         },
         {
           "number": "43",
-          "score": 0.6731
+          "score": 0.6735
         },
         {
           "number": "312",
@@ -23783,11 +23783,11 @@
       "similar_issues": [
         {
           "number": "321",
-          "score": 0.6588
+          "score": 0.6587
         },
         {
           "number": "280",
-          "score": 0.6562
+          "score": 0.656
         },
         {
           "number": "312",
@@ -23795,15 +23795,15 @@
         },
         {
           "number": "313",
-          "score": 0.6459
+          "score": 0.6458
         },
         {
           "number": "222",
-          "score": 0.6452
+          "score": 0.6448
         },
         {
           "number": "344",
-          "score": 0.6421
+          "score": 0.6419
         }
       ]
     },
@@ -23875,7 +23875,7 @@
         },
         {
           "number": "52",
-          "score": 0.6306
+          "score": 0.6315
         },
         {
           "number": "306",
@@ -23934,19 +23934,19 @@
       "similar_issues": [
         {
           "number": "317",
-          "score": 0.6869
+          "score": 0.6868
         },
         {
           "number": "218",
-          "score": 0.6854
-        },
-        {
-          "number": "101",
-          "score": 0.6789
+          "score": 0.685
         },
         {
           "number": "306",
           "score": 0.6785
+        },
+        {
+          "number": "101",
+          "score": 0.6777
         },
         {
           "number": "329",
@@ -23954,7 +23954,7 @@
         },
         {
           "number": "47",
-          "score": 0.6627
+          "score": 0.6603
         }
       ]
     },
@@ -24010,7 +24010,7 @@
       "similar_issues": [
         {
           "number": "286",
-          "score": 0.708
+          "score": 0.7078
         },
         {
           "number": "3",
@@ -24018,19 +24018,19 @@
         },
         {
           "number": "329",
-          "score": 0.6907
+          "score": 0.6905
         },
         {
           "number": "316",
-          "score": 0.6869
+          "score": 0.6868
         },
         {
           "number": "337",
-          "score": 0.685
+          "score": 0.6849
         },
         {
           "number": "302",
-          "score": 0.6843
+          "score": 0.6841
         }
       ]
     },
@@ -24093,7 +24093,7 @@
         },
         {
           "number": "106",
-          "score": 0.6362
+          "score": 0.6357
         },
         {
           "number": "328",
@@ -24162,7 +24162,7 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.7061
+          "score": 0.7033
         },
         {
           "number": "288",
@@ -24170,7 +24170,7 @@
         },
         {
           "number": "219",
-          "score": 0.6884
+          "score": 0.6879
         },
         {
           "number": "329",
@@ -24182,7 +24182,7 @@
         },
         {
           "number": "309",
-          "score": 0.6764
+          "score": 0.6763
         }
       ]
     },
@@ -24251,7 +24251,7 @@
         },
         {
           "number": "107",
-          "score": 0.727
+          "score": 0.7234
         },
         {
           "number": "349",
@@ -24327,12 +24327,12 @@
           "score": 0.6901
         },
         {
-          "number": "341",
-          "score": 0.6896
+          "number": "310",
+          "score": 0.6897
         },
         {
-          "number": "310",
-          "score": 0.6895
+          "number": "341",
+          "score": 0.6896
         },
         {
           "number": "329",
@@ -24389,11 +24389,11 @@
       "similar_issues": [
         {
           "number": "67",
-          "score": 0.5021
+          "score": 0.5013
         },
         {
           "number": "278",
-          "score": 0.4752
+          "score": 0.4751
         },
         {
           "number": "3",
@@ -24401,7 +24401,7 @@
         },
         {
           "number": "65",
-          "score": 0.4641
+          "score": 0.4635
         },
         {
           "number": "11",
@@ -24409,7 +24409,7 @@
         },
         {
           "number": "66",
-          "score": 0.4616
+          "score": 0.4627
         }
       ]
     },
@@ -24465,7 +24465,7 @@
       "similar_issues": [
         {
           "number": "351",
-          "score": 0.6188
+          "score": 0.6191
         },
         {
           "number": "332",
@@ -24485,7 +24485,7 @@
         },
         {
           "number": "52",
-          "score": 0.5895
+          "score": 0.588
         }
       ]
     },
@@ -24636,7 +24636,7 @@
         },
         {
           "number": "225",
-          "score": 0.6951
+          "score": 0.6954
         },
         {
           "number": "348",
@@ -24699,12 +24699,12 @@
           "score": 0.6956
         },
         {
-          "number": "222",
-          "score": 0.6829
-        },
-        {
           "number": "329",
           "score": 0.6826
+        },
+        {
+          "number": "222",
+          "score": 0.6823
         },
         {
           "number": "328",
@@ -24774,23 +24774,23 @@
       "similar_issues": [
         {
           "number": "328",
-          "score": 0.6996
+          "score": 0.6997
         },
         {
           "number": "73",
-          "score": 0.6923
+          "score": 0.6915
         },
         {
           "number": "262",
-          "score": 0.6823
+          "score": 0.6812
         },
         {
           "number": "329",
-          "score": 0.6782
+          "score": 0.6781
         },
         {
           "number": "324",
-          "score": 0.6678
+          "score": 0.6676
         },
         {
           "number": "72",
@@ -24938,16 +24938,16 @@
           "score": 0.7169
         },
         {
-          "number": "120",
-          "score": 0.7017
-        },
-        {
           "number": "294",
           "score": 0.7014
         },
         {
           "number": "330",
           "score": 0.7003
+        },
+        {
+          "number": "120",
+          "score": 0.698
         }
       ]
     },
@@ -25012,19 +25012,19 @@
         },
         {
           "number": "229",
-          "score": 0.7018
+          "score": 0.7008
         },
         {
           "number": "329",
           "score": 0.7003
         },
         {
-          "number": "120",
-          "score": 0.6994
-        },
-        {
           "number": "302",
           "score": 0.6986
+        },
+        {
+          "number": "301",
+          "score": 0.6968
         }
       ]
     },
@@ -25324,15 +25324,15 @@
         },
         {
           "number": "232",
-          "score": 0.6723
+          "score": 0.6721
+        },
+        {
+          "number": "128",
+          "score": 0.6719
         },
         {
           "number": "302",
           "score": 0.6716
-        },
-        {
-          "number": "303",
-          "score": 0.6706
         }
       ]
     },
@@ -25396,7 +25396,7 @@
         },
         {
           "number": "52",
-          "score": 0.6681
+          "score": 0.669
         },
         {
           "number": "333",
@@ -25404,7 +25404,7 @@
         },
         {
           "number": "222",
-          "score": 0.6642
+          "score": 0.6637
         },
         {
           "number": "305",
@@ -25480,12 +25480,12 @@
           "score": 0.6824
         },
         {
-          "number": "130",
-          "score": 0.6699
-        },
-        {
           "number": "272",
           "score": 0.6692
+        },
+        {
+          "number": "130",
+          "score": 0.668
         }
       ]
     },
@@ -25640,7 +25640,7 @@
           "score": 0.6528
         },
         {
-          "number": "238",
+          "number": "305",
           "score": 0.6481
         }
       ]
@@ -26240,16 +26240,16 @@
           "score": 0.6932
         },
         {
-          "number": "52",
-          "score": 0.6869
-        },
-        {
           "number": "344",
           "score": 0.6869
         },
         {
           "number": "342",
           "score": 0.6863
+        },
+        {
+          "number": "52",
+          "score": 0.6859
         },
         {
           "number": "321",
@@ -26310,7 +26310,7 @@
       "similar_issues": [
         {
           "number": "52",
-          "score": 0.6977
+          "score": 0.6961
         },
         {
           "number": "348",
@@ -26326,7 +26326,7 @@
         },
         {
           "number": "53",
-          "score": 0.6735
+          "score": 0.6716
         },
         {
           "number": "340",
@@ -26398,7 +26398,7 @@
         },
         {
           "number": "351",
-          "score": 0.6885
+          "score": 0.6894
         },
         {
           "number": "328",
@@ -26462,7 +26462,7 @@
       "similar_issues": [
         {
           "number": "107",
-          "score": 0.7385
+          "score": 0.7374
         },
         {
           "number": "320",
@@ -26470,7 +26470,7 @@
         },
         {
           "number": "55",
-          "score": 0.6968
+          "score": 0.696
         },
         {
           "number": "17",
@@ -26482,7 +26482,7 @@
         },
         {
           "number": "190",
-          "score": 0.6636
+          "score": 0.6637
         }
       ]
     },
@@ -26619,19 +26619,19 @@
         },
         {
           "number": "348",
-          "score": 0.6885
+          "score": 0.6894
         },
         {
           "number": "324",
-          "score": 0.6708
+          "score": 0.6718
         },
         {
           "number": "340",
-          "score": 0.6593
+          "score": 0.6598
         },
         {
           "number": "52",
-          "score": 0.6541
+          "score": 0.6534
         },
         {
           "number": "355",
@@ -26699,7 +26699,7 @@
         },
         {
           "number": "229",
-          "score": 0.694
+          "score": 0.6918
         },
         {
           "number": "301",
@@ -26851,7 +26851,7 @@
         },
         {
           "number": "161",
-          "score": 0.6629
+          "score": 0.6633
         },
         {
           "number": "302",
@@ -26863,7 +26863,7 @@
         },
         {
           "number": "212",
-          "score": 0.6408
+          "score": 0.6404
         },
         {
           "number": "337",
@@ -27090,7 +27090,6 @@
       "138",
       "139",
       "140",
-      "140-special",
       "141",
       "142",
       "143",
@@ -44189,6 +44188,13 @@
     "special thing": [
       "140-special"
     ],
+    "files.thingelstad.com": [
+      "140-special",
+      "263",
+      "264",
+      "295",
+      "322"
+    ],
     "as covid-19": [
       "140-special"
     ],
@@ -52609,12 +52615,6 @@
     ],
     "kafka": [
       "263"
-    ],
-    "files.thingelstad.com": [
-      "263",
-      "264",
-      "295",
-      "322"
     ],
     "del.icio.us": [
       "263",
