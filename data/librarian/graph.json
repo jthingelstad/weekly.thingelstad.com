@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "data/librarian/corpus.json",
-  "generated_at": "2026-11-30T01:08:22.644601Z",
+  "generated_at": "2026-12-01T02:28:10.853375Z",
   "extraction_model": "heuristic",
   "issue_count": 356,
   "issues": {
@@ -5112,7 +5112,7 @@
         },
         {
           "number": "73",
-          "score": 0.6752
+          "score": 0.6754
         },
         {
           "number": "106",
@@ -5268,7 +5268,7 @@
         },
         {
           "number": "73",
-          "score": 0.5875
+          "score": 0.5877
         },
         {
           "number": "264",
@@ -5343,7 +5343,7 @@
         },
         {
           "number": "73",
-          "score": 0.6445
+          "score": 0.6446
         },
         {
           "number": "58",
@@ -5410,7 +5410,7 @@
         },
         {
           "number": "73",
-          "score": 0.7011
+          "score": 0.7014
         },
         {
           "number": "327",
@@ -5481,7 +5481,7 @@
       "similar_issues": [
         {
           "number": "72",
-          "score": 0.7011
+          "score": 0.7014
         },
         {
           "number": "327",
@@ -5489,7 +5489,7 @@
         },
         {
           "number": "120",
-          "score": 0.6878
+          "score": 0.688
         },
         {
           "number": "21",
@@ -5497,11 +5497,11 @@
         },
         {
           "number": "68",
-          "score": 0.6752
+          "score": 0.6754
         },
         {
           "number": "123",
-          "score": 0.657
+          "score": 0.6569
         }
       ]
     },
@@ -5561,7 +5561,7 @@
         },
         {
           "number": "73",
-          "score": 0.6523
+          "score": 0.6525
         },
         {
           "number": "162",
@@ -8813,7 +8813,7 @@
         },
         {
           "number": "73",
-          "score": 0.6551
+          "score": 0.6552
         }
       ]
     },
@@ -10161,11 +10161,11 @@
           "score": 0.6122
         },
         {
-          "number": "308",
-          "score": 0.6098
+          "number": "341",
+          "score": 0.6114
         },
         {
-          "number": "341",
+          "number": "308",
           "score": 0.6098
         },
         {
@@ -24331,12 +24331,12 @@
           "score": 0.6897
         },
         {
-          "number": "341",
-          "score": 0.6896
-        },
-        {
           "number": "329",
           "score": 0.6889
+        },
+        {
+          "number": "341",
+          "score": 0.6872
         }
       ]
     },
@@ -25779,7 +25779,7 @@
         },
         {
           "number": "341",
-          "score": 0.729
+          "score": 0.7288
         },
         {
           "number": "346",
@@ -25803,7 +25803,6 @@
       "entities": [
         "youtube.com",
         "thingelstad.com",
-        "Excel",
         "lockandkeyescape.com",
         "reddit.com",
         "spscommerce.com",
@@ -25819,6 +25818,7 @@
         "Clash Royal Music Video",
         "Claude",
         "ENS",
+        "Excel",
         "Implications",
         "Loved Has Changed",
         "MAX",
@@ -25840,7 +25840,7 @@
         "Tyler",
         "WeeklyThing",
         "Winter Olympics",
-        "Without"
+        "Work"
       ],
       "tropes": [
         "agency over convenience",
@@ -25852,23 +25852,23 @@
       "similar_issues": [
         {
           "number": "340",
-          "score": 0.729
+          "score": 0.7288
         },
         {
           "number": "321",
-          "score": 0.6896
+          "score": 0.6872
         },
         {
           "number": "343",
-          "score": 0.6811
-        },
-        {
-          "number": "344",
-          "score": 0.6781
+          "score": 0.6802
         },
         {
           "number": "337",
-          "score": 0.6775
+          "score": 0.6777
+        },
+        {
+          "number": "344",
+          "score": 0.6774
         },
         {
           "number": "342",
@@ -26018,7 +26018,7 @@
         },
         {
           "number": "341",
-          "score": 0.6811
+          "score": 0.6802
         },
         {
           "number": "313",
@@ -26097,7 +26097,7 @@
         },
         {
           "number": "341",
-          "score": 0.6781
+          "score": 0.6774
         },
         {
           "number": "348",
@@ -57027,9 +57027,6 @@
       "341"
     ],
     "winter olympics": [
-      "341"
-    ],
-    "without": [
       "341"
     ],
     "otto": [
