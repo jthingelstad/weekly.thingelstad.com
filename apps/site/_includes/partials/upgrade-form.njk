@@ -225,13 +225,19 @@
     var resend = status.querySelector('[data-action="resend"]');
     if (resend) resend.addEventListener('click', function() {
       if (!pressed(resend)) return;
+      // The whole form waits for the resend: its token is bound to this
+      // address, so a press on an edited address must not send it again.
+      busy = true;
+      sync();
       callAuth({ email: email, action: 'resend_confirmation', source: 'support' }).then(function(result) {
+        setBusy(false);
         if (result.ok && result.data && result.data.status === 'reminder_sent') {
           setStatus(escapeHtml(result.data.message || 'Confirmation email sent. Check your inbox.'), 'success');
         } else {
           setStatus(escapeHtml((result.data && (result.data.error || result.data.message)) || 'Could not resend the confirmation right now.'), 'error');
         }
       }, function() {
+        setBusy(false);
         setStatus('Could not resend the confirmation right now.', 'error');
       });
     });

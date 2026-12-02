@@ -177,8 +177,15 @@
             arm();
             show();
           },
-          'before-interactive-callback': function() { interactive = true; show(); },
-          'after-interactive-callback': function() { interactive = false; show(); },
+          // A checkbox that shows after the wait ran out means the check can
+          // go on: the words follow the widget, and the wait runs again for
+          // whatever comes after the checkbox.
+          'before-interactive-callback': function() { interactive = true; final = ''; arm(); show(); },
+          'after-interactive-callback': function() {
+            interactive = false;
+            if (!token && !final) arm();
+            show();
+          },
           'unsupported-callback': function() { stop('unsupported'); },
           'error-callback': function(code) {
             token = '';

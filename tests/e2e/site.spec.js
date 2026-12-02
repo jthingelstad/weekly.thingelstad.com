@@ -56,7 +56,7 @@ async function librarian(page, answer) {
   await page.route('https://librarian.thingelstad.com/auth', async (route) => {
     const body = route.request().postDataJSON();
     calls.push({ action: body.action, email: body.email, token: body.turnstile_token });
-    const reply = answer ? answer(body) : null;
+    const reply = answer ? await answer(body) : null;
     if (reply === 'abort') return route.abort();
     const { status = 200, json } = reply || {
       json: body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' },
@@ -271,6 +271,71 @@ test('a retryable error keeps the button held while the widget retries; a checkb
   await page.clock.runFor(15_000);
   await expect(note).toHaveText(STUCK);
 });
+
+test('a checkbox that shows after the wait ran out is asked for, not called a failure', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.clock.install();
+  await standIn(page, 'manual');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  const note = form.locator('.turnstile-note');
+  const button = form.locator('button[type="submit"]');
+  await form.locator('input[type="email"]').fill('late-box@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  await page.clock.runFor(15_000);
+  await expect(note).toHaveText(STUCK);
+  await widget(page, () => window.__ts.widgets[0]['before-interactive-callback']());
+  await expect(note).toHaveText(ASKING);
+  await expect(button).toBeDisabled();
+  await page.clock.runFor(10 * 15_000);
+  await expect(note).toHaveText(ASKING);
+  await widget(page, () => window.__ts.widgets[0]['after-interactive-callback']());
+  await page.clock.runFor(15_000);
+  await expect(note).toHaveText(STUCK);
+  await widget(page, () => window.__ts.token(0));
+  await expect(button).toBeEnabled();
+});
+
+for (const [name, path, shell] of [
+  ['subscribe', '/', '.subscribe-shell'],
+  ['upgrade', '/members/', '.upgrade-shell'],
+]) {
+  test(`${name}: the form waits while a confirmation resend is out, so its token is never sent for another address`, async ({ page }) => {
+    await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+    await standIn(page);
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    const calls = await librarian(page, async (body) => {
+      if (body.action === 'check') return { json: { status: 'unconfirmed' } };
+      if (body.action === 'resend_confirmation') {
+        await gate;
+        return { json: { status: 'reminder_sent', message: 'Confirmation email sent. Check your inbox.' } };
+      }
+      return null;
+    });
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const form = page.locator(shell).first();
+    const input = form.locator('input[type="email"]');
+    const button = form.locator('button[type="submit"]');
+    await input.fill('first@example.com');
+    await expect(button).toBeEnabled();
+    await button.click();
+    const resend = form.locator('.subscribe-action-link');
+    await expect(resend).toBeEnabled();
+    await resend.click();
+    await expect.poll(() => calls.length).toBe(2);
+    await expect(button, 'held while the resend is out').toBeDisabled();
+    await input.fill('second@example.com');
+    await form.locator('form').evaluate((f) => f.requestSubmit());
+    expect(calls.length, 'nothing sent for the edited address').toBe(2);
+    release();
+    await expect(form.locator('[role="status"], .subscribe-status, .upgrade-status').first()).toContainText('Confirmation email sent');
+    expect(calls.map((c) => [c.action, c.email, c.token])).toEqual([
+      ['check', 'first@example.com', 'token-1'],
+      ['resend_confirmation', 'first@example.com', 'token-2'],
+    ]);
+  });
+}
 
 test('a token that expires holds the button again until the widget refreshes it', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());

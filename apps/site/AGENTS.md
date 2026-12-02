@@ -224,7 +224,7 @@ for a token, posted without one, was refused, and waited again.
 - **A check that can't run is said under the widget before any press** (`.turnstile-note`; the sentences
   are the owner's, the same as Road Sign Math's): the script didn't load, came without its API or never
   arrived; the browser is unsupported; a code Cloudflare never retries, or no token in 15 seconds (never
-  while a checkbox shows). A retryable error is not the end: the widget retries and the button stays held.
+  while a checkbox shows). A checkbox that shows after that takes the sentence away and is asked for. A retryable error is not the end: the widget retries and the button stays held.
 - **The mode is `site.turnstileMode`** in `_data/site.js`, set to match the Librarian (`enforce`; it is
   never read from the Librarian). In `enforce` a failed check keeps the button held and the sentence is
   drawn as an error, since the post would only be refused; in `observe` the button comes free and the
@@ -234,6 +234,8 @@ for a token, posted without one, was refused, and waited again.
   widget is reset and the button held for the next token. A press of Subscribe on a new address is a
   `check` and the `subscribe` behind it, sharing that press's token (the Librarian keeps a verdict for it,
   bound to the address). A refusal shows the Librarian's own sentence and is never sent again.
+  While a status button's own request is out (Resend confirmation) the whole form waits, on both forms, so
+  that token is never sent for an address edited meanwhile.
 - Without scripts nothing changes: the subscribe form's `<noscript>` points at Buttondown, and the upgrade
   form is drawn as before; the widget's slot and its words are `hidden` in the markup.
 

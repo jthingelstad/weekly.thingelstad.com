@@ -295,9 +295,13 @@
     resendBtnEl.addEventListener('click', function() {
       if (resendBtnEl.disabled || !mayPress()) return;
       resendBtnEl.setAttribute('data-pressed', '1');
+      // The whole form waits for the resend: its token is bound to this
+      // address, so a press on an edited address must not send it again.
+      busy = true;
       sync();
       callAuth({ email: input.value.trim(), action: 'resend_confirmation', source: subscribeId }).then(function(result) {
         pressDone();
+        setBusy(false);
         if (result.ok && result.data && result.data.status === 'reminder_sent') {
           setStatus(result.data.message || 'Confirmation email sent. Check your inbox.', 'success');
           track('subscribe.confirmation_resent', subscribeId);
@@ -306,6 +310,7 @@
         }
       }, function() {
         pressDone();
+        setBusy(false);
         setStatus('Could not resend the confirmation email right now.', 'error');
       });
     });
