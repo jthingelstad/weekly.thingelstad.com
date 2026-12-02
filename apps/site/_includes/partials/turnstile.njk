@@ -186,6 +186,9 @@
             lastError = 'error:' + clean;
             interactive = false;
             if (FINAL_CODES.indexOf(clean) !== -1) { final = lastError; disarm(); }
+            // A retry after a token had come (and stopped the clock) gets a
+            // wait of its own, so a retry that stalls is said too.
+            else if (!timer && !final) arm();
             show();
             return false;
           }

@@ -260,6 +260,16 @@ test('a retryable error keeps the button held while the widget retries; a checkb
   await button.click();
   await expect(form.locator('.subscribe-status')).toContainText('Check your inbox');
   expect(calls[0].token).toBe('token-1');
+
+  // An error after a token had come starts a wait of its own: a retry that
+  // stalls is said, not left on "Checking" for good.
+  await widget(page, () => window.__ts.token(0));
+  await expect(button).toBeEnabled();
+  await widget(page, () => window.__ts.widgets[0]['error-callback']('300030'));
+  await expect(note).toHaveText(CHECKING);
+  await expect(button).toBeDisabled();
+  await page.clock.runFor(15_000);
+  await expect(note).toHaveText(STUCK);
 });
 
 test('a token that expires holds the button again until the widget refreshes it', async ({ page }) => {
