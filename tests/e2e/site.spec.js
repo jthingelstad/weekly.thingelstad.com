@@ -1,20 +1,79 @@
 const { test, expect } = require('@playwright/test');
 
+// The words under Cloudflare's widget (partials/turnstile.njk). The three
+// failure sentences are the owner's, the same on Road Sign Math.
+const CHECKING = 'Checking your browser…';
+const ASKING = 'Check the box above to continue.';
+const BLOCKED = 'Your browser didn’t load the check that confirms you’re not a bot. If you use a content or ad blocker, turn it off for this site and reload the page, or try another browser.';
+const UNSUPPORTED = 'This browser can’t run the check that confirms you’re not a bot. Try another browser.';
+const STUCK = 'The check that confirms you’re not a bot didn’t finish. Reload the page to try again, or try another browser.';
+// The Librarian's Turnstile refusal (2026-11-28), which the forms print as sent.
+const REFUSED = 'We couldn’t confirm you’re not a bot. Reload the page and try again, or email jamie@thingelstad.com.';
+const TURNSTILE_SCRIPT = /challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/;
+
+// A stand-in for Cloudflare's script (real Turnstile never passes in a
+// headless browser). 'pass': every render and reset gives the next token
+// (token-1, token-2, …) after `delay` ms. 'manual': nothing happens until the
+// test calls the widget's callbacks through window.__ts. 'empty': the script
+// loads and calls back with no API. 'blocked': the request fails. 'silent':
+// the request is never answered.
+async function standIn(page, mode = 'pass', delay = 10) {
+  const state = { loads: 0 };
+  await page.route(TURNSTILE_SCRIPT, async (route) => {
+    state.loads += 1;
+    if (mode === 'blocked') return route.abort();
+    if (mode === 'silent') return undefined;
+    if (mode === 'empty') {
+      return route.fulfill({ contentType: 'text/javascript', body: 'setTimeout(function() { window.weeklyThingTurnstileLoaded(); }, 0);' });
+    }
+    return route.fulfill({
+      contentType: 'text/javascript',
+      body: `
+        (function() {
+          var issued = 0, pass = ${JSON.stringify(mode === 'pass')};
+          var ts = window.__ts = { widgets: [], resets: 0 };
+          ts.token = function(id) { ts.widgets[id || 0].callback('token-' + (++issued)); };
+          function give(id) { setTimeout(function() { ts.token(id); }, ${delay}); }
+          window.turnstile = {
+            render: function(el, opts) {
+              ts.widgets.push(opts);
+              var id = ts.widgets.length - 1;
+              if (pass) give(id);
+              return id;
+            },
+            reset: function(id) { ts.resets += 1; if (pass) give(id); }
+          };
+          setTimeout(function() { window.weeklyThingTurnstileLoaded(); }, 0);
+        })();`,
+    });
+  });
+  return state;
+}
+
+// The Librarian, stood in: a new address is not_found, then subscribed.
+async function librarian(page, answer) {
+  const calls = [];
+  await page.route('https://librarian.thingelstad.com/auth', async (route) => {
+    const body = route.request().postDataJSON();
+    calls.push({ action: body.action, email: body.email, token: body.turnstile_token });
+    const reply = answer ? answer(body) : null;
+    if (reply === 'abort') return route.abort();
+    const { status = 200, json } = reply || {
+      json: body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' },
+    };
+    await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(json) });
+  });
+  return calls;
+}
+
+const widget = (page, call) => page.evaluate(call);
+
 test('subscription and membership forms use the native Librarian front door', async ({ page }) => {
   // Intercept the signup flow so this exercises the rendered client without
   // creating subscribers or sending confirmation mail.
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  const actions = [];
-  await page.route('https://librarian.thingelstad.com/auth', async (route) => {
-    actions.push(route.request().postDataJSON().action);
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(actions.at(-1) === 'check'
-        ? { status: 'not_found' }
-        : { status: 'subscribed' }),
-    });
-  });
+  await standIn(page);
+  const calls = await librarian(page);
   for (const path of ['/', '/archive/353/', '/members/']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     const forms = page.locator('[data-api-base]');
@@ -28,203 +87,302 @@ test('subscription and membership forms use the native Librarian front door', as
   await form.locator('input[type="email"]').fill('native-routing@example.com');
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('.subscribe-status')).toContainText('Check your inbox to confirm your subscription.');
-  expect(actions).toEqual(['check', 'subscribe']);
+  expect(calls.map((c) => c.action)).toEqual(['check', 'subscribe']);
 });
 
-test('the subscribe form sends a Turnstile token and never posts to Buttondown', async ({ page }) => {
+test('the widget is drawn, always shown, once the form is in use, and the button waits for its token', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  // A stand-in for Cloudflare's script: it hands out one token per render or
-  // reset, so a reused token and a fresh one can be told apart.
-  let scriptLoads = 0;
-  await page.route(/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/, async (route) => {
-    scriptLoads += 1;
-    await route.fulfill({
-      contentType: 'text/javascript',
-      body: `
-        (function() {
-          var issued = 0, widgets = [];
-          window.turnstile = {
-            render: function(el, opts) {
-              widgets.push(opts);
-              setTimeout(function() { opts.callback('token-' + (++issued)); }, 10);
-              return widgets.length - 1;
-            },
-            reset: function(id) {
-              setTimeout(function() { widgets[id].callback('token-' + (++issued)); }, 10);
-            }
-          };
-          setTimeout(function() { window.weeklyThingTurnstileLoaded(); }, 0);
-        })();`,
-    });
-  });
-  const calls = [];
-  await page.route('https://librarian.thingelstad.com/auth', async (route) => {
-    const body = route.request().postDataJSON();
-    calls.push({ action: body.action, email: body.email, token: body.turnstile_token });
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' }),
-    });
-  });
-
+  const cloudflare = await standIn(page, 'pass', 1500);
+  const calls = await librarian(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  expect(scriptLoads, 'no Cloudflare script on a plain page view').toBe(0);
   const form = page.locator('.subscribe-shell').first();
+  const button = form.locator('button[type="submit"]');
+  const note = form.locator('.turnstile-note');
+  // A plain page view loads nothing from Cloudflare and draws the form as it was.
+  expect(cloudflare.loads, 'no Cloudflare script on a plain page view').toBe(0);
   await expect(form.locator('form')).not.toHaveAttribute('action', /./);
+  await expect(form.locator('.turnstile-slot')).toBeHidden();
+  await expect(note).toBeHidden();
+  await expect(button).toBeEnabled();
+
   await form.locator('input[type="email"]').fill('reader@example.com');
-  await form.locator('button[type="submit"]').click();
+  await expect(button).toBeDisabled();
+  await expect(note).toHaveText(CHECKING);
+  await expect(note).toHaveAttribute('data-kind', 'wait');
+  const opts = await widget(page, () => {
+    const o = window.__ts.widgets[0];
+    return { appearance: o.appearance, size: o.size, action: o.action, retry: o.retry, refresh: o['refresh-expired'], sitekey: o.sitekey };
+  });
+  expect(opts).toEqual({ appearance: 'always', size: 'flexible', action: 'subscribe', retry: 'auto', refresh: 'auto', sitekey: '0x4AAAAAAFWqGqZVkNAWfIQn' });
+  await expect(form.locator('.turnstile-slot')).toBeVisible();
+  // Pressing Return while held sends nothing.
+  await form.locator('input[type="email"]').press('Enter');
+  expect(calls).toEqual([]);
+
+  // The token frees the button, and a press sends at once, with it.
+  await expect(button).toBeEnabled();
+  await expect(note).toBeHidden();
+  await button.click();
   await expect(form.locator('.subscribe-status')).toContainText('Check your inbox');
-  expect(scriptLoads).toBe(1);
-  // One token covers check then subscribe for the same address.
+  expect(cloudflare.loads).toBe(1);
+  // The press's check and the subscribe right behind it share its token:
+  // the Librarian keeps a verdict for that address.
   expect(calls).toEqual([
     { action: 'check', email: 'reader@example.com', token: 'token-1' },
     { action: 'subscribe', email: 'reader@example.com', token: 'token-1' },
   ]);
-
-  // A different address gets a fresh token: the Librarian binds a token to
-  // the first address it saw.
+  // Then the token is spent: the widget is reset and the button held for the next.
+  expect(await widget(page, () => window.__ts.resets)).toBe(1);
+  await expect(button).toBeDisabled();
+  await expect(note).toHaveText(CHECKING);
+  await expect(button).toBeEnabled();
   await form.locator('input[type="email"]').fill('other@example.com');
-  await form.locator('button[type="submit"]').click();
+  await button.click();
   await expect.poll(() => calls.length).toBe(4);
   expect(calls[2]).toEqual({ action: 'check', email: 'other@example.com', token: 'token-2' });
 });
 
-// 2026-10-16: an interactive challenge held the post for up to two minutes
-// and readers left before subscribing. Observe mode must never hold a
-// reader: the form posts within a few seconds, without a token if none came.
-for (const [name, script] of [
-  [
-    'an interactive challenge nobody answers',
-    `(function() {
-      window.turnstile = {
-        render: function(el, opts) {
-          setTimeout(function() { opts['before-interactive-callback'] && opts['before-interactive-callback'](); }, 10);
-          return 0;
-        },
-        reset: function() {}
-      };
-      setTimeout(function() { window.weeklyThingTurnstileLoaded(); }, 0);
-    })();`,
-  ],
-  ['a Cloudflare script that never loads', null],
+test('one press, one request: a second submit while the first is out sends nothing', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page);
+  const calls = await librarian(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  await form.locator('input[type="email"]').fill('twice@example.com');
+  await expect(form.locator('button[type="submit"]')).toBeEnabled();
+  await form.locator('form').evaluate((f) => { f.requestSubmit(); f.requestSubmit(); f.requestSubmit(); });
+  await expect(form.locator('.subscribe-status')).toContainText('Check your inbox');
+  expect(calls.map((c) => [c.action, c.token])).toEqual([['check', 'token-1'], ['subscribe', 'token-1']]);
+});
+
+for (const [name, mode, sentence] of [
+  ['did not load', 'blocked', BLOCKED],
+  ['came without its API', 'empty', BLOCKED],
 ]) {
-  test(`the subscribe form posts within the bound under ${name}`, async ({ page }) => {
+  test(`enforce: Cloudflare's script that ${name} is said before any press, and the button stays held`, async ({ page }) => {
     await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-    await page.route(/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/, async (route) => {
-      if (script) await route.fulfill({ contentType: 'text/javascript', body: script });
-      // else: never answer, like a stalled network
-    });
-    const calls = [];
-    await page.route('https://librarian.thingelstad.com/auth', async (route) => {
-      const body = route.request().postDataJSON();
-      calls.push({ action: body.action, token: body.turnstile_token, at: Date.now() });
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify(body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' }),
-      });
-    });
+    await standIn(page, mode);
+    const calls = await librarian(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const form = page.locator('.subscribe-shell').first();
-    await form.locator('input[type="email"]').fill('patient@example.com');
-    const clicked = Date.now();
-    await form.locator('button[type="submit"]').click();
-    await expect(form.locator('.subscribe-status')).toContainText('Check your inbox', { timeout: 8000 });
-    expect(calls.map((c) => [c.action, c.token])).toEqual([
-      ['check', undefined],
-      ['subscribe', undefined],
-    ]);
-    // One bounded wait (3 s) for the check; the subscribe right behind it.
-    expect(calls[0].at - clicked).toBeLessThan(4500);
-    expect(calls[1].at - calls[0].at).toBeLessThan(1000);
+    await form.locator('input[type="email"]').fill('blocked@example.com');
+    const note = form.locator('.turnstile-note');
+    await expect(note).toHaveText(sentence);
+    await expect(note).toHaveAttribute('data-kind', 'stop');
+    await expect(form.locator('button[type="submit"]')).toBeDisabled();
+    await expect(form.locator('.turnstile-slot')).toHaveAttribute('data-turnstile', 'none');
+    await form.locator('input[type="email"]').press('Enter');
+    await form.locator('form').evaluate((f) => f.requestSubmit());
+    await page.waitForTimeout(300);
+    expect(calls, 'a post with no token would only be refused').toEqual([]);
   });
 }
 
-// The Librarian's Turnstile refusal (2026-11-28), which the forms print as sent.
-const REFUSED = 'We couldn’t confirm you’re not a bot. Reload the page and try again, or email jamie@thingelstad.com.';
-
-// 2026-10-20: the Librarian enforces on this site. A post that left without
-// a token (the three-second bound) is refused; the form then waits for the
-// token, however long the checkbox takes, and posts once more with it.
-test('a refused post waits for the token and is sent once more', async ({ page }) => {
+test('enforce: a script that never arrives, a widget that never answers, and a final error are said too', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  // Cloudflare's stand-in answers only after the first post has gone out
-  // token-less: five seconds, past the three-second bound.
-  await page.route(/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/, async (route) => {
-    await route.fulfill({
-      contentType: 'text/javascript',
-      body: `
-        (function() {
-          var issued = 0, widgets = [];
-          window.turnstile = {
-            render: function(el, opts) {
-              widgets.push(opts);
-              setTimeout(function() { opts.callback('late-' + (++issued)); }, 5000);
-              return widgets.length - 1;
-            },
-            reset: function(id) {
-              setTimeout(function() { widgets[id].callback('late-' + (++issued)); }, 500);
-            }
-          };
-          setTimeout(function() { window.weeklyThingTurnstileLoaded(); }, 0);
-        })();`,
-    });
-  });
-  const calls = [];
-  await page.route('https://librarian.thingelstad.com/auth', async (route) => {
-    const body = route.request().postDataJSON();
-    calls.push({ action: body.action, token: body.turnstile_token });
-    if (!body.turnstile_token) {
-      await route.fulfill({
-        status: 403,
-        contentType: 'application/json',
-        body: JSON.stringify({ status: 'turnstile_failed', error: REFUSED }),
-      });
-      return;
-    }
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' }),
-    });
-  });
+  await page.clock.install();
+  await standIn(page, 'silent');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('.subscribe-shell').first();
-  await form.locator('input[type="email"]').fill('patient@example.com');
-  await form.locator('button[type="submit"]').click();
-  await expect(form.locator('.subscribe-status')).toContainText('Confirming you’re a person', { timeout: 6000 });
-  await expect(form.locator('.subscribe-status')).toContainText('Check your inbox', { timeout: 15000 });
-  // Refused once without a token, then sent again with the token the reset
-  // produced (the stand-in names tokens as they are issued, so the reset's
-  // comes first); the subscribe that follows reuses it and is not refused.
-  expect(calls).toEqual([
-    { action: 'check', token: undefined },
-    { action: 'check', token: 'late-1' },
-    { action: 'subscribe', token: 'late-1' },
-  ]);
+  const note = form.locator('.turnstile-note');
+  await form.locator('input[type="email"]').fill('slow@example.com');
+  await expect(note).toHaveText(CHECKING);
+  await page.clock.runFor(14_000);
+  await expect(note).toHaveText(CHECKING);
+  await page.clock.runFor(1_000);
+  await expect(note).toHaveText(BLOCKED);
+  await expect(form.locator('button[type="submit"]')).toBeDisabled();
 });
 
-test('a Turnstile refusal that stands is shown, not sent to Buttondown', async ({ page }) => {
+test('enforce: a widget that gives nothing in 15 seconds, or a code Cloudflare never retries, is STUCK until a token comes', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  let posts = 0;
-  await page.route('https://librarian.thingelstad.com/auth', (route) => {
-    posts += 1;
-    return route.fulfill({
-      status: 403,
-      contentType: 'application/json',
-      body: JSON.stringify({ status: 'turnstile_failed', error: REFUSED }),
-    });
-  });
+  await page.clock.install();
+  await standIn(page, 'manual');
+  const calls = await librarian(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const forms = page.locator('.subscribe-shell');
+  const quiet = forms.nth(0);
+  await quiet.locator('input[type="email"]').fill('quiet@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  await page.clock.runFor(15_000);
+  await expect(quiet.locator('.turnstile-note')).toHaveText(STUCK);
+  await expect(quiet.locator('.turnstile-note')).toHaveAttribute('data-kind', 'stop');
+  await expect(quiet.locator('button[type="submit"]')).toBeDisabled();
+  // A token that comes later frees it.
+  await widget(page, () => window.__ts.token(0));
+  await expect(quiet.locator('.turnstile-note')).toBeHidden();
+  await expect(quiet.locator('button[type="submit"]')).toBeEnabled();
+
+  const final = forms.nth(1);
+  await final.locator('input[type="email"]').fill('final@example.com');
+  await expect.poll(() => widget(page, () => window.__ts.widgets.length)).toBe(2);
+  await widget(page, () => window.__ts.widgets[1]['error-callback']('110200'));
+  await expect(final.locator('.turnstile-note')).toHaveText(STUCK);
+  await expect(final.locator('button[type="submit"]')).toBeDisabled();
+  expect(calls).toEqual([]);
+});
+
+test('enforce: an unsupported browser is said at once', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page, 'manual');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('.subscribe-shell').first();
+  await form.locator('input[type="email"]').fill('old@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  await widget(page, () => window.__ts.widgets[0]['unsupported-callback']());
+  await expect(form.locator('.turnstile-note')).toHaveText(UNSUPPORTED);
+  await expect(form.locator('button[type="submit"]')).toBeDisabled();
+});
+
+test('a retryable error keeps the button held while the widget retries; a checkbox is asked for and never given up on', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.clock.install();
+  await standIn(page, 'manual');
+  const calls = await librarian(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  const note = form.locator('.turnstile-note');
+  const button = form.locator('button[type="submit"]');
+  await form.locator('input[type="email"]').fill('retry@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  const returned = await widget(page, () => window.__ts.widgets[0]['error-callback']('600010'));
+  expect(returned, 'Cloudflare handles the retry').toBe(false);
+  await expect(note).toHaveText(CHECKING);
+  await expect(button).toBeDisabled();
+
+  await widget(page, () => window.__ts.widgets[0]['before-interactive-callback']());
+  await expect(note).toHaveText(ASKING);
+  await page.clock.runFor(10 * 15_000);
+  await expect(note).toHaveText(ASKING);
+  await expect(button).toBeDisabled();
+  await widget(page, () => { window.__ts.widgets[0]['after-interactive-callback'](); window.__ts.token(0); });
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(form.locator('.subscribe-status')).toContainText('Check your inbox');
+  expect(calls[0].token).toBe('token-1');
+});
+
+test('a token that expires holds the button again until the widget refreshes it', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page, 'manual');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  const button = form.locator('button[type="submit"]');
+  await form.locator('input[type="email"]').fill('expiry@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  await widget(page, () => window.__ts.token(0));
+  await expect(button).toBeEnabled();
+  await widget(page, () => window.__ts.widgets[0]['expired-callback']());
+  await expect(button).toBeDisabled();
+  await expect(form.locator('.turnstile-note')).toHaveText(CHECKING);
+  await widget(page, () => window.__ts.token(0));
+  await expect(button).toBeEnabled();
+});
+
+test('a refusal or a network failure is shown once, and the next press waits for a new token', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page, 'pass', 400);
+  let reply = { status: 403, json: { status: 'turnstile_failed', error: REFUSED } };
+  const calls = await librarian(page, () => reply);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  const button = form.locator('button[type="submit"]');
   await form.locator('input[type="email"]').fill('refused@example.com');
-  await form.locator('button[type="submit"]').click();
+  await button.click();
   await expect(form.locator('.subscribe-status')).toHaveText(REFUSED);
   await expect(page).toHaveURL(/127\.0\.0\.1/);
-  // Cloudflare's script never loaded here, so there was no token to wait
-  // for and nothing to send again.
-  expect(posts).toBe(1);
+  expect(calls).toEqual([{ action: 'check', email: 'refused@example.com', token: 'token-1' }]);
+  await expect(button).toBeDisabled();
+  await expect(button).toBeEnabled();
+
+  reply = 'abort';
+  await button.click();
+  await expect(form.locator('.subscribe-status')).toHaveText('Could not reach the subscription service. Please try again in a minute.');
+  expect(calls.map((c) => c.token)).toEqual(['token-1', 'token-2']);
+  expect(await widget(page, () => window.__ts.resets)).toBe(2);
+  await expect(button).toBeDisabled();
+  await expect(button).toBeEnabled();
+});
+
+test('observe: a check that cannot run frees the button and says the form still works', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  // The built site enforces; serve the front page as if set to observe.
+  await page.route((url) => url.hostname === '127.0.0.1' && url.pathname === '/', async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace('var HOLD = "enforce" !== \'observe\'', 'var HOLD = "observe" !== \'observe\'');
+    expect(html).toContain('var HOLD = "observe"');
+    await route.fulfill({ response, body: html });
+  });
+  await standIn(page, 'blocked');
+  const calls = await librarian(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  await form.locator('input[type="email"]').fill('observed@example.com');
+  await expect(form.locator('.turnstile-note')).toHaveText(`${BLOCKED} You can still subscribe.`);
+  await expect(form.locator('.turnstile-note')).toHaveAttribute('data-kind', 'wait');
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.subscribe-status')).toContainText('Check your inbox');
+  expect(calls.map((c) => [c.action, c.token])).toEqual([['check', undefined], ['subscribe', undefined]]);
+});
+
+test('the upgrade form waits for the widget too, and so does the check of a remembered address', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const cloudflare = await standIn(page, 'manual');
+  const calls = await librarian(page, (body) => ({ json: body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' } }));
+  await page.goto('/members/', { waitUntil: 'domcontentloaded' });
+  const shell = page.locator('.upgrade-shell');
+  const button = shell.locator('button[type="submit"]');
+  expect(cloudflare.loads).toBe(0);
+  await expect(button).toBeEnabled();
+  await shell.locator('input[type="email"]').fill('member@example.com');
+  await expect(button).toBeDisabled();
+  await expect(shell.locator('.turnstile-note')).toHaveText(CHECKING);
+  expect(await widget(page, () => window.__ts.widgets[0].action)).toBe('members');
+  await widget(page, () => window.__ts.token(0));
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(shell.locator('.upgrade-status')).toContainText('isn’t subscribed to the Weekly Thing yet');
+  expect(calls).toEqual([{ action: 'check', email: 'member@example.com', token: 'token-1' }]);
+  // Its own Subscribe button is a new press: held until the reset's token.
+  const subscribe = shell.getByRole('button', { name: 'Subscribe me to the Weekly Thing' });
+  await expect(subscribe).toBeDisabled();
+  await widget(page, () => window.__ts.token(0));
+  await expect(subscribe).toBeEnabled();
+  await subscribe.click();
+  await expect(shell.locator('.upgrade-status')).toContainText('to confirm your subscription');
+  expect(calls[1]).toEqual({ action: 'subscribe', email: 'member@example.com', token: 'token-2' });
+
+  // A remembered address is checked when the page opens, once there is a token.
+  await page.addInitScript(() => window.localStorage.setItem('weeklyThingSubscriberEmail', 'remembered@example.com'));
+  calls.length = 0;
+  await page.goto('/members/', { waitUntil: 'domcontentloaded' });
+  await expect(shell.locator('.turnstile-note')).toHaveText(CHECKING);
+  await page.waitForTimeout(500);
+  expect(calls, 'no check goes out without a token').toEqual([]);
+  await widget(page, () => window.__ts.token(0));
+  await expect.poll(() => calls.length).toBe(1);
+  expect(calls[0]).toEqual({ action: 'check', email: 'remembered@example.com', token: 'token-1' });
+});
+
+test('without scripts the forms are as they were: no widget, no words, nothing held', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const shell = page.locator('.subscribe-shell').first();
+  await expect(shell.locator('form')).toBeHidden();
+  // Its noscript note, as it was: the way to subscribe without scripts.
+  await expect(shell.locator('noscript p')).toBeVisible();
+  await expect(shell.locator('noscript p')).toHaveText('Subscribing here needs JavaScript. You can also subscribe on Buttondown.');
+  await expect(shell.locator('noscript a')).toHaveAttribute('href', 'https://buttondown.com/weekly-thing');
+  await page.goto('/members/', { waitUntil: 'domcontentloaded' });
+  const upgrade = page.locator('.upgrade-shell');
+  await expect(upgrade.locator('form')).toBeVisible();
+  await expect(upgrade.locator('button[type="submit"]')).toBeEnabled();
+  await expect(upgrade.locator('button[type="submit"]')).toHaveText('Become a Supporting Member');
+  await expect(upgrade.locator('.turnstile-slot')).toBeHidden();
+  await expect(upgrade.locator('.turnstile-note')).toBeHidden();
+  await context.close();
 });
 
 test('main navigation stays on one row at mobile widths', async ({ page }) => {
@@ -801,6 +959,7 @@ test('Thingy appears where he has a job, follows his home, and stays off Jamie\'
 
 test('a firewalled address is told it is under review, on subscribe and on check', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page);
   const review = 'This email address was flagged as suspicious and has been recorded for review. It isn’t subscribed yet.';
   let checkAnswer = { status: 200, body: { status: 'not_found' } };
   await page.route('https://librarian.thingelstad.com/auth', (route) => {

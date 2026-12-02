@@ -1,41 +1,67 @@
 <script>
 // Cloudflare Turnstile for the forms that make the Librarian send mail
-// (subscribe, resend, check). Bots were typing real people's addresses into
-// the subscribe form so our confirmation mail landed in their inboxes; the
-// Librarian now checks a Turnstile token on those actions.
+// (subscribe, resend, check): the subscribe form and the members page's
+// upgrade form. Bots were typing real people's addresses into the subscribe
+// form so our confirmation mail landed in their inboxes; the Librarian checks
+// a Turnstile token on those actions, and on this site it enforces
+// (2026-10-20): a post with no token, or a rejected one, is refused.
 //
-// Cloudflare's script loads only once someone starts on a form, never on a
-// plain page view. Most people never see a thing (interaction-only); a
-// doubtful browser gets a checkbox under the form. If the script cannot load
-// (a blocker, an outage) the form goes ahead without a token and the
-// Librarian decides.
+// Cloudflare's script loads only once someone starts on a form (the email
+// field is focused or typed in), never on a plain page view. From then on the
+// form does what Cloudflare's own guide for a form does, the pattern Road Sign
+// Math's sign-in moved to on 2026-12-02 (src/quiz/turnstile.ts there). Until
+// then the widget was hidden unless it asked (interaction-only), the button
+// always worked, and a press waited three seconds for a token, then posted
+// without one, was refused and waited again:
 //
-// The form never waits on Turnstile for more than MAX_WAIT_MS. Until
-// 2026-10-16 a checkbox challenge held the post for up to two minutes, and
-// most readers whose check went through without a token never reached the
-// subscribe step after the 10-14 launch. On a timeout the form posts
-// without a token, which the Librarian records as "missing". Once a wait has
-// run out, later posts from the same form go straight through until a token
-// arrives, so check then subscribe waits once.
+// - The widget is always shown (appearance 'always', Cloudflare's default
+//   and "the best option for most implementations"), managed, as wide as the
+//   form (size 'flexible').
+// - The button follows the widget, not a clock. It is held (disabled, with
+//   CHECKING under the widget, or ASKING while a checkbox shows) until the
+//   widget gives a token; then a press sends at once. A token that expires
+//   holds it again until the widget's own refresh. No timer ever sends a form.
+// - A check that can't run is said under the widget before any press:
+//   BLOCKED when Cloudflare's script didn't load (script-blocked), came
+//   without its API (script-empty) or never arrived (loading-timeout);
+//   UNSUPPORTED when Cloudflare says the browser can't run it; STUCK for the
+//   codes Cloudflare never retries (FINAL_CODES) and a widget that gave nothing
+//   in GIVE_UP_MS (never while a checkbox is showing: that is the person's to
+//   answer). What the button does then is the mode's (site.turnstileMode): in
+//   enforce, the Librarian's mode for this site, it stays held and the
+//   sentence is drawn as an error, since the post would only be refused; in
+//   observe it comes free and the sentence ends with the form's `still`
+//   words. A token that comes later frees it either way.
+// - Cloudflare's first error is not the end: the widget retries on its own
+//   (retry 'auto' every RETRY_INTERVAL_MS) and the button stays held. The
+//   error callback returns false, as Cloudflare's retry example does.
+// - One press, one token. After a press's request comes back (an answer, a
+//   refusal or a network failure) the form calls spent(): the widget is reset
+//   and the button held until its new token, so a used token is never sent
+//   again by a later press. A press of Subscribe is a check and then, for a
+//   new address, the subscribe right behind it; the two share the press's
+//   token, which the Librarian keeps a verdict for, bound to that address.
 //
-// Since 2026-10-20 the Librarian enforces on this site: a post with no
-// token is refused (403 turnstile_failed). A refusal is not the end: the
-// form then waits patiently (PATIENT_WAIT_MS, with the checkbox showing if
-// Cloudflare wants one) and posts once more with the token. Only a second
-// refusal, or no token at all, is shown to the reader.
-//
-// A token is single-use at Cloudflare, but the Librarian keeps its verdict
-// for five minutes and three uses, bound to the first address it was sent
-// with, so one token covers check then subscribe. A new address, a fourth
-// use or an old token gets a fresh one.
+// Without scripts nothing here runs and the forms are as drawn.
 (function() {
   if (window.weeklyThingTurnstile) return;
   var SITE_KEY = {{ site.turnstileSiteKey | dump | safe }};
+  // enforce (anything but observe): with no token the button stays held.
+  var HOLD = {{ site.turnstileMode | dump | safe }} !== 'observe';
   var SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=weeklyThingTurnstileLoaded';
-  var MAX_WAIT_MS = 3000;
-  var PATIENT_WAIT_MS = 45000;
-  var MAX_USES = 3;
-  var MAX_AGE_MS = 270000;
+  // Cloudflare: checks "typically take only a few seconds".
+  var GIVE_UP_MS = 15000;
+  var RETRY_INTERVAL_MS = 2000;
+  var WORDS = {
+    CHECKING: 'Checking your browser…',
+    ASKING: 'Check the box above to continue.',
+    BLOCKED: 'Your browser didn’t load the check that confirms you’re not a bot. If you use a content or ad blocker, turn it off for this site and reload the page, or try another browser.',
+    UNSUPPORTED: 'This browser can’t run the check that confirms you’re not a bot. Try another browser.',
+    STUCK: 'The check that confirms you’re not a bot didn’t finish. Reload the page to try again, or try another browser.'
+  };
+  var NOT_LOADED = ['script-blocked', 'script-empty', 'loading-timeout'];
+  // The client-side codes Cloudflare documents as never retried.
+  var FINAL_CODES = ['110100', '110110', '110200', '200100', '400020', '400021', '400070'];
   var loading = null;
 
   function loadScript() {
@@ -47,108 +73,171 @@
       script.src = SCRIPT;
       script.async = true;
       script.defer = true;
-      script.onerror = function() { reject(new Error('turnstile-unavailable')); };
+      script.onerror = function() { reject(new Error('script-blocked')); };
       document.head.appendChild(script);
     });
     return loading;
   }
 
-  function attach(slot, action) {
-    var widgetId = null;
+  // slot: where the widget draws; note: the words under it. options.action
+  // is the widget's action, options.still the observe-mode ending, and
+  // options.onChange runs whenever the button's state may have changed.
+  function attach(slot, note, options) {
     var token = '';
-    var issuedAt = 0;
-    var uses = 0;
-    var boundEmail = '';
-    var timedOut = false;
-    var unavailable = false;
-    var waiters = [];
+    var final = '';
+    var lastError = '';
+    var interactive = false;
+    var loaded = false;
+    var asked = false;
+    var widget = null;
+    var timer = 0;
+    var ready = [];
 
-    function settle() {
-      var pending = waiters;
-      waiters = [];
-      pending.forEach(function(done) { done(); });
+    function free() {
+      if (!SITE_KEY || !slot) return true;
+      return !!token || (!!final && !HOLD);
     }
 
-    function warm() {
-      if (widgetId !== null || unavailable || !SITE_KEY || !slot) return;
-      widgetId = 'pending';
-      loadScript().then(function(api) {
-        widgetId = api.render(slot, {
+    function say(kind, text) {
+      if (!note) return;
+      note.setAttribute('data-kind', kind);
+      note.textContent = text;
+      note.hidden = !text;
+    }
+
+    function show() {
+      if (asked && slot && SITE_KEY) {
+        slot.hidden = false;
+        slot.setAttribute('data-turnstile', NOT_LOADED.indexOf(final) !== -1 ? 'none' : 'on');
+        if (token) say('', '');
+        else if (!final) say('wait', interactive ? WORDS.ASKING : WORDS.CHECKING);
+        else {
+          var why = final === 'unsupported' ? WORDS.UNSUPPORTED
+            : NOT_LOADED.indexOf(final) !== -1 ? WORDS.BLOCKED : WORDS.STUCK;
+          say(HOLD ? 'stop' : 'wait', HOLD ? why : why + (options.still || ''));
+        }
+      }
+      if (asked && free() && ready.length) {
+        var waiting = ready;
+        ready = [];
+        waiting.forEach(function(fn) { fn(); });
+      }
+      if (options.onChange) options.onChange();
+    }
+
+    function disarm() {
+      if (timer) window.clearTimeout(timer);
+      timer = 0;
+    }
+    function arm() {
+      disarm();
+      timer = window.setTimeout(giveUp, GIVE_UP_MS);
+    }
+    function stop(reason) {
+      token = '';
+      final = reason;
+      interactive = false;
+      disarm();
+      show();
+    }
+    // Nothing in GIVE_UP_MS: said, unless a checkbox is showing.
+    function giveUp() {
+      timer = 0;
+      if (token || final) return;
+      if (interactive) return arm();
+      stop(lastError || (loaded ? 'solving-timeout' : 'loading-timeout'));
+    }
+
+    function render(api) {
+      loaded = true;
+      if (widget !== null) return;
+      if (!api || typeof api.render !== 'function') return stop('script-empty');
+      // A script that arrived after the wait ran out gets its own wait.
+      if (final === 'loading-timeout') { final = ''; arm(); show(); }
+      try {
+        widget = api.render(slot, {
           sitekey: SITE_KEY,
-          action: action,
-          appearance: 'interaction-only',
+          action: options.action,
+          appearance: 'always',
+          size: 'flexible',
           'refresh-expired': 'auto',
+          retry: 'auto',
+          'retry-interval': RETRY_INTERVAL_MS,
+          'response-field': false,
           callback: function(value) {
             token = value;
-            issuedAt = Date.now();
-            uses = 0;
-            boundEmail = '';
-            timedOut = false;
-            settle();
+            final = '';
+            lastError = '';
+            interactive = false;
+            disarm();
+            show();
           },
-          'expired-callback': function() { token = ''; },
-          'error-callback': function() {
+          'expired-callback': function() {
             token = '';
-            settle();
+            arm();
+            show();
+          },
+          'before-interactive-callback': function() { interactive = true; show(); },
+          'after-interactive-callback': function() { interactive = false; show(); },
+          'unsupported-callback': function() { stop('unsupported'); },
+          'error-callback': function(code) {
+            token = '';
+            var clean = String(code || '').replace(/[^a-z0-9]/gi, '').slice(0, 12) || 'unknown';
+            lastError = 'error:' + clean;
+            interactive = false;
+            if (FINAL_CODES.indexOf(clean) !== -1) { final = lastError; disarm(); }
+            show();
+            return false;
           }
         });
-      }, function() {
-        unavailable = true;
-        widgetId = null;
-        settle();
-      });
-    }
-
-    function reset() {
-      token = '';
-      uses = 0;
-      boundEmail = '';
-      if (window.turnstile && widgetId !== null && widgetId !== 'pending') {
-        try { window.turnstile.reset(widgetId); } catch (err) { /* ignore */ }
+      } catch (err) {
+        widget = null;
+        stop('script-empty');
       }
     }
 
-    function fresh(email) {
-      if (!token) return false;
-      if (uses >= MAX_USES || Date.now() - issuedAt > MAX_AGE_MS) return false;
-      return !boundEmail || boundEmail === email;
+    // The form is in use: draw the widget and hold the button until it speaks.
+    function ask() {
+      if (asked) return;
+      asked = true;
+      if (!SITE_KEY || !slot) return show();
+      arm();
+      show();
+      loadScript().then(render, function() { stop('script-blocked'); });
     }
 
-    // Resolves to a token for this address, or '' when none came within the
-    // bound. A patient call (after a refusal) waits PATIENT_WAIT_MS whatever
-    // happened before, and a token that arrives clears the earlier timeout.
-    function tokenFor(rawEmail, patient) {
-      var email = String(rawEmail || '').trim().toLowerCase();
-      warm();
-      if (token && !fresh(email)) reset();
-      return new Promise(function(resolve) {
-        var started = Date.now();
-        var limit = patient ? PATIENT_WAIT_MS : (timedOut ? 0 : MAX_WAIT_MS);
-        function finish() {
-          if (!token) return resolve('');
-          uses += 1;
-          boundEmail = email;
-          resolve(token);
+    // A press's request came back: its token is used; ask for the next one.
+    function spent() {
+      if (!asked) return;
+      if (token) {
+        token = '';
+        if (widget !== null) {
+          try { window.turnstile.reset(widget); } catch (err) { /* ignore */ }
         }
-        function poll() {
-          if (token || unavailable || !SITE_KEY) return finish();
-          var left = limit - (Date.now() - started);
-          if (left <= 0) {
-            if (!patient) timedOut = true;
-            return finish();
-          }
-          var timer = window.setTimeout(function() {
-            waiters = waiters.filter(function(fn) { return fn !== wake; });
-            poll();
-          }, Math.min(250, left));
-          function wake() { window.clearTimeout(timer); poll(); }
-          waiters.push(wake);
-        }
-        poll();
-      });
+        arm();
+      }
+      show();
     }
 
-    return { warm: warm, tokenFor: tokenFor, reset: reset };
+    // Back to this page from the browser's cache, a token it held may be
+    // used or old: ask for a new one.
+    if (window.addEventListener) window.addEventListener('pageshow', function(event) {
+      if (event.persisted) spent();
+    });
+
+    return {
+      ask: ask,
+      asked: function() { return asked; },
+      // Held: the widget was asked for and a press may not send yet.
+      held: function() { return asked && !free(); },
+      token: function() { return token; },
+      spent: spent,
+      // Runs fn once a press could send (asks for the widget first).
+      whenFree: function(fn) {
+        ready.push(fn);
+        if (!asked) ask(); else show();
+      }
+    };
   }
 
   window.weeklyThingTurnstile = { attach: attach };

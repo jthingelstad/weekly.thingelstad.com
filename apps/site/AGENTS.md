@@ -202,6 +202,46 @@ A recognized reader sees a dim subscribe button + placeholder email — **no new
 form acknowledges them. The "Forget me" link clears both keys; the label is **Forget me** site-wide (not
 Logout / Sign out / Use different email).
 
+### Cloudflare Turnstile on the subscribe and upgrade forms
+
+Both forms post to the Librarian's `/auth`, which checks a Turnstile token on `check`, `subscribe` and
+`resend_confirmation` and **enforces** for this site (librarian-thing `apps/librarian/AGENTS.md`). The
+page's half is `partials/turnstile.njk` (its header comment is the design); since 2026-12-02 it follows
+Cloudflare's guide for a form, the pattern Road Sign Math's sign-in moved to that day (Jamie, of these
+forms: "lets bring the same best practices to the ones we left out as well"). Before, the widget was
+hidden unless it asked (`interaction-only`), the button always worked, and a press waited three seconds
+for a token, posted without one, was refused, and waited again.
+
+- Cloudflare's script still loads only once the email field is focused or typed in (or, on `/members/`,
+  when a remembered or `?email=` address is checked on load), never on a plain page view.
+- From then **the widget is always shown** (`appearance: 'always'`, `size: 'flexible'`, managed; site key
+  `site.turnstileSiteKey`, actions `subscribe` and `members`) and **the button follows it, not a clock**:
+  held, with "Checking your browser…" under the widget ("Check the box above to continue." while a
+  checkbox shows), until the widget gives a token; then a press sends at once. A token that expires holds
+  it again until the widget's refresh. No timer sends a form; the members page's on-load check of a
+  remembered address waits for the token the same way. The status's own buttons (Resend, Resubscribe,
+  Subscribe me) are held the same way.
+- **A check that can't run is said under the widget before any press** (`.turnstile-note`; the sentences
+  are the owner's, the same as Road Sign Math's): the script didn't load, came without its API or never
+  arrived; the browser is unsupported; a code Cloudflare never retries, or no token in 15 seconds (never
+  while a checkbox shows). A retryable error is not the end: the widget retries and the button stays held.
+- **The mode is `site.turnstileMode`** in `_data/site.js`, set to match the Librarian (`enforce`; it is
+  never read from the Librarian). In `enforce` a failed check keeps the button held and the sentence is
+  drawn as an error, since the post would only be refused; in `observe` the button comes free and the
+  sentence ends "You can still subscribe." ("You can still upgrade." on `/members/`). A token that comes
+  later frees it either way.
+- **One press, one token.** After a press's request comes back (answer, refusal or network failure) the
+  widget is reset and the button held for the next token. A press of Subscribe on a new address is a
+  `check` and the `subscribe` behind it, sharing that press's token (the Librarian keeps a verdict for it,
+  bound to the address). A refusal shows the Librarian's own sentence and is never sent again.
+- Without scripts nothing changes: the subscribe form's `<noscript>` points at Buttondown, and the upgrade
+  form is drawn as before; the widget's slot and its words are `hidden` in the markup.
+
+`tests/e2e/site.spec.js` pins all of it with a stand-in for Cloudflare's script (real Turnstile never
+passes in a headless browser). To look at the real widget, build with one of Cloudflare's public test
+keys (`TURNSTILE_SITE_KEY=1x00000000000000000000AA` passes, `3x00000000000000000000FF` forces a checkbox)
+and serve it on 127.0.0.1.
+
 ## Deploy
 
 GitHub Actions → S3 and CloudFront, triggered by push to `main` (a WT Builder handoff commit, a
