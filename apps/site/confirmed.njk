@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
 
   <div class="confirmed-step">
     <h2>What happens next</h2>
-    <p>Your first issue will arrive this weekend, typically Saturday. Each issue is a curated collection of links, commentary, and observations spanning technology, culture, the indie web, and whatever else refuses to be ignored.</p>
+    <p><span id="confirmed-first-issue">Your first issue will arrive this weekend, typically Saturday.</span> Each issue is a curated collection of links, commentary, and observations spanning technology, culture, the indie web, and whatever else refuses to be ignored.</p>
   </div>
 
   <div class="confirmed-step">
@@ -23,9 +23,23 @@ eleventyExcludeFromCollections: true
     </ul>
   </div>
 
-  <p class="confirmed-cta">Glad to have you. See you this weekend.</p>
+  <p class="confirmed-cta">Glad to have you. <span id="confirmed-see-you">See you this weekend.</span></p>
 </div>
 <script>
+// The Weekly Thing takes no issues Dec 15 - Jan 15 or in July and August. If the next
+// Saturday falls in a break, say when issues resume instead of "this weekend".
+(function () {
+  var d = new Date();
+  d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+  var m = d.getMonth(), day = d.getDate(), when = null;
+  if ((m === 11 && day >= 15) || (m === 0 && day <= 15)) when = 'in mid-January, when the Weekly Thing is back from its winter break';
+  else if (m === 6 || m === 7) when = 'in September, when the Weekly Thing is back from its summer break';
+  if (!when) return;
+  var first = document.getElementById('confirmed-first-issue');
+  var see = document.getElementById('confirmed-see-you');
+  if (first) first.textContent = 'Your first issue will arrive ' + when + '.';
+  if (see) see.textContent = 'See you then.';
+})();
 if (window.tinylytics && window.tinylytics.goal) {
   window.tinylytics.goal('confirm');
 } else {
