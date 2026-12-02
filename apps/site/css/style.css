@@ -645,6 +645,7 @@ th {
 /* --- Subscribe Form --- */
 .subscribe-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   max-width: 460px;
 }
@@ -696,6 +697,7 @@ th {
 
 .subscribe-field {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -769,6 +771,34 @@ th {
 .subscribe-button-recognized:hover {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+/* Cloudflare Turnstile in the subscribe and upgrade forms
+   (partials/turnstile.njk): the widget, always shown once the form is in
+   use, keeps its height while Cloudflare's script loads, and the words under
+   it are quiet while it works and an error once the button is held for good. */
+.turnstile-slot[data-turnstile="on"] {
+  min-height: 65px;
+}
+.subscribe-form .turnstile-slot,
+.subscribe-form .turnstile-note {
+  flex: 1 0 100%;
+}
+.turnstile-note {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--size-xs);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.turnstile-note[data-kind="stop"] {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-audio-accent);
+}
+.upgrade-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* (button rules consolidated into the .btn block near the top of the file) */

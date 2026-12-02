@@ -36,6 +36,12 @@ module.exports = {
   // site key is public. The Librarian checks the token (librarian-thing
   // apps/librarian/lambda/shared/turnstile.mts).
   turnstileSiteKey: envValue('TURNSTILE_SITE_KEY') || '0x4AAAAAAFWqGqZVkNAWfIQn',
+  // What the forms do when the check can't run (partials/turnstile.njk). It
+  // matches the Librarian's mode for this site, which is set there (the
+  // stack's TurnstileModeWeekly), never read from it: 'enforce' (a post with
+  // no token is refused, so the button stays held and the page says why) or
+  // 'observe' (the button comes free and the form posts without a token).
+  turnstileMode: 'enforce',
   social: {
     mastodon: 'https://mastodon.social/@weeklything',
     bluesky: 'https://bsky.app/profile/weekly.thingelstad.com'

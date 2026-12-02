@@ -17,9 +17,12 @@
       />
       <span class="upgrade-error" aria-live="polite"></span>
     </div>
+    {# Cloudflare's widget and the words under it, drawn only once the form
+       is in use (partials/turnstile.njk). #}
+    <div class="turnstile-slot" hidden></div>
+    <p class="turnstile-note" aria-live="polite" hidden></p>
     <button type="submit" class="upgrade-button btn btn-primary" data-default-label="Become a Supporting Member" data-tinylytics-event="support.upgrade.submit">Become a Supporting Member</button>
   </form>
-  <div class="turnstile-slot"></div>
   <div class="upgrade-status" role="status" aria-live="polite" hidden></div>
 </div>
 <script>
@@ -35,8 +38,15 @@
   var tokenKey = 'weeklyThingLibrarianToken';
   var emailKey = 'weeklyThingSubscriberEmail';
   var defaultButtonLabel = btn.getAttribute('data-default-label') || btn.textContent.trim();
+  var busy = false;
+  // The button follows Cloudflare's widget once the form is in use
+  // (partials/turnstile.njk): held until it gives a token.
   var human = window.weeklyThingTurnstile
-    ? window.weeklyThingTurnstile.attach(shell.querySelector('.turnstile-slot'), 'members')
+    ? window.weeklyThingTurnstile.attach(shell.querySelector('.turnstile-slot'), shell.querySelector('.turnstile-note'), {
+        action: 'members',
+        still: ' You can still upgrade.',
+        onChange: sync
+      })
     : null;
   var emailRe = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -59,16 +69,28 @@
     return checkoutBaseUrl + sep + 'locked_prefilled_email=' + encodeURIComponent(email);
   }
 
+  // One place decides whether the button and the status's own buttons
+  // (Resend, Subscribe me, Resubscribe) can be pressed: never while a request
+  // is out, nor while the widget holds them.
+  function sync() {
+    var held = !!(human && human.held());
+    btn.disabled = busy || held;
+    Array.prototype.forEach.call(status.querySelectorAll('button[data-action]'), function(link) {
+      link.disabled = link.getAttribute('data-pressed') === '1' || busy || held;
+    });
+  }
+
   function setStatus(html, kind) {
     status.innerHTML = html || '';
     status.hidden = !html;
     status.className = 'upgrade-status' + (kind ? ' upgrade-status-' + kind : '');
+    sync();
   }
 
   function clearStatus() { setStatus('', ''); }
 
-  function setBusy(busy, label) {
-    btn.disabled = !!busy;
+  function setBusy(on, label) {
+    busy = !!on;
     if (busy) {
       btn.dataset.busy = '1';
       btn.dataset.preBusyLabel = btn.dataset.preBusyLabel || btn.textContent;
@@ -80,6 +102,7 @@
         btn.dataset.preBusyLabel = '';
       }
     }
+    sync();
   }
 
   function validate() {
@@ -111,41 +134,47 @@
   function refusedAsBot(result) {
     return result.status === 403 && result.data && result.data.status === 'turnstile_failed';
   }
-  // The Librarian enforces Turnstile on this site (2026-10-20). The first
-  // post waits at most three seconds for a token; if it is refused, the form
-  // waits patiently for one (showing the checkbox if Cloudflare asks) and
-  // posts once more. Only a second refusal reaches the reader. The on-load
-  // check of a remembered address passes quiet: it never holds the page.
+  // The Librarian enforces Turnstile on this site (2026-10-20). A press sends
+  // only once the widget has given a token (the button is held until then),
+  // and sends it at once, once: a refusal is shown, never sent again. Every
+  // request ends with human.spent(), which asks for the next token. The
+  // on-load check of a remembered address passes quiet: it waits for the
+  // widget like a press, and a refusal of it is not counted.
   function callAuth(payload, quiet) {
     if (!apiBase) return Promise.reject(new Error('no-api-base'));
     if (payload.action === 'subscribe' || payload.action === 'resend_confirmation') {
       var attribution = readAttribution();
       if (attribution) payload.attribution = attribution;
     }
-    var tokenReady = human ? human.tokenFor(payload.email) : Promise.resolve('');
-    return tokenReady.then(function(token) {
-      if (token) payload.turnstile_token = token;
-      return postAuth(payload);
-    }).then(function(result) {
-      if (!refusedAsBot(result)) return result;
-      if (!human || quiet) return result;
-      track('support.upgrade.turnstile_retry', payload.action);
-      human.reset();
-      setBusy(true, 'Confirming…');
-      setStatus('Confirming you’re a person…', 'info');
-      return human.tokenFor(payload.email, true).then(function(token) {
-        clearStatus();
-        if (!token) return result;
-        payload.turnstile_token = token;
-        return postAuth(payload);
-      }).then(function(retried) {
-        if (refusedAsBot(retried)) {
-          human.reset();
-          track('support.upgrade.turnstile_failed', payload.action);
-        }
-        return retried;
-      });
+    var token = human ? human.token() : '';
+    if (token) payload.turnstile_token = token;
+    function done(result) {
+      if (human) human.spent();
+      return result;
+    }
+    return postAuth(payload).then(function(result) {
+      done(result);
+      if (refusedAsBot(result) && !quiet) track('support.upgrade.turnstile_failed', payload.action);
+      return result;
+    }, function(err) {
+      done();
+      throw err;
     });
+  }
+
+  // A press may send now: the widget has given a token (or, in observe,
+  // said why it can't). The first press asks for the widget, and sends nothing.
+  function mayPress() {
+    if (!human) return true;
+    if (!human.asked()) { human.ask(); return false; }
+    return !human.held();
+  }
+
+  function pressed(link) {
+    if (link.disabled || !mayPress()) return false;
+    link.setAttribute('data-pressed', '1');
+    sync();
+    return true;
   }
 
   function postAuth(payload) {
@@ -195,7 +224,7 @@
     setStatus('A confirmation email went to <strong>' + escapeHtml(email) + '</strong> when you signed up. Confirm it first, then come back to upgrade. <button type="button" class="subscribe-action-link" data-action="resend">Resend confirmation</button>', 'info');
     var resend = status.querySelector('[data-action="resend"]');
     if (resend) resend.addEventListener('click', function() {
-      resend.disabled = true;
+      if (!pressed(resend)) return;
       callAuth({ email: email, action: 'resend_confirmation', source: 'support' }).then(function(result) {
         if (result.ok && result.data && result.data.status === 'reminder_sent') {
           setStatus(escapeHtml(result.data.message || 'Confirmation email sent. Check your inbox.'), 'success');
@@ -217,7 +246,7 @@
     );
     var subscribeBtn = status.querySelector('[data-action="subscribe"]');
     if (subscribeBtn) subscribeBtn.addEventListener('click', function() {
-      subscribeBtn.disabled = true;
+      if (!pressed(subscribeBtn)) return;
       doSubscribeAndWait(email);
     });
     track('support.upgrade.not_found');
@@ -231,7 +260,7 @@
     );
     var resub = status.querySelector('[data-action="resub"]');
     if (resub) resub.addEventListener('click', function() {
-      resub.disabled = true;
+      if (!pressed(resub)) return;
       doSubscribeAndWait(email);
     });
     track('support.upgrade.inactive');
@@ -272,15 +301,17 @@
       }
       setStatus(escapeHtml((result.data && (result.data.error || result.data.message)) || 'Could not add that email right now. Please try again.'), 'error');
     }, function() {
+      setBusy(false);
       setStatus('Network error. Please try again.', 'error');
     });
   }
 
   function handleSubmit(event) {
     event.preventDefault();
-    if (!validate()) return;
+    if (busy || !validate()) return;
     var email = input.value.trim();
     if (!apiBase) return fallbackToStripe('no-api-base');
+    if (!mayPress()) return;
     clearStatus();
     setBusy(true, 'Checking…');
     callAuth({ email: email, action: 'check', source: 'support' }).then(function(result) {
@@ -337,10 +368,10 @@
   }
 
   input.addEventListener('focus', function() {
-    if (human) human.warm();
+    if (human) human.ask();
   });
   input.addEventListener('input', function() {
-    if (human) human.warm();
+    if (human) human.ask();
     clearStatus();
     btn.hidden = false;
     validate();
@@ -374,6 +405,16 @@
     input.value = seed;
     if (fromQuery) track('support.upgrade.query_prefill');
     if (!apiBase) return;
+    // The check waits for the widget like a press does (no clock), and goes
+    // only if the address is still the one filled in.
+    if (human) human.whenFree(function() {
+      if (busy || input.value.trim() !== seed) return;
+      check(seed, fromQuery);
+    });
+    else check(seed, fromQuery);
+  }
+
+  function check(seed, fromQuery) {
     setBusy(true, 'Checking…');
     callAuth({ email: seed, action: 'check', source: 'support' }, true).then(function(result) {
       setBusy(false);

@@ -18,8 +18,11 @@
       <span class="subscribe-error" aria-live="polite"></span>
     </div>
     <button type="submit" class="subscribe-button" data-default-label="Subscribe" data-tinylytics-event="subscribe.submit" data-tinylytics-event-value="{{ subscribeId or 'default' }}">Subscribe</button>
+    {# Cloudflare's widget and the words under it, drawn only once the form
+       is in use (partials/turnstile.njk). #}
+    <div class="turnstile-slot" hidden></div>
+    <p class="turnstile-note" aria-live="polite" hidden></p>
   </form>
-  <div class="turnstile-slot"></div>
   <p class="subscribe-status" role="status" aria-live="polite" hidden></p>
   <noscript>
     <style>.subscribe-form { display: none; }</style>
@@ -42,8 +45,16 @@
   var defaultButtonLabel = btn.getAttribute('data-default-label') || btn.textContent.trim();
   var emailRe = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   var recognized = false;
+  var busy = false;
+  var invalid = false;
+  // The button follows Cloudflare's widget once the form is in use
+  // (partials/turnstile.njk): held until it gives a token.
   var human = window.weeklyThingTurnstile
-    ? window.weeklyThingTurnstile.attach(shell.querySelector('.turnstile-slot'), 'subscribe')
+    ? window.weeklyThingTurnstile.attach(shell.querySelector('.turnstile-slot'), shell.querySelector('.turnstile-note'), {
+        action: 'subscribe',
+        still: ' You can still subscribe.',
+        onChange: sync
+      })
     : null;
   var UNREACHABLE = 'Could not reach the subscription service. Please try again in a minute.';
 
@@ -79,17 +90,35 @@
     return payload.exp > Math.floor(Date.now() / 1000);
   }
 
+  // One place decides whether the button and the status's own buttons
+  // (Resend, Resubscribe) can be pressed: never while a request is out, nor
+  // on an address that can't be right, nor while the widget holds them.
+  // Forget me is no post, so the widget never holds it.
+  function sync() {
+    var held = !!(human && human.held());
+    if (recognized) {
+      btn.disabled = false;
+    } else {
+      btn.disabled = busy || invalid || held;
+    }
+    if (!status) return;
+    Array.prototype.forEach.call(status.querySelectorAll('.subscribe-action-link'), function(link) {
+      link.disabled = link.getAttribute('data-pressed') === '1' || busy || held;
+    });
+  }
+
   function enterRecognizedState() {
     recognized = true;
     input.value = '';
     input.setAttribute('placeholder', 'You’re already subscribed');
     input.classList.add('subscribe-input-recognized');
-    btn.disabled = false;
     btn.classList.add('subscribe-button-recognized');
     btn.textContent = 'Forget me';
     error.textContent = '';
     input.classList.remove('invalid');
+    invalid = false;
     setStatus('', '');
+    sync();
   }
 
   function forgetMe() {
@@ -108,8 +137,8 @@
     input.setAttribute('placeholder', defaultPlaceholder);
     input.classList.remove('subscribe-input-recognized');
     btn.classList.remove('subscribe-button-recognized');
-    btn.disabled = false;
     btn.textContent = defaultButtonLabel;
+    sync();
   }
 
   function setStatus(message, kind) {
@@ -123,8 +152,8 @@
     setStatus('', '');
   }
 
-  function setBusy(busy, label) {
-    btn.disabled = !!busy;
+  function setBusy(on, label) {
+    busy = !!on;
     if (busy) {
       btn.dataset.busy = '1';
       btn.dataset.preBusyLabel = btn.dataset.preBusyLabel || btn.textContent;
@@ -136,6 +165,7 @@
         btn.dataset.preBusyLabel = '';
       }
     }
+    sync();
   }
 
   function validate() {
@@ -143,18 +173,21 @@
     if (!val) {
       error.textContent = '';
       input.classList.remove('invalid');
-      btn.disabled = false;
+      invalid = false;
+      sync();
       return false;
     }
     if (emailRe.test(val)) {
       error.textContent = '';
       input.classList.remove('invalid');
-      btn.disabled = false;
+      invalid = false;
+      sync();
       return true;
     }
     error.textContent = 'Please enter a valid email address';
     input.classList.add('invalid');
-    btn.disabled = true;
+    invalid = true;
+    sync();
     return false;
   }
 
@@ -178,37 +211,31 @@
   function refusedAsBot(result) {
     return result.status === 403 && result.data && result.data.status === 'turnstile_failed';
   }
-  // The Librarian enforces Turnstile on this site (2026-10-20). The first
-  // post waits at most three seconds for a token; if it is refused, the form
-  // waits patiently for one (showing the checkbox if Cloudflare asks) and
-  // posts once more. Only a second refusal reaches the reader.
+  // The Librarian enforces Turnstile on this site (2026-10-20). A press sends
+  // only once the widget has given a token (the button is held until then),
+  // and sends it at once, once: a refusal is shown, never sent again. The
+  // caller ends the press with pressDone(), which asks for the next token.
   function callAuth(payload) {
     if (!apiBase) return Promise.reject(new Error('no-api-base'));
     payload = withAttribution(payload);
-    var tokenReady = human ? human.tokenFor(payload.email) : Promise.resolve('');
-    return tokenReady.then(function(token) {
-      if (token) payload.turnstile_token = token;
-      return postAuth(payload);
-    }).then(function(result) {
-      if (!refusedAsBot(result)) return result;
-      if (!human) return result;
-      track('subscribe.turnstile_retry', subscribeId + '.' + payload.action);
-      human.reset();
-      setBusy(true, 'Confirming…');
-      setStatus('Confirming you’re a person…', 'info');
-      return human.tokenFor(payload.email, true).then(function(token) {
-        clearStatus();
-        if (!token) return result;
-        payload.turnstile_token = token;
-        return postAuth(payload);
-      }).then(function(retried) {
-        if (refusedAsBot(retried)) {
-          human.reset();
-          track('subscribe.turnstile_failed', subscribeId + '.' + payload.action);
-        }
-        return retried;
-      });
+    var token = human ? human.token() : '';
+    if (token) payload.turnstile_token = token;
+    return postAuth(payload).then(function(result) {
+      if (refusedAsBot(result)) track('subscribe.turnstile_failed', subscribeId + '.' + payload.action);
+      return result;
     });
+  }
+
+  function pressDone() {
+    if (human) human.spent();
+  }
+
+  // A press may send now: the widget has given a token (or, in observe,
+  // said why it can't). The first press asks for the widget, and sends nothing.
+  function mayPress() {
+    if (!human) return true;
+    if (!human.asked()) { human.ask(); return false; }
+    return !human.held();
   }
 
   function postAuth(payload) {
@@ -232,6 +259,7 @@
 
   function unreachable(reason) {
     track('subscribe.unreachable', subscribeId + '.' + (reason || 'unknown'));
+    pressDone();
     setBusy(false);
     setStatus(UNREACHABLE, 'error');
   }
@@ -263,9 +291,13 @@
     resendBtnEl.className = 'subscribe-action-link';
     resendBtnEl.textContent = 'Resend confirmation email';
     status.appendChild(resendBtnEl);
+    sync();
     resendBtnEl.addEventListener('click', function() {
-      resendBtnEl.disabled = true;
+      if (resendBtnEl.disabled || !mayPress()) return;
+      resendBtnEl.setAttribute('data-pressed', '1');
+      sync();
       callAuth({ email: input.value.trim(), action: 'resend_confirmation', source: subscribeId }).then(function(result) {
+        pressDone();
         if (result.ok && result.data && result.data.status === 'reminder_sent') {
           setStatus(result.data.message || 'Confirmation email sent. Check your inbox.', 'success');
           track('subscribe.confirmation_resent', subscribeId);
@@ -273,6 +305,7 @@
           setStatus((result.data && (result.data.error || result.data.message)) || 'Could not resend the confirmation email right now.', 'error');
         }
       }, function() {
+        pressDone();
         setStatus('Could not resend the confirmation email right now.', 'error');
       });
     });
@@ -286,8 +319,11 @@
     resubBtnEl.className = 'subscribe-action-link';
     resubBtnEl.textContent = 'Resubscribe';
     status.appendChild(resubBtnEl);
+    sync();
     resubBtnEl.addEventListener('click', function() {
-      resubBtnEl.disabled = true;
+      if (resubBtnEl.disabled || !mayPress()) return;
+      resubBtnEl.setAttribute('data-pressed', '1');
+      sync();
       doSubscribe();
     });
     track('subscribe.inactive', subscribeId);
@@ -296,6 +332,7 @@
   function doSubscribe() {
     setBusy(true, 'Subscribing…');
     callAuth({ email: input.value.trim(), action: 'subscribe', source: subscribeId }).then(function(result) {
+      pressDone();
       setBusy(false);
       if (result.ok && result.data && result.data.status === 'subscribed') {
         renderSubscribed(result.data);
@@ -337,18 +374,24 @@
       return;
     }
     event.preventDefault();
+    if (busy) return;
     if (!apiBase) return unreachable('no-api-base');
+    if (!mayPress()) return;
     clearStatus();
     setBusy(true, 'Checking…');
     callAuth({ email: input.value.trim(), action: 'check', source: subscribeId }).then(function(result) {
-      setBusy(false);
       var data = result.data || {};
-      if (result.ok && (data.status === 'active' || data.status === 'premium')) {
-        renderActive(data);
+      // A new address goes straight on to subscribe on the same press, and
+      // with the same token: the Librarian kept its verdict for this address.
+      if (result.ok && data.status === 'not_found') {
+        setBusy(false);
+        doSubscribe();
         return;
       }
-      if (result.ok && data.status === 'not_found') {
-        doSubscribe();
+      pressDone();
+      setBusy(false);
+      if (result.ok && (data.status === 'active' || data.status === 'premium')) {
+        renderActive(data);
         return;
       }
       if (result.ok && data.status === 'unconfirmed') {
@@ -387,11 +430,11 @@
 
   input.addEventListener('focus', function() {
     if (recognized) exitRecognizedState();
-    if (human) human.warm();
+    if (human) human.ask();
   });
   input.addEventListener('input', function() {
     if (recognized) exitRecognizedState();
-    if (human) human.warm();
+    if (human) human.ask();
     clearStatus();
     validate();
   });
