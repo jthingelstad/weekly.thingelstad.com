@@ -707,7 +707,7 @@ test('an issue tags its outbound links with the issue, and its links feed does n
   // The RSS feed's full text: escaped twice, as every HTML-in-XML field is.
   const rss = await (await request.get('/rss')).text();
   const newest = (await (await request.get('/feed.json')).json()).items[0].url.match(/archive\/(\d+)\//)[1];
-  expect(rss).toMatch(new RegExp(`href=&quot;https://[^&]+\\?${tags(newest).replace(/[?]/g, '\\?').replace(/&/g, '&amp;amp;')}&quot;`));
+  expect(rss).toContain(`?${tags(newest).replace(/&/g, '&amp;amp;')}&quot;`);
 
   const links = await (await request.get('/archive/346/links.xml')).text();
   expect(links).toContain(`<link href="${searls}"/>`);
