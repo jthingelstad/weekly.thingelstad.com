@@ -17,7 +17,8 @@ scripts: `npm run build`, `npm run build:search`). The output dir `_site/` stays
 - **Filters:** `dateFormat`, `dateShort`, `currentYear`, `numberFormat`, `year`, `slice`, `truncate`,
   `issueNumberBase`, `xmlEscape`, `htmlEscape`, `markdownify`, `extractToc`, `groupByYear`, `itunesDuration`, `clock`,
   `siteById` (one entry of `sites.json` by its id), `cardVersion` and `journalCount` (Share images),
-  `headingText` and `headingUrl` (the per-issue links feed)
+  `headingText` and `headingUrl` (the per-issue links feed), `outboundLinks` and `outboundUrl` (an issue's
+  ref and UTM tags, `lib/outbound.js`)
 - **Dates are Chicago days.** `dateFormat` (default and `month-year`), `dateShort`, `dateTimeShort`,
   `year`, `groupByYear` and `archiveStats` read the day in America/Chicago through `lib/siteTime.js`;
   `dateFormat('iso')` and `('rfc822')` stay UTC instants for feeds and the sitemap. Never slice a UTC
@@ -158,10 +159,23 @@ from `_data/sites.json`; identity links never carry a ref. Photos are the bird-o
 `shared/jamie.jpg`) larger (home About, `/about/`). Every template link to another of Jamie's sites
 carries `?ref=weekly-<placement>` (`&ref=` after Thingy's `?prompt=`/`?issue=`/`?from=`): footer,
 byline, issue, archive, topic, card, search, 404, about, podcast, members, confirmed, subscribed.
-Issue content, `_data/faq.json` (hand-synced with librarian-thing) and the `/thingy/` and
-`/librarian/` redirects carry none. The favicon is the header's logo mark (accent circle, Source Serif 4
+`_data/faq.json` (hand-synced with librarian-thing) and the `/thingy/` and `/librarian/`
+redirects carry none. The favicon is the header's logo mark (accent circle, Source Serif 4
 bold italic W as a path); `favicon.svg` and `apple-touch-icon.png` load with `?v=<hash>` from
 `_data/assets.js`.
+
+**An issue's outbound links carry the issue, never the reader** (Jamie, 2026-12-06: "Approved: add
+issue ref and UTM tags to archive links at build time in weekly.thingelstad.com"): `ref=weekly-thing-N`,
+`utm_source=weekly-thing`, `utm_medium=web` (`podcast` in the podcast feed's show notes),
+`utm_campaign=weekly-thing-N`. The build adds them (`lib/outbound.js`, the `outboundLinks` and
+`outboundUrl` filters) to the issue page's body and its chapter links, the RSS feed's full text and the
+podcast show notes. The issue pages in `archive/` keep the URLs as written: they are the source of
+authority and the library reads them, as does `/archive/N.txt`. The newsletter's own sites and files,
+YouTube, signed URLs and code are left alone; a hand-typed `?ref=wt120` is replaced, and an issue WT
+Builder already tagged (WT357 on) comes out the same. The per-issue links feed stays untagged (it is
+for programs, see Conventions). `taggedUrl` is a copy of WT Builder's (`src/shared/outbound.ts`);
+`tests/unit/outbound.test.mjs` holds the two equal over every URL in the archive when the `wt-builder`
+checkout is beside this one, so change them together.
 
 ## Thingy
 
@@ -260,7 +274,8 @@ as long as the template that writes the page adds it to the map too (the e2e tes
 - **Never edit the pushed `_data` files.** Fix upstream in WT Builder (or `librarian-thing` for the
   topic graph). Edit `apps/site/archive/*.md` only to repair a sent issue.
 - **The per-issue links feed is for programs** (`/archive/N/links.xml`, `issue-links-feed.njk`): one
-  entry per link in the issue, in the issue's order, each entry's `<link>` the outside page. Jamie,
+  entry per link in the issue, in the issue's order, each entry's `<link>` the outside page, as written, with no ref or UTM tags (a program may
+  syndicate it). Jamie,
   2026-11-23: "a convenient way for a bot or program to get a list of all the links in an issue of
   the newsletter. we could also use it to automate syndication". Its ids are `tag:` URIs
   (`tag:weekly.thingelstad.com,2026:wt<N>-links` for the feed, `…:wt<N>-link-<M>` for the Mth link),

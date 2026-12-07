@@ -144,7 +144,8 @@ assumes the delivery role through GitHub's OIDC token; no AWS keys are stored.
   Playwright serves the already-built `_site/` (Pagefind index included) with `python3 -m http.server`
   on :8080, so the tests see what deploys. Locally run `npm test` (checks the vendored `sites.json`,
   runs the unit tests, builds, indexes, then tests); bare
-  `npm run test:e2e` expects `npm run build:all` first. The deploy workflow installs Chromium and runs
+  `npm run test:e2e` expects `npm run build:all` first. On otto, Dagu listens on :8080 and the tests
+  would reuse it as if it were the site: run them with `WEEKLY_E2E_PORT=8473` (any free port). The deploy workflow installs Chromium and runs
   them before uploading the `site` artifact the deploy publishes.
 - **Agent guide compatibility:** `AGENTS.md` is canonical everywhere in this repo (root and
   `apps/site/`) and each `CLAUDE.md` is a one-way symlink beside it.

@@ -59,7 +59,7 @@ eleventyExcludeFromCollections: true
           renders these, chapter support or not. -#}
       <content:encoded><![CDATA[{%- if issue.data.description %}<p>{{ issue.data.description | xmlEscape }}</p>{% endif %}<p><a href="{{ issueUrl }}">Read this issue on the web →</a></p>
       {%- if issue.data.audio_chapters and issue.data.audio_chapters.length %}<p><strong>In this episode</strong></p><ul>
-        {%- for chapter in issue.data.audio_chapters %}<li>{{ chapter.start | clock }} — {% if chapter.url and chapter.url != issueUrl %}<a href="{{ chapter.url | xmlEscape }}">{{ chapter.title | xmlEscape }}</a>{% else %}{{ chapter.title | xmlEscape }}{% endif %}</li>{% endfor %}
+        {%- for chapter in issue.data.audio_chapters %}<li>{{ chapter.start | clock }} — {% if chapter.url and chapter.url != issueUrl %}<a href="{{ chapter.url | outboundUrl(issue.data.number, 'podcast') | xmlEscape }}">{{ chapter.title | xmlEscape }}</a>{% else %}{{ chapter.title | xmlEscape }}{% endif %}</li>{% endfor %}
       </ul>{% endif -%}]]></content:encoded>
       <itunes:author>Jamie Thingelstad</itunes:author>
       <itunes:explicit>false</itunes:explicit>

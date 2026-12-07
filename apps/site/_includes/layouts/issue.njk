@@ -110,7 +110,7 @@ ogType: article
           <li class="issue-chapter" data-start="{{ chapter.start }}"{% if chapter.title == 'Supporting Membership' %} data-membership{% endif %}>
             <button type="button" class="issue-chapter-seek" data-start="{{ chapter.start }}" aria-label="Play from {{ chapter.start | clock }}">{{ chapter.start | clock }}</button>
             {%- if chapter.url and chapter.url != (site.url + '/archive/' + (number | string) + '/') -%}
-            <a class="issue-chapter-title" href="{{ chapter.url }}" target="_blank" rel="noopener">{{ chapter.title }}</a>
+            <a class="issue-chapter-title" href="{{ chapter.url | outboundUrl(number) | htmlEscape }}" target="_blank" rel="noopener">{{ chapter.title }}</a>
             {%- else -%}
             <span class="issue-chapter-title">{{ chapter.title }}</span>
             {%- endif -%}
@@ -140,7 +140,7 @@ ogType: article
     </aside>
 
     <div class="issue-content e-content">
-      {{ content | safe }}
+      {{ content | outboundLinks(number) | safe }}
 
       {%- if audio_url and audio_transcript_url -%}
       {#- The spoken script, timed. Fetched from the CDN when opened; each cue

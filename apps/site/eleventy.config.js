@@ -3,6 +3,7 @@ const { runtime: nunjucksRuntime } = require("nunjucks");
 const markdownItAnchor = require("markdown-it-anchor");
 const dateFilters = require("./lib/dateFilters.js");
 const { headingLink } = require("./lib/headingLink.js");
+const { taggedUrl, tagOutboundLinks } = require("./lib/outbound.js");
 
 module.exports = function (eleventyConfig) {
   // Operational docs live inside the Eleventy input tree for humans and agents,
@@ -193,6 +194,14 @@ module.exports = function (eleventyConfig) {
   // (lib/headingLink.js): the title for plain text, the address for a link.
   eleventyConfig.addFilter("headingText", (str) => headingLink(str).text);
   eleventyConfig.addFilter("headingUrl", (str) => headingLink(str).url || "");
+
+  // An issue's outbound links carry the issue, never the reader: ref and UTM
+  // tags, added as the page is built (lib/outbound.js). The issue pages in
+  // archive/ keep the URLs as written.
+  // The per-issue links feed stays untagged: it is for programs, and a link
+  // a program syndicates should not carry the issue along.
+  eleventyConfig.addFilter("outboundLinks", (html, issueNumber) => tagOutboundLinks(html, issueNumber, "web"));
+  eleventyConfig.addFilter("outboundUrl", (url, issueNumber, medium = "web") => taggedUrl(url, issueNumber, medium));
 
   // Render markdown string to HTML (for use in templates)
   eleventyConfig.addFilter("markdownify", (str) => {
