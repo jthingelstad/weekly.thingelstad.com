@@ -685,6 +685,39 @@ test('issue text and RSS carry no generated-file notice', async ({ request }) =>
   }
 });
 
+// Outbound links carry the issue, never the reader (Jamie, 2026-12-06): the
+// page, its chapters and the RSS full text, built from issue pages that keep
+// the URLs as written (lib/outbound.js). The links feed is for programs and
+// stays clean.
+test('an issue tags its outbound links with the issue, and its links feed does not', async ({ page, request }) => {
+  const tags = (n, medium = 'web') => `ref=weekly-thing-${n}&utm_source=weekly-thing&utm_medium=${medium}&utm_campaign=weekly-thing-${n}`;
+  const searls = 'https://doc.searls.com/2026/04/24/the-other-reasons-why-podcasting-is-hot/';
+  await page.goto('/archive/346/');
+  const content = page.locator('.issue-content');
+  await expect(content.locator(`a[href="${searls}?${tags(346)}"]`).first()).toBeAttached();
+  // YouTube is an embed's URL, and the newsletter's own pages are navigation.
+  await expect(content.locator('a[href="https://www.youtube.com/watch?v=Zi_XLOBDo_Y"]')).toBeAttached();
+  await expect(content.locator('a[href="https://weekly.thingelstad.com/thingy/"]')).toBeAttached();
+
+  await page.goto('/archive/351/');
+  await expect(page.locator(`a.issue-chapter-title[href="https://a16z.com/the-incumbents-are-coming/?${tags(351)}"]`)).toBeAttached();
+
+  const podcast = await (await request.get('/podcast.xml')).text();
+  expect(podcast).toContain(`https://a16z.com/the-incumbents-are-coming/?${tags(351, 'podcast')}`.replace(/&/g, '&amp;'));
+  // The RSS feed's full text: escaped twice, as every HTML-in-XML field is.
+  const rss = await (await request.get('/rss')).text();
+  const newest = (await (await request.get('/feed.json')).json()).items[0].url.match(/archive\/(\d+)\//)[1];
+  expect(rss).toMatch(new RegExp(`href=&quot;https://[^&]+\\?${tags(newest).replace(/[?]/g, '\\?').replace(/&/g, '&amp;amp;')}&quot;`));
+
+  const links = await (await request.get('/archive/346/links.xml')).text();
+  expect(links).toContain(`<link href="${searls}"/>`);
+  expect(links).not.toContain('utm_');
+
+  // The issue page in the repository keeps the URL as written.
+  const source = await (await request.get('/archive/346.txt')).text();
+  expect(source).not.toContain('ref=weekly-thing-346');
+});
+
 test('the JSON Feed carries every issue the Atom feed does', async ({ request }) => {
   const feed = await (await request.get('/feed.json')).json();
   const atom = await (await request.get('/feed.xml')).text();
