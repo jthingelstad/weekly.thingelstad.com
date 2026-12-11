@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "data/librarian/corpus.json",
-  "generated_at": "2026-12-10T11:26:10.763694Z",
+  "generated_at": "2026-12-11T06:18:07.702979Z",
   "extraction_model": "heuristic",
   "issue_count": 357,
   "issues": {
