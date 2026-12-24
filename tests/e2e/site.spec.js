@@ -144,6 +144,30 @@ test('the widget is drawn, always shown, once the form is in use, and the button
   expect(calls[2]).toEqual({ action: 'check', email: 'other@example.com', token: 'token-2' });
 });
 
+test('an address edited while its check is out is not the one subscribed', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await standIn(page);
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const calls = await librarian(page, async (body) => {
+    if (body.action === 'check') await gate;
+    return null;
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('.subscribe-shell').first();
+  await form.locator('input[type="email"]').fill('pressed@example.com');
+  await expect(form.locator('button[type="submit"]')).toBeEnabled();
+  await form.locator('button[type="submit"]').click();
+  await expect.poll(() => calls.length).toBe(1);
+  await form.locator('input[type="email"]').fill('other@example.co');
+  release();
+  await expect.poll(() => calls.length).toBe(2);
+  expect(calls).toEqual([
+    { action: 'check', email: 'pressed@example.com', token: 'token-1' },
+    { action: 'subscribe', email: 'pressed@example.com', token: 'token-1' },
+  ]);
+});
+
 test('one press, one request: a second submit while the first is out sends nothing', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page);

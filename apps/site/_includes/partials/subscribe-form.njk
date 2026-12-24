@@ -47,6 +47,10 @@
   var recognized = false;
   var busy = false;
   var invalid = false;
+  // The address the last press checked. Its subscribe, Resend or Resubscribe
+  // goes to it, whatever the field says by then: the field can be edited while
+  // the check is out, and the press's token is bound to the address checked.
+  var checked = '';
   // The button follows Cloudflare's widget once the form is in use
   // (partials/turnstile.njk): held until it gives a token.
   var human = window.weeklyThingTurnstile
@@ -274,7 +278,7 @@
   }
 
   function renderActive(data) {
-    persistTokenIfPresent(data, input.value.trim());
+    persistTokenIfPresent(data, checked);
     enterRecognizedState();
     track('subscribe.already_subscribed', subscribeId + '.' + (data.status || 'active'));
   }
@@ -299,7 +303,7 @@
       // address, so a press on an edited address must not send it again.
       busy = true;
       sync();
-      callAuth({ email: input.value.trim(), action: 'resend_confirmation', source: subscribeId }).then(function(result) {
+      callAuth({ email: checked, action: 'resend_confirmation', source: subscribeId }).then(function(result) {
         pressDone();
         setBusy(false);
         if (result.ok && result.data && result.data.status === 'reminder_sent') {
@@ -336,7 +340,7 @@
 
   function doSubscribe() {
     setBusy(true, 'Subscribing…');
-    callAuth({ email: input.value.trim(), action: 'subscribe', source: subscribeId }).then(function(result) {
+    callAuth({ email: checked, action: 'subscribe', source: subscribeId }).then(function(result) {
       pressDone();
       setBusy(false);
       if (result.ok && result.data && result.data.status === 'subscribed') {
@@ -383,8 +387,9 @@
     if (!apiBase) return unreachable('no-api-base');
     if (!mayPress()) return;
     clearStatus();
+    checked = input.value.trim();
     setBusy(true, 'Checking…');
-    callAuth({ email: input.value.trim(), action: 'check', source: subscribeId }).then(function(result) {
+    callAuth({ email: checked, action: 'check', source: subscribeId }).then(function(result) {
       var data = result.data || {};
       // A new address goes straight on to subscribe on the same press, and
       // with the same token: the Librarian kept its verdict for this address.
