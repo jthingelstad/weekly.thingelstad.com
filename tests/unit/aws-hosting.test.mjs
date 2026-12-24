@@ -20,7 +20,7 @@ const cf = {
   }),
 };
 const handler = new Function("cf", viewerRequestCode.replace("import cf from 'cloudfront';", "") + "\nreturn handler;")(cf);
-const request = (uri, querystring = {}) => handler({ request: { uri, querystring } });
+const request = (uri, querystring = {}, method = "GET") => handler({ request: { method, uri, querystring } });
 
 test("a redirect path is a 301 to its target, keeping the query", async () => {
   const r = await request("/archive/weekly-thing-for-may-13-2017/", { ref: { value: "powrss.com" } });
@@ -69,6 +69,18 @@ test("a path with extra leading slashes never redirects off the site", async () 
     const r = await request(uri);
     assert.match(r.headers.location.value, /^\/[^/\\]/, uri);
   }
+});
+
+test("a CORS preflight is answered at the edge, for any path", async () => {
+  for (const uri of ["/feed.xml", "/feed.json", "/archive/351/", "//example.com/x"]) {
+    const r = await request(uri, {}, "OPTIONS");
+    assert.equal(r.statusCode, 204, uri);
+    assert.equal(r.headers["access-control-allow-origin"].value, "*");
+    assert.equal(r.headers["access-control-allow-methods"].value, "GET, HEAD");
+    assert.equal(r.headers.location, undefined, uri);
+  }
+  // The methods are the ones the headers policy allows.
+  assert.deepEqual(site.Resources.Headers.Properties.ResponseHeadersPolicyConfig.CorsConfig.AccessControlAllowMethods.Items, ["GET", "HEAD"]);
 });
 
 test("feeds are typed by what they are, and Atom stays compressible", () => {
