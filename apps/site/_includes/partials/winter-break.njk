@@ -1,0 +1,10 @@
+{#- Until the winter break ends, puts the page's data-winter-break words in place of the usual ones
+    (_data/winterBreak.js). A page's own words stay as written for readers without scripts. #}
+<script>
+(function () {
+  if (Date.now() >= Date.parse('{{ winterBreak.ends }}')) return;
+  document.querySelectorAll('[data-winter-break]').forEach(function (el) {
+    el.textContent = el.dataset.winterBreak;
+  });
+})();
+</script>

@@ -299,7 +299,7 @@ permalink: /
 {# ── Final CTA ── #}
 <section class="home-cta">
   <div class="container-wide">
-    <h2 class="home-cta-title">Read along this weekend.</h2>
+    <h2 class="home-cta-title" data-winter-break="Read along from {{ winterBreak.returns }}.">Read along this weekend.</h2>
     <p>Free, every weekend. No tracking, no ads. Unsubscribe anytime.</p>
     <div class="home-cta-form">
       {% set subscribeId = "footer" %}
@@ -307,3 +307,4 @@ permalink: /
     </div>
   </div>
 </section>
+{% include "partials/winter-break.njk" %}
