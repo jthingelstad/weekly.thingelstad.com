@@ -1259,6 +1259,20 @@ test('the archive opens on the newest year with an issue, in January before one 
   await expect(shown).toHaveAttribute('data-year', '2019');
 });
 
+test('the winter break shows on the home and signed-up pages, and ends by itself at midnight Central on January 16', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const line = page.locator('.home-cta-title');
+  const expects = page.locator('.subscribed-step', { hasText: 'What to expect' }).locator('p');
+  const breakLine = 'I’m on my winter break: the next issue arrives January 16.';
+  for (const [now, inBreak] of [['2026-12-24T12:00:00-06:00', true], ['2027-01-15T23:59:59-06:00', true], ['2027-01-16T00:00:00-06:00', false], ['2027-07-01T12:00:00-05:00', false]]) {
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(line, now).toHaveText(inBreak ? 'Read along from January 16.' : 'Read along this weekend.');
+    await page.goto('/subscribed/', { waitUntil: 'domcontentloaded' });
+    await expect(expects, now).toHaveText(new RegExp(`typically Saturday\\. ${inBreak ? `${breakLine} ` : ''}Each issue`));
+  }
+});
+
 test('the archive and each topic page are h-feeds with an h-entry per issue', async ({ page, request }) => {
   // Open-web audit G8, 2026-10-25: classes on the rows already there, so
   // IndieWeb readers can follow the lists. Nothing readers see changes.
