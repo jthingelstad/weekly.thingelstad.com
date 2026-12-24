@@ -16,8 +16,13 @@ function stripHeaderAnchors(html) {
 // writes turned back into characters. The template escapes the text again, so
 // left alone "&amp;" reached the reader as "&amp;amp;".
 function htmlText(html) {
-  return stripHeaderAnchors(html)
-    .replace(/<[^>]*>/g, "")
+  let text = stripHeaderAnchors(html);
+  // Until nothing changes: taking one tag out can leave another in its place.
+  for (let before = ""; before !== text; ) {
+    before = text;
+    text = text.replace(/<[^>]*>/g, "");
+  }
+  return text
     .replace(/&(?:lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity])
     .trim();
 }
