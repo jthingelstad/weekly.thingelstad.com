@@ -86,7 +86,11 @@ stops). `infra/deployment.json` records their names, tags and outputs.
   Pages hits the same wall.
 - `weekly-site`: a private, versioned bucket (old versions kept 90 days) behind CloudFront with origin
   access control; AWS's CachingOptimized policy (no query string in the key, so `?ref=` variants share
-  one copy); security headers plus `Access-Control-Allow-Origin: *` as Pages sent; 403/404 serve
+  one copy); security headers, a Content-Security-Policy (`CONTENT_SECURITY_POLICY` in `infra/templates.mjs`:
+  scripts from the site, Tinylytics and Turnstile; fetches to the site, Tinylytics, the Librarian and
+  files.thingelstad.com; frames only Turnstile; images and audio from any https host; a new script,
+  fetch or frame host needs the policy changed and the stack deployed first) plus
+  `Access-Control-Allow-Origin: *` as Pages sent; 403/404 serve
   `/404.html`; no CloudWatch alarm (the 5xx alarm was retired 2026-11-03); access logs to the CloudWatch log group
   `/weekly/web-access`, kept 24 months (731 days), with no client IP or query string (the other sites'
   shape). The alias and certificate attach only once the certificate is ISSUED (rerun

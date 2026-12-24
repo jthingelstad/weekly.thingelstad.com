@@ -20,6 +20,28 @@ const custom = (a, b) => ({ 'Fn::If': ['CustomDomain', a, b] });
 // one cached copy; it honours the Cache-Control each object is uploaded with.
 const CACHING_OPTIMIZED = '658327ea-f89d-4fab-a63d-7e88639e58f6';
 
+// The Content-Security-Policy every response carries. The pages carry inline scripts and styles
+// (attribution, the Turnstile loader, the player), so those keep 'unsafe-inline'; the policy names the
+// hosts instead. Scripts: the site, Tinylytics and Cloudflare Turnstile, plus Pagefind's WebAssembly.
+// Frames: Turnstile's widget only. Fetches: the site, Tinylytics, the Librarian (subscribe, sign-in)
+// and files.thingelstad.com (transcripts, the workshop note). Images and audio are any https host,
+// because an issue shows pictures from wherever its links live. Forms post only to the site.
+// tests/unit/aws-hosting.test.mjs holds the hosts the templates name against this list.
+export const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://tinylytics.app https://challenges.cloudflare.com 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "media-src 'self' https:",
+  "font-src 'self'",
+  "connect-src 'self' https://tinylytics.app https://librarian.thingelstad.com https://files.thingelstad.com",
+  "frame-src https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'"
+].join('; ');
+
 const template = (Description, Resources, Outputs, extra = {}) => ({
   AWSTemplateFormatVersion: '2010-09-09',
   Description,
@@ -135,6 +157,7 @@ export const site = template(
             OriginOverride: true
           },
           SecurityHeadersConfig: {
+            ContentSecurityPolicy: { ContentSecurityPolicy: CONTENT_SECURITY_POLICY, Override: true },
             ContentTypeOptions: { Override: true },
             FrameOptions: { FrameOption: 'SAMEORIGIN', Override: true },
             ReferrerPolicy: { ReferrerPolicy: 'strict-origin-when-cross-origin', Override: true },

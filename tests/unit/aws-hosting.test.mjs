@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { viewerRequestCode } from "../../infra/viewer-request.mjs";
-import { certificate, site, delivery } from "../../infra/templates.mjs";
+import { certificate, site, delivery, CONTENT_SECURITY_POLICY } from "../../infra/templates.mjs";
 import { cacheControlFor, contentTypeFor } from "../../scripts/publish-plan.mjs";
 
 const store = {
@@ -115,4 +115,34 @@ test("pages are short in browsers and cleared from CloudFront by each deploy", (
 test("the committed templates are what infra/templates.mjs writes", () => {
   for (const [name, body] of Object.entries({ certificate, site, delivery }))
     assert.deepEqual(JSON.parse(readFileSync(`infra/generated/${name}.json`, "utf8")), body, `run npm run infra:generate (${name})`);
+});
+
+test("the Content-Security-Policy names every host the templates load from", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const sent = site.Resources.Headers.Properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentSecurityPolicy;
+  assert.deepEqual(sent, { ContentSecurityPolicy: CONTENT_SECURITY_POLICY, Override: true });
+  const policy = Object.fromEntries(CONTENT_SECURITY_POLICY.split("; ").map((d) => [d.split(" ")[0], d.split(" ").slice(1)]));
+  for (const name of ["script-src", "connect-src", "frame-src", "form-action", "base-uri"]) {
+    assert.ok(!policy[name].includes("https:") && !policy[name].includes("*"), `${name} is open to any host`);
+  }
+  assert.deepEqual(policy["object-src"], ["'none'"]);
+  // The Librarian the forms call, as the site's own data names it.
+  const siteData = (await import("../../apps/site/_data/site.js")).default;
+  for (const url of [siteData.librarianApiUrl, siteData.librarianStreamUrl]) assert.ok(policy["connect-src"].includes(new URL(url).origin), url);
+  // Every script a template loads from another host, and every fetch to one.
+  const root = new URL("../../apps/site/", import.meta.url);
+  const walk = (dir) => readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}${e.name}/`) : [`${dir}${e.name}`]));
+  const templates = [...walk("_includes/"), ...readdirSync(root).filter((f) => f.endsWith(".njk"))];
+  let scripts = 0;
+  for (const file of templates) {
+    const text = readFileSync(new URL(file, root), "utf8");
+    for (const [, url] of text.matchAll(/["'](https:\/\/[^"'\s]+\.js(?:\?[^"']*)?)["']/g)) {
+      scripts += 1;
+      assert.ok(policy["script-src"].includes(new URL(url).origin), `${file} loads ${url}`);
+    }
+    for (const [, url] of text.matchAll(/fetch\(\s*["'](https:\/\/[^"'?]+)/g)) assert.ok(policy["connect-src"].includes(new URL(url).origin), `${file} fetches ${url}`);
+    assert.doesNotMatch(text, /<(iframe|object|embed|base)\b/, `${file} has a frame, plugin or base element`);
+    for (const [, action] of text.matchAll(/<form\b[^>]*\saction=["'](https?:[^"']+)/g)) assert.fail(`${file} posts a form to ${action}`);
+  }
+  assert.ok(scripts >= 2, "found the Tinylytics and Turnstile scripts");
 });
