@@ -1,7 +1,8 @@
 // Deploy one of the three stacks in infra/generated/ from this Mac, as the cloud-engineer identity
 // (it refuses any other), through a change set it prints before executing.
 //
-//   npm run infra -- certificate   the certificate; prints the validation CNAME for Namecheap
+//   npm run infra -- certificate   the certificate; prints its validation CNAME, a record in the Route 53 zone
+//                                  stack (projects-sysadmin config/dns-thingelstad-com-stack.yaml)
 //   npm run infra -- site          the site; gives the distribution weekly.thingelstad.com once the
 //                                  certificate is ISSUED
 //   npm run infra -- delivery      the role CI assumes; print its ARN for the AWS_DEPLOY_ROLE_ARN variable
@@ -116,7 +117,7 @@ if (name === 'certificate') {
       const record = cert.DomainValidationOptions?.[0]?.ResourceRecord;
       if (record) {
         config.certificateArn = certArn;
-        console.log(`Certificate ${cert.Status}. Validation record for Namecheap:\n  ${record.Type} ${record.Name} -> ${record.Value}`);
+        console.log(`Certificate ${cert.Status}. Validation record, for projects-sysadmin config/dns-thingelstad-com-stack.yaml:\n  ${record.Type} ${record.Name} -> ${record.Value}`);
         break;
       }
     }

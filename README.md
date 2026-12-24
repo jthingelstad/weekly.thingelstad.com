@@ -24,11 +24,11 @@ A **pure render surface, plus its own landing-page stats**:
   corpus. Publishing is **WT Builder** (`wt-builder`); the archive, corpus, and API are
   **`librarian-thing`**.
 
-**Producer → render split.** WT Builder authors each issue and, on send, commits the 11ty inputs here
-as one atomic handoff — and commits the canonical issue text into `librarian-thing/data/issues/`.
-`librarian-thing` pushes one file here: the topic graph. This repo just builds and deploys. See
-`librarian-thing/ALIGNMENT.md` for the full model. (Until WT Builder's first real issue ships, the
-Shortcuts workflow remains the fallback producer.)
+**Producer → render split.** WT Builder authors each issue and, on send, commits the issue page here
+as one handoff; `librarian-thing` then pulls the issue from this site into its library (since
+2026-10-22). `librarian-thing` pushes one file here: the topic graph. This repo just builds and deploys. See
+`librarian-thing/ALIGNMENT.md` for the full model. (WT Builder has published every issue since WT350;
+the Shortcuts workflow is kept as a fallback until Jamie retires it.)
 
 ---
 
@@ -106,8 +106,9 @@ The deploy assumes an AWS role through GitHub's OIDC token (`vars.AWS_DEPLOY_ROL
 
 ### Design
 
-Editorial, magazine-like. Source Serif 4 for display + italic accents, Source Sans 3 for body/UI,
-JetBrains Mono for eyebrows and meta. Generous whitespace. `#fcfcfa` background, `#1f6fd6` accent (deep
+Editorial, magazine-like, in the type all of Jamie's sites share (`apps/site/css/shared/`): Inter Tight
+800 headings, Inter for reading text, labels and controls, a system mono for code, and no italics in the
+design. Generous whitespace. `#fcfcfa` background, `#1f6fd6` accent (deep
 `#134d99`, soft `#e1edff`), dark mode via `prefers-color-scheme`. No JS required for core reading — JS
 only for the subscribe form, Pagefind search, archive year filter, Thingy handoffs, and Tinylytics.
 Mobile-first and accessible: heading hierarchy, alt text, color contrast, keyboard nav. Every page opens

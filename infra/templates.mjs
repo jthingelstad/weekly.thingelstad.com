@@ -2,7 +2,8 @@
 // infra/generated/ by `npm run infra:generate`. Three stacks, each deployed from this Mac as the
 // cloud-engineer identity (`npm run infra -- <stack>`), never from CI:
 //
-//   certificate  the weekly.thingelstad.com certificate, validated by a CNAME at Namecheap
+//   certificate  the weekly.thingelstad.com certificate, validated by a CNAME in the Route 53 zone stack
+//                (projects-sysadmin config/dns-thingelstad-com-stack.yaml)
 //   site         the bucket, the distribution, its function and redirect store, headers
 //   delivery     the role GitHub Actions assumes to publish a build (scripts/deploy-aws.mjs)
 import { mkdirSync, writeFileSync } from 'node:fs';

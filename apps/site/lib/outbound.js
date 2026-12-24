@@ -15,7 +15,8 @@
 // No value is ever per reader. The issue pages in apps/site/archive/ keep
 // the URLs as written: they are the source of authority, and the library
 // reads them. Only what the build prints carries the tags: the issue page,
-// its chapters, the RSS feed's full text and the issue's links feed. An
+// its chapters and the feeds' full text. The per-issue links feed stays
+// untagged, for programs (eleventy.config.js). An
 // issue WT Builder already tagged comes out the same, because our tags are
 // dropped before they are set again.
 //
