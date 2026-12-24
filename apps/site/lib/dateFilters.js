@@ -1,7 +1,7 @@
 // The site's date filters, kept out of eleventy.config.js so a unit test can
 // pin them (tests/unit/date-filters.test.mjs). Reader-facing days are Chicago
 // days (lib/siteTime.js); "iso" and "rfc822" are instants and stay UTC.
-const { toDate, siteDateParts, formatSiteDate, formatSiteTime } = require("./siteTime.js");
+const { toDate, siteDateParts, formatSiteDate } = require("./siteTime.js");
 
 // dateFormat(value)              "January 6, 2018"
 // dateFormat(value, "month-year") "Jan 2018"
@@ -23,21 +23,6 @@ function dateShort(value) {
   const d = toDate(value);
   if (!d) return String(value);
   return formatSiteDate(d, { year: "numeric", month: "short", day: "numeric" });
-}
-
-// "Jan 6, 2018 19:28 CST"
-function dateTimeShort(value) {
-  if (!value) return "";
-  const d = toDate(value);
-  if (!d) return String(value);
-  const date = formatSiteDate(d, { year: "numeric", month: "short", day: "numeric" });
-  const time = formatSiteTime(d, {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZoneName: "short",
-  });
-  return `${date} ${time}`;
 }
 
 // The Chicago year of an instant.
@@ -65,4 +50,4 @@ function issuesLatestDate(issues, edited = {}) {
   return latestDate((issues || []).map((issue) => [edited[issue.page.fileSlug], issue.data.publish_date]));
 }
 
-module.exports = { dateFormat, dateShort, dateTimeShort, year, latestDate, issuesLatestDate };
+module.exports = { dateFormat, dateShort, year, latestDate, issuesLatestDate };

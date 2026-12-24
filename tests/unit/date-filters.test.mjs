@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { dateFormat, dateShort, dateTimeShort, year, latestDate, issuesLatestDate } = require("../../apps/site/lib/dateFilters.js");
+const { dateFormat, dateShort, year, latestDate, issuesLatestDate } = require("../../apps/site/lib/dateFilters.js");
 const { siteDateParts, fullYearsBetween } = require("../../apps/site/lib/siteTime.js");
 
 test("an evening send in Chicago shows its Chicago day", () => {
@@ -38,11 +38,6 @@ test("years and months are Chicago ones", () => {
   assert.equal(year("2018-01-01T12:00:00Z"), 2018);
   assert.deepEqual(siteDateParts("2017-10-07T00:00:00Z"), { year: 2017, month: 10, day: 6 });
   assert.equal(dateFormat("2019-03-01T02:00:00Z", "month-year"), "Feb 2019");
-});
-
-test("the time of day is Chicago's, with its zone", () => {
-  assert.equal(dateTimeShort("2018-01-07T01:28:21Z"), "Jan 6, 2018 19:28 CST");
-  assert.equal(dateTimeShort("2026-07-04T17:05:00Z"), "Jul 4, 2026 12:05 CDT");
 });
 
 test("empty and unparseable values pass through", () => {
