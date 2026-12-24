@@ -115,6 +115,14 @@ permalink: /archive/
   // Year filter (existing behaviour).
   var yearsRoot = document.querySelector('.archive-years');
   var current = document.querySelector('[data-archive-current]');
+  // The year in the address when the archive has it, else the newest year with
+  // an issue. Not the calendar's year: from January 1 until that year's first
+  // issue it has none, and the page would show no issues at all.
+  function yearToShow() {
+    var asked = new URLSearchParams(window.location.search).get('year');
+    var years = Array.prototype.map.call(document.querySelectorAll('.archive-year[data-year]'), function(s) { return s.dataset.year; });
+    return asked === 'all' || years.indexOf(asked) !== -1 ? asked : years[0] || 'all';
+  }
   function selectYear(year, pushState) {
     document.querySelectorAll('.archive-year-tab').forEach(function(t) { t.classList.remove('is-active'); });
     var active = document.querySelector('.archive-year-tab[data-year="' + year + '"]');
@@ -137,11 +145,9 @@ permalink: /archive/
     });
   }
   window.addEventListener('popstate', function() {
-    var year = new URLSearchParams(window.location.search).get('year') || String(new Date().getFullYear());
-    selectYear(year, false);
+    selectYear(yearToShow(), false);
   });
-  var initialYear = new URLSearchParams(window.location.search).get('year') || String(new Date().getFullYear());
-  selectYear(initialYear, false);
+  selectYear(yearToShow(), false);
 
   // Random issue button.
   var randomBtn = document.getElementById('archive-random');
