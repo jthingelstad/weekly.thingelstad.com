@@ -8,17 +8,23 @@ name: Build and Deploy
 # (infra/, scripts/deploy-aws.mjs). GitHub Pages served the site until the
 # DNS moved to CloudFront on 2026-10-26.
 
+# A pull request runs the build job only (unit tests, build, browser tests),
+# with no secrets and no deploy.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Deploys queue one behind another and are never cancelled. A pull request
+# has its own group, so it can neither wait behind a deploy nor push a
+# queued one out, and a new push to it replaces its older run.
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -60,6 +66,7 @@ jobs:
       # Best-effort: a Buttondown/Stripe hiccup falls back to the committed
       # stats.json, so it never blocks the deploy.
       - name: Refresh stats
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: npm run refresh-stats
         env:
@@ -92,6 +99,7 @@ jobs:
           retention-days: 7
 
       - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
         with:
           name: site
           path: _site
@@ -101,7 +109,7 @@ jobs:
   # value store, the cache cleared, then the result read back through the distribution.
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
