@@ -109,6 +109,8 @@ test('the widget is drawn, always shown, once the form is in use, and the button
   await expect(button).toBeDisabled();
   await expect(note).toHaveText(CHECKING);
   await expect(note).toHaveAttribute('data-kind', 'wait');
+  // The note shows as soon as the form holds; the stand-in script may not have run yet.
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
   const opts = await widget(page, () => {
     const o = window.__ts.widgets[0];
     return { appearance: o.appearance, size: o.size, action: o.action, retry: o.retry, refresh: o['refresh-expired'], sitekey: o.sitekey };
@@ -412,6 +414,8 @@ test('the upgrade form waits for the widget too, and so does the check of a reme
   await shell.locator('input[type="email"]').fill('member@example.com');
   await expect(button).toBeDisabled();
   await expect(shell.locator('.turnstile-note')).toHaveText(CHECKING);
+  // The note shows as soon as the form holds; the stand-in script may not have run yet.
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
   expect(await widget(page, () => window.__ts.widgets[0].action)).toBe('members');
   await widget(page, () => window.__ts.token(0));
   await expect(button).toBeEnabled();
@@ -434,6 +438,7 @@ test('the upgrade form waits for the widget too, and so does the check of a reme
   await expect(shell.locator('.turnstile-note')).toHaveText(CHECKING);
   await page.waitForTimeout(500);
   expect(calls, 'no check goes out without a token').toEqual([]);
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
   await widget(page, () => window.__ts.token(0));
   await expect.poll(() => calls.length).toBe(1);
   expect(calls[0]).toEqual({ action: 'check', email: 'remembered@example.com', token: 'token-1' });
