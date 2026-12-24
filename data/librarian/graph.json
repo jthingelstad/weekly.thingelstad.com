@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "data/librarian/corpus.json",
-  "generated_at": "2026-12-24T11:21:41.489861Z",
+  "generated_at": "2026-12-24T15:16:59.915311Z",
   "extraction_model": "heuristic",
   "issue_count": 358,
   "issues": {
@@ -8362,7 +8362,7 @@
         },
         {
           "number": "191",
-          "score": 0.6239
+          "score": 0.6248
         },
         {
           "number": "75",
@@ -10979,7 +10979,7 @@
         },
         {
           "number": "190",
-          "score": 0.6075
+          "score": 0.6083
         },
         {
           "number": "107",
@@ -11508,7 +11508,7 @@
         },
         {
           "number": "191",
-          "score": 0.6101
+          "score": 0.6105
         },
         {
           "number": "52",
@@ -11576,7 +11576,7 @@
         },
         {
           "number": "191",
-          "score": 0.6524
+          "score": 0.653
         },
         {
           "number": "151",
@@ -11654,7 +11654,7 @@
         },
         {
           "number": "190",
-          "score": 0.6659
+          "score": 0.6663
         },
         {
           "number": "57",
@@ -11666,7 +11666,7 @@
         },
         {
           "number": "192",
-          "score": 0.6545
+          "score": 0.6546
         }
       ]
     },
@@ -13549,7 +13549,7 @@
         },
         {
           "number": "192",
-          "score": 0.617
+          "score": 0.6172
         }
       ]
     },
@@ -14076,7 +14076,7 @@
         },
         {
           "number": "192",
-          "score": 0.6304
+          "score": 0.6305
         },
         {
           "number": "4",
@@ -14223,7 +14223,7 @@
         },
         {
           "number": "192",
-          "score": 0.6179
+          "score": 0.6181
         },
         {
           "number": "289",
@@ -14306,7 +14306,7 @@
         },
         {
           "number": "192",
-          "score": 0.5788
+          "score": 0.5789
         },
         {
           "number": "57",
@@ -14366,27 +14366,27 @@
       "similar_issues": [
         {
           "number": "57",
-          "score": 0.678
+          "score": 0.6784
         },
         {
           "number": "223",
-          "score": 0.6769
+          "score": 0.6772
         },
         {
           "number": "106",
-          "score": 0.6697
+          "score": 0.6702
         },
         {
           "number": "154",
-          "score": 0.6659
+          "score": 0.6663
         },
         {
           "number": "349",
-          "score": 0.6637
+          "score": 0.6641
         },
         {
           "number": "337",
-          "score": 0.6597
+          "score": 0.66
         }
       ]
     },
@@ -14399,9 +14399,7 @@
         "Day One",
         "OpenSea",
         "Automattic",
-        "Passport",
         "Private Relay",
-        "WWDC",
         "a16z.com",
         "blog.coinbase.com",
         "linkedin.com",
@@ -14415,9 +14413,11 @@
         "HIV",
         "Makes",
         "NFTs",
+        "Passport",
         "Pulitzer",
         "SOL",
         "Stripe",
+        "WWDC",
         "APL",
         "Adds Full-Text Search",
         "AirTags",
@@ -14440,27 +14440,27 @@
       "similar_issues": [
         {
           "number": "112",
-          "score": 0.6609
+          "score": 0.6612
         },
         {
           "number": "59",
-          "score": 0.6531
+          "score": 0.6536
         },
         {
           "number": "153",
-          "score": 0.6524
+          "score": 0.653
         },
         {
           "number": "190",
-          "score": 0.6444
+          "score": 0.6448
         },
         {
           "number": "192",
-          "score": 0.6425
+          "score": 0.6427
         },
         {
           "number": "337",
-          "score": 0.6289
+          "score": 0.6297
         }
       ]
     },
@@ -14517,27 +14517,27 @@
       "similar_issues": [
         {
           "number": "112",
-          "score": 0.6889
+          "score": 0.689
         },
         {
           "number": "324",
-          "score": 0.6753
+          "score": 0.6755
         },
         {
           "number": "57",
-          "score": 0.6696
+          "score": 0.6698
         },
         {
           "number": "225",
-          "score": 0.6676
+          "score": 0.6678
         },
         {
           "number": "113",
-          "score": 0.6663
+          "score": 0.6665
         },
         {
           "number": "222",
-          "score": 0.6642
+          "score": 0.6643
         }
       ]
     },
@@ -14596,7 +14596,7 @@
         },
         {
           "number": "192",
-          "score": 0.66
+          "score": 0.6601
         },
         {
           "number": "222",
@@ -16789,7 +16789,7 @@
           "score": 0.6676
         },
         {
-          "number": "225",
+          "number": "192",
           "score": 0.6643
         }
       ]
@@ -16852,7 +16852,7 @@
         },
         {
           "number": "190",
-          "score": 0.6769
+          "score": 0.6772
         },
         {
           "number": "4",
@@ -17009,7 +17009,7 @@
         },
         {
           "number": "192",
-          "score": 0.6676
+          "score": 0.6678
         },
         {
           "number": "222",
@@ -19206,7 +19206,7 @@
         },
         {
           "number": "191",
-          "score": 0.595
+          "score": 0.5957
         },
         {
           "number": "52",
@@ -19438,7 +19438,7 @@
         },
         {
           "number": "192",
-          "score": 0.5952
+          "score": 0.5954
         }
       ]
     },
@@ -21348,7 +21348,7 @@
         },
         {
           "number": "191",
-          "score": 0.6267
+          "score": 0.6268
         },
         {
           "number": "290",
@@ -21963,7 +21963,7 @@
         },
         {
           "number": "192",
-          "score": 0.6593
+          "score": 0.6594
         },
         {
           "number": "222",
@@ -26482,7 +26482,7 @@
         },
         {
           "number": "190",
-          "score": 0.6637
+          "score": 0.6641
         }
       ]
     },
@@ -26546,12 +26546,12 @@
           "score": 0.7177
         },
         {
-          "number": "325",
-          "score": 0.7027
+          "number": "357",
+          "score": 0.7045
         },
         {
-          "number": "357",
-          "score": 0.6966
+          "number": "325",
+          "score": 0.7027
         },
         {
           "number": "351",
@@ -27026,45 +27026,45 @@
     "357": {
       "entities": [
         "thingelstad.com",
+        "Hipp",
+        "Throwing Wood",
+        "throwingwood.com",
         "ASCII",
         "Both",
         "Git",
-        "Hipp",
-        "Throwing Wood",
-        "Wax",
-        "blog.cloudflare.com",
-        "blog.ethereum.org",
-        "chetaslua.github.io",
-        "dirtylittlezine.com",
-        "drawsolve.com",
-        "hackernoon.com",
-        "lawsofsoftwareengineering.com",
-        "letsencrypt.org",
-        "micro.blog",
-        "olo-desktop.com",
-        "simonwillison.net",
-        "tarides.com",
-        "throwingwood.com",
-        "Doomers",
-        "Ethereum Kernel",
-        "Free",
-        "Linux",
-        "Months Building With AI",
-        "Note",
-        "Page Printable Zine Maker",
         "SQLite",
         "TypeScript",
-        "User-Friendly Syntax",
+        "Wax",
         "Agents",
         "Another",
         "Apple TV",
-        "Avoid Them",
         "BeOS",
-        "BeOS Dirty Little Zine",
         "Building",
         "Christmas",
-        "Hype Crowd Are Wrong LLM",
-        "LLM UI Smells"
+        "Doomers",
+        "Ethereum Kernel",
+        "Free",
+        "LLM UI Smells",
+        "LLMs.txt",
+        "Linux",
+        "Minneapolis",
+        "Months Building With AI",
+        "Note",
+        "Page Printable Zine Maker",
+        "Red Gesha",
+        "St. Olaf Christmas",
+        "Stryker",
+        "User-Friendly Syntax",
+        "Vision Pro",
+        "WebAssembly",
+        "While",
+        "abetterinternet.org",
+        "antirez.com",
+        "blog.cloudflare.com",
+        "blog.ethereum.org",
+        "chetaslua.github.io",
+        "copperhenkitchen.com",
+        "dirtylittlezine.com"
       ],
       "tropes": [
         "open web and ownership",
@@ -27074,27 +27074,27 @@
       "similar_issues": [
         {
           "number": "350",
-          "score": 0.6966
+          "score": 0.7045
         },
         {
           "number": "324",
-          "score": 0.6824
+          "score": 0.6865
         },
         {
           "number": "353",
-          "score": 0.6673
+          "score": 0.6705
         },
         {
           "number": "348",
-          "score": 0.6614
+          "score": 0.6608
         },
         {
           "number": "325",
-          "score": 0.6418
+          "score": 0.6416
         },
         {
           "number": "356",
-          "score": 0.6274
+          "score": 0.6337
         }
       ]
     }
@@ -34127,8 +34127,7 @@
       "137",
       "173",
       "195",
-      "336",
-      "357"
+      "336"
     ],
     "encrypt.me": [
       "31"
@@ -41443,7 +41442,8 @@
       "104"
     ],
     "copperhenkitchen.com": [
-      "104"
+      "104",
+      "357"
     ],
     "darlinghq.org": [
       "104"
@@ -46087,8 +46087,7 @@
       "333",
       "350",
       "353",
-      "355",
-      "357"
+      "355"
     ],
     "boy scouts": [
       "166"
@@ -54826,7 +54825,8 @@
       "298"
     ],
     "while": [
-      "298"
+      "298",
+      "357"
     ],
     "art institute": [
       "298"
@@ -55953,7 +55953,8 @@
       "317"
     ],
     "antirez.com": [
-      "318"
+      "318",
+      "357"
     ],
     "nate bargatze": [
       "318",
@@ -58034,28 +58035,10 @@
     "hipp": [
       "357"
     ],
+    "typescript": [
+      "357"
+    ],
     "wax": [
-      "357"
-    ],
-    "chetaslua.github.io": [
-      "357"
-    ],
-    "dirtylittlezine.com": [
-      "357"
-    ],
-    "drawsolve.com": [
-      "357"
-    ],
-    "hackernoon.com": [
-      "357"
-    ],
-    "lawsofsoftwareengineering.com": [
-      "357"
-    ],
-    "olo-desktop.com": [
-      "357"
-    ],
-    "tarides.com": [
       "357"
     ],
     "doomers": [
@@ -58064,28 +58047,37 @@
     "ethereum kernel": [
       "357"
     ],
+    "llm ui smells": [
+      "357"
+    ],
+    "llms.txt": [
+      "357"
+    ],
     "months building with ai": [
       "357"
     ],
     "page printable zine maker": [
       "357"
     ],
-    "typescript": [
+    "red gesha": [
+      "357"
+    ],
+    "st. olaf christmas": [
+      "357"
+    ],
+    "stryker": [
       "357"
     ],
     "user-friendly syntax": [
       "357"
     ],
-    "avoid them": [
+    "abetterinternet.org": [
       "357"
     ],
-    "beos dirty little zine": [
+    "chetaslua.github.io": [
       "357"
     ],
-    "hype crowd are wrong llm": [
-      "357"
-    ],
-    "llm ui smells": [
+    "dirtylittlezine.com": [
       "357"
     ]
   },
@@ -62373,31 +62365,6 @@
       ]
     },
     {
-      "slug": "simonwillison-net",
-      "name": "simonwillison.net",
-      "keys": [
-        "simonwillison.net"
-      ],
-      "issues": [
-        "166",
-        "233",
-        "254",
-        "310",
-        "317",
-        "318",
-        "320",
-        "321",
-        "324",
-        "329",
-        "330",
-        "333",
-        "350",
-        "353",
-        "355",
-        "357"
-      ]
-    },
-    {
       "slug": "christmas",
       "name": "Christmas",
       "keys": [
@@ -62467,6 +62434,30 @@
         "317",
         "318",
         "347"
+      ]
+    },
+    {
+      "slug": "simonwillison-net",
+      "name": "simonwillison.net",
+      "keys": [
+        "simonwillison.net"
+      ],
+      "issues": [
+        "166",
+        "233",
+        "254",
+        "310",
+        "317",
+        "318",
+        "320",
+        "321",
+        "324",
+        "329",
+        "330",
+        "333",
+        "350",
+        "353",
+        "355"
       ]
     },
     {
@@ -62608,30 +62599,6 @@
         "247",
         "264",
         "295"
-      ]
-    },
-    {
-      "slug": "lets-encrypt",
-      "name": "Let's Encrypt",
-      "keys": [
-        "let's encrypt",
-        "letsencrypt.org"
-      ],
-      "issues": [
-        "8",
-        "9",
-        "31",
-        "41",
-        "66",
-        "97",
-        "137",
-        "165",
-        "173",
-        "195",
-        "226",
-        "256",
-        "336",
-        "357"
       ]
     },
     {
@@ -62907,6 +62874,29 @@
         "288",
         "316",
         "321"
+      ]
+    },
+    {
+      "slug": "lets-encrypt",
+      "name": "Let's Encrypt",
+      "keys": [
+        "let's encrypt",
+        "letsencrypt.org"
+      ],
+      "issues": [
+        "8",
+        "9",
+        "31",
+        "41",
+        "66",
+        "97",
+        "137",
+        "165",
+        "173",
+        "195",
+        "226",
+        "256",
+        "336"
       ]
     },
     {
