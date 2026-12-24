@@ -10,6 +10,9 @@
 // index.html and "/archive/351" is sent to the slash form. A path whose last segment has a dot is a file
 // and passes through, and so do the extensionless files the build writes (FILES, which a test keeps
 // equal to the build).
+//
+// A path that starts with more than one slash is sent to its one-slash form first, so the slash
+// redirect can never answer with a scheme-relative Location that leaves the site.
 export const FILES = ['/rss'];
 
 export const viewerRequestCode = `import cf from 'cloudfront';
@@ -31,9 +34,20 @@ function moved(location) {
   return { statusCode: 301, statusDescription: 'Moved Permanently', headers: { location: { value: location } } };
 }
 
+// The path with any run of leading slashes (or backslashes, which browsers read as slashes) cut to one.
+function local(uri) {
+  var i = 0;
+  while (i < uri.length && (uri.charAt(i) === '/' || uri.charCodeAt(i) === 92)) i++;
+  return '/' + uri.slice(i);
+}
+
 async function handler(event) {
   var request = event.request;
   var uri = request.uri;
+  // "//example.com/x" must never reach the slash redirect below: "Location: //example.com/x/" is
+  // another site. It goes to its one-slash form on this site instead.
+  var clean = local(uri);
+  if (clean !== uri) return moved(clean + search(request.querystring));
   if (files[uri]) return request;
   var bare = !uri.endsWith('/') && !uri.split('/').pop().includes('.');
   var path = bare ? uri + '/' : uri;

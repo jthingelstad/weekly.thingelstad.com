@@ -46,6 +46,31 @@ test("directory URLs serve index.html; a bare path gets its slash; files pass", 
   assert.equal((await request("/rss")).uri, "/rss");
 });
 
+test("a path with extra leading slashes never redirects off the site", async () => {
+  // "Location: //example.com/x/" is scheme-relative: a browser follows it to example.com.
+  const cases = {
+    "//example.com/x": "/example.com/x",
+    "//example.com": "/example.com",
+    "//example.com/": "/example.com/",
+    "///example.com/x": "/example.com/x",
+    "//2130706433": "/2130706433",
+    "/\\example.com/x": "/example.com/x",
+    "/\\/example.com": "/example.com",
+    "//": "/",
+  };
+  for (const [uri, to] of Object.entries(cases)) {
+    const r = await request(uri, { ref: { value: "x" } });
+    assert.equal(r.statusCode, 301, uri);
+    assert.equal(r.headers.location.value, `${to}?ref=x`, uri);
+    assert.doesNotMatch(r.headers.location.value, /^[/\\]{2}/, uri);
+  }
+  // Every 301 the function can answer for a path it was not given a redirect for stays on the site.
+  for (const uri of ["/archive/351", "/a//b", "/x"]) {
+    const r = await request(uri);
+    assert.match(r.headers.location.value, /^\/[^/\\]/, uri);
+  }
+});
+
 test("feeds are typed by what they are, and Atom stays compressible", () => {
   const atom = '<?xml version="1.0"?>\n<feed xmlns="http://www.w3.org/2005/Atom">';
   const rss = '<?xml version="1.0"?>\n<rss version="2.0"';
