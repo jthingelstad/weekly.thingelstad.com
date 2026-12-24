@@ -7,8 +7,8 @@ Repo-wide notes: [`../../AGENTS.md`](../../AGENTS.md).
 ## Eleventy invocation
 
 Invoked from the **repo root** via `eleventy --config apps/site/eleventy.config.js` (see `package.json`
-scripts: `npm run build`, `npm run build:search`). The output dir `_site/` stays at the repo root so CI's
-`upload-pages-artifact` step picks it up unchanged. **Don't move `_site/` under `apps/site/`.**
+scripts: `npm run build`, `npm run build:search`). The output dir `_site/` stays at the repo root, where the
+deploy workflow's `site` artifact and `scripts/deploy-aws.mjs` read it. **Don't move `_site/` under `apps/site/`.**
 
 - **Input:** `apps/site` / **Output:** `_site` (at the repo root)
 - **Template formats:** `njk`, `md`

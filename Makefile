@@ -1,7 +1,7 @@
 .PHONY: build serve stats test clean
 
-# weekly is a render surface. Issue pages and the emails.json index are
-# committed in by WT Builder (wt-builder); the topic graph is pushed in by
+# weekly is a render surface. Issue pages are committed in by WT Builder
+# (wt-builder; the issue index is derived from them at build time); the topic graph is pushed in by
 # librarian-thing. These targets just build, preview, refresh weekly's own
 # stats, and clean. Publishing lives in WT Builder; the archive, corpus, and
 # Lambda live in librarian-thing.

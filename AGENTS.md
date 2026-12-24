@@ -76,9 +76,10 @@ a unit test fails when the committed JSON is stale) and deployed **from this Mac
 identity** with `npm run infra -- certificate|site|delivery` (`--plan` prints the change set and
 stops). `infra/deployment.json` records their names, tags and outputs.
 
-- `weekly-certificate`: the ACM certificate, validated by a CNAME at Namecheap. DNS is Jamie's to edit.
-  Keep the validation record: renewal needs it. The `weekly` record is a CNAME to the distribution's
-  `cloudfront.net` name. ACM checks CAA along that CNAME chain: while `weekly` was a CNAME to
+- `weekly-certificate`: the ACM certificate, validated by a CNAME. That record and the `weekly` record (a
+  CNAME to the distribution's `cloudfront.net` name) are code in the Route 53 zone stack,
+  `projects-sysadmin/config/dns-thingelstad-com-stack.yaml` (the zone left Namecheap; never edit a record
+  by hand). Keep the validation record: renewal needs it. ACM checks CAA along that CNAME chain: while `weekly` was a CNAME to
   `jthingelstad.github.io`, GitHub's CAA (DigiCert, Let's Encrypt, Sectigo) refused Amazon and the
   first certificate FAILED. Pointing `weekly` at GitHub's A records for the hour of validation let the
   check fall through to `thingelstad.com`'s CAA, which allows `amazon.com`. Any other site moving off
