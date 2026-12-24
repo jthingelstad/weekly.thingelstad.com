@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const { taggedUrl, tagOutboundLinks } = require("../../apps/site/lib/outbound.js");
 
 const TAGS = (n, medium = "web") =>
-  `ref=weekly-thing-${n}&utm_source=weekly-thing&utm_medium=${medium}&utm_campaign=weekly-thing-${n}`;
+  `ref=weekly-thing-${n}&utm_source=weekly-thing-${n}&utm_medium=${medium}&utm_campaign=weekly-thing-${n}`;
 
 test("a link gets the issue's ref and UTM tags, its own parameters and fragment kept", () => {
   assert.equal(taggedUrl("https://example.com/a", 120), `https://example.com/a?${TAGS(120)}`);

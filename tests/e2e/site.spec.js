@@ -695,7 +695,7 @@ test('issue text and RSS carry no generated-file notice', async ({ request }) =>
 // the URLs as written (lib/outbound.js). The links feed is for programs and
 // stays clean.
 test('an issue tags its outbound links with the issue, and its links feed does not', async ({ page, request }) => {
-  const tags = (n, medium = 'web') => `ref=weekly-thing-${n}&utm_source=weekly-thing&utm_medium=${medium}&utm_campaign=weekly-thing-${n}`;
+  const tags = (n, medium = 'web') => `ref=weekly-thing-${n}&utm_source=weekly-thing-${n}&utm_medium=${medium}&utm_campaign=weekly-thing-${n}`;
   const searls = 'https://doc.searls.com/2026/04/24/the-other-reasons-why-podcasting-is-hot/';
   await page.goto('/archive/346/');
   const content = page.locator('.issue-content');

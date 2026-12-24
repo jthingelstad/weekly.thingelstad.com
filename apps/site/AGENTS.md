@@ -166,7 +166,7 @@ bold italic W as a path); `favicon.svg` and `apple-touch-icon.png` load with `?v
 
 **An issue's outbound links carry the issue, never the reader** (Jamie, 2026-12-06: "Approved: add
 issue ref and UTM tags to archive links at build time in weekly.thingelstad.com"): `ref=weekly-thing-N`,
-`utm_source=weekly-thing`, `utm_medium=web` (`podcast` in the podcast feed's show notes),
+`utm_source=weekly-thing-N`, `utm_medium=web` (`podcast` in the podcast feed's show notes),
 `utm_campaign=weekly-thing-N`. The build adds them (`lib/outbound.js`, the `outboundLinks` and
 `outboundUrl` filters) to the issue page's body and its chapter links, the RSS feed's full text and the
 podcast show notes. The issue pages in `archive/` keep the URLs as written: they are the source of

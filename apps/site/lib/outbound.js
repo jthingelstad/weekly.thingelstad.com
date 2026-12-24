@@ -8,7 +8,7 @@
 // time in weekly.thingelstad.com"):
 //
 //   ref=weekly-thing-120
-//   utm_source=weekly-thing
+//   utm_source=weekly-thing-356      (the issue too, since 2026-12-24: Tinylytics reads it ahead of ref)
 //   utm_medium=web
 //   utm_campaign=weekly-thing-120
 //
@@ -72,7 +72,7 @@ function taggedUrl(url, issueNumber, medium = "web") {
     return !OURS.test(decoded);
   });
   const tag = issueTag(issueNumber);
-  const ours = [`ref=${tag}`, "utm_source=weekly-thing", `utm_medium=${medium}`, `utm_campaign=${tag}`];
+  const ours = [`ref=${tag}`, `utm_source=${tag}`, `utm_medium=${medium}`, `utm_campaign=${tag}`];
   // A bare origin ("https://example.com") gets its root slash, as a browser would send it.
   const path = /^https?:\/\/[^/]+$/i.test(base) ? `${base}/` : base;
   return `${path}?${[...kept, ...ours].join("&")}${fragment}`;
