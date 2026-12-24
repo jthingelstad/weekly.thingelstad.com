@@ -100,7 +100,8 @@ redirect page, path to target). Each deploy copies it into the distribution's Cl
 and the viewer-request function (`infra/viewer-request.mjs`) answers those paths with a 301 that keeps
 the query string. The same function sends a bare path to its slash form and serves `index.html` for
 directory URLs; the extensionless files it passes through are listed in its `FILES` (an e2e test keeps
-the map equal to the redirect pages and `FILES` equal to the build). A path with extra leading
+the map equal to the redirect pages and `FILES` equal to the build). `/rss.xml`, `/feed` and `/feed/`, which feed readers guess, are 301s to `/feed.xml` from its
+`ALIASES` (Jamie, 2026-12-24). A path with extra leading
 slashes goes to its one-slash form first, so no redirect can leave the site, and a CORS preflight
 (`OPTIONS`) is answered there with a 204, since S3 would refuse it. The meta-refresh redirect pages are
 still built (the map is read from them) but never reached on CloudFront.

@@ -15,10 +15,16 @@
 // redirect can never answer with a scheme-relative Location that leaves the site.
 export const FILES = ['/rss'];
 
+// Addresses feed readers guess for the feed, each answered with a 301 to /feed.xml (2026-12-24: about
+// 1,170 requests a week were getting a 404 at these three). They are fixed, so they live here and not
+// in the redirect store, whose keys are the build's redirect pages.
+export const ALIASES = { '/rss.xml': '/feed.xml', '/feed': '/feed.xml', '/feed/': '/feed.xml' };
+
 export const viewerRequestCode = `import cf from 'cloudfront';
 
 const redirects = cf.kvs();
 const files = ${JSON.stringify(Object.fromEntries(FILES.map((file) => [file, true])))};
+const aliases = ${JSON.stringify(ALIASES)};
 
 function search(querystring) {
   var parts = [];
@@ -65,6 +71,7 @@ async function handler(event) {
   // another site. It goes to its one-slash form on this site instead.
   var clean = local(uri);
   if (clean !== uri) return moved(clean + search(request.querystring));
+  if (aliases[uri]) return moved(aliases[uri] + search(request.querystring));
   if (files[uri]) return request;
   var bare = !uri.endsWith('/') && !uri.split('/').pop().includes('.');
   var path = bare ? uri + '/' : uri;
