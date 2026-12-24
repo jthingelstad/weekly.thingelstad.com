@@ -165,6 +165,7 @@ code {
   background: var(--color-code-bg);
   padding: 0.15em 0.35em;
   border-radius: 3px;
+  overflow-wrap: anywhere;
 }
 
 pre {

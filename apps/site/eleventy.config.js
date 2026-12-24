@@ -54,7 +54,8 @@ module.exports = function (eleventyConfig) {
       placement: "after",
       space: " ",
       symbol: "#",
-      renderAttrs: () => ({ "aria-label": "Permalink to this heading" }),
+      // Out of the search index too: results printed "Kubb Tournament #".
+      renderAttrs: () => ({ "aria-label": "Permalink to this heading", "data-pagefind-ignore": "" }),
     }),
     slugify: (s) =>
       s
