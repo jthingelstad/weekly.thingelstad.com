@@ -59,20 +59,20 @@ module.exports = (() => {
   // count, word count, Listen action).
   const audioManifest = loadAudioManifest();
   const metaByNumber = {};
+  // Every issue, "140-special" too: the graph lists it under its topics, and
+  // without its record the card there had no title, no date and sorted last.
   for (const e of issues) {
-    if (typeof e.number === "number") {
-      const audioRec = audioManifest[String(e.number)];
-      metaByNumber[String(e.number)] = {
-        publish_date: e.publish_date,
-        subject: e.subject,
-        description: e.description || "",
-        image: e.image || "",
-        links: Array.isArray(e.links) ? e.links : [],
-        word_count: e.word_count || 0,
-        audio_url:
-          audioRec && audioRec.audio_url ? audioRec.audio_url : "",
-      };
-    }
+    const audioRec = audioManifest[String(e.number)];
+    metaByNumber[String(e.number)] = {
+      publish_date: e.publish_date,
+      subject: e.subject,
+      description: e.description || "",
+      image: e.image || "",
+      links: Array.isArray(e.links) ? e.links : [],
+      word_count: e.word_count || 0,
+      audio_url:
+        audioRec && audioRec.audio_url ? audioRec.audio_url : "",
+    };
   }
   const dateByNumber = (n) => metaByNumber[n]?.publish_date || "";
 
@@ -148,7 +148,7 @@ module.exports = (() => {
       .sort((a, b) =>
         a.publish_date < b.publish_date ? 1 :
         a.publish_date > b.publish_date ? -1 :
-        Number(b.number) - Number(a.number)
+        parseInt(b.number, 10) - parseInt(a.number, 10)
       );
     rec.issues = sorted; // now full archive-shaped issue records
     // The share image: the newest of this topic's issues with a cover photo.
