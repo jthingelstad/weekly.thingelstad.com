@@ -3,6 +3,7 @@ const { runtime: nunjucksRuntime } = require("nunjucks");
 const markdownItAnchor = require("markdown-it-anchor");
 const dateFilters = require("./lib/dateFilters.js");
 const { headingLink } = require("./lib/headingLink.js");
+const { stripHeaderAnchors, htmlText } = require("./lib/headingHtml.js");
 const { taggedUrl, tagOutboundLinks } = require("./lib/outbound.js");
 
 module.exports = function (eleventyConfig) {
@@ -206,6 +207,10 @@ module.exports = function (eleventyConfig) {
     return String(str).split(sep);
   });
 
+  // The feed's copy of an issue, without the heading permalinks: a feed reader
+  // shows them as a stray "#" after every heading.
+  eleventyConfig.addFilter("stripHeaderAnchors", stripHeaderAnchors);
+
   // Extract headings from rendered HTML for TOC
   eleventyConfig.addFilter("extractToc", (content) => {
     if (!content) return [];
@@ -216,12 +221,7 @@ module.exports = function (eleventyConfig) {
     while ((match = regex.exec(content)) !== null) {
       const level = parseInt(match[1], 10);
       const id = match[2];
-      // Drop the markdown-it-anchor permalink (`<a class="header-anchor">#</a>`)
-      // before stripping the remaining HTML tags from the heading text.
-      const text = match[3]
-        .replace(/<a\b[^>]*class="[^"]*header-anchor[^"]*"[^>]*>[\s\S]*?<\/a>/gi, "")
-        .replace(/<[^>]*>/g, "")
-        .trim();
+      const text = htmlText(match[3]);
       if (text) {
         headings.push({ level, text, id });
       }
