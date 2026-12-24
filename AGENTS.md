@@ -55,8 +55,9 @@ the same index.
 
 ## GitHub Actions — `.github/workflows/deploy.yml`
 
-Render-only. Triggered by push to `main` (a handoff commit) + manual `workflow_dispatch`. Steps:
-`npm ci` → validate tracked documentation links → `npm audit` (advisory: `continue-on-error`, so an
+Render-only. Triggered by push to `main` (a handoff commit) + manual `workflow_dispatch`; a pull
+request runs the `build` job alone, as a check, with no stats fetch, no artifact and no deploy. Steps:
+`npm ci` → validate tracked documentation links → unit tests → `npm audit` (advisory: `continue-on-error`, so an
 upstream advisory never blocks publishing) → fetch landing-page stats → `npm run build` (11ty) →
 `npm run build:search` (Pagefind) → install Playwright Chromium → `npm run test:e2e` (the real gate;
 on failure `test-results/` + `playwright-report/` upload as a 7-day artifact) → upload the build as the
