@@ -983,6 +983,16 @@ test('llms.txt reads in the llmstxt.org reference parser: one link per line unde
   expect(sections.Optional).toBe(archive.total_issues);
 });
 
+test('a transcript that is not there is said, never an empty panel', async ({ page }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.route(/\.vtt$/, (route) =>
+    route.fulfill({ status: 404, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'Not found' }),
+  );
+  await page.goto('/archive/351/', { waitUntil: 'domcontentloaded' });
+  await page.locator('.issue-transcript summary').click();
+  await expect(page.locator('.issue-transcript-body')).toHaveText('The transcript could not be loaded.');
+});
+
 test('the transcript panel shows WebVTT escapes as the characters they stand for, never as markup', async ({ page }) => {
   // WT Builder writes cue text with the standard WebVTT escapes (&amp; &lt;
   // &gt;); the panel decodes them and still sets each cue as text. Nothing

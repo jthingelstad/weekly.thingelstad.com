@@ -261,7 +261,11 @@ ogType: article
         if (!transcript.open || loaded) return;
         loaded = true;
         var body = transcript.querySelector('.issue-transcript-body');
-        fetch(transcript.dataset.transcriptUrl).then(function(r) { return r.text(); }).then(function(vtt) {
+        fetch(transcript.dataset.transcriptUrl).then(function(r) {
+          // An error page has no cues, and would leave the panel empty.
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function(vtt) {
           body.innerHTML = '';
           var toSeconds = function(t) {
             var p = t.split(':'); return Number(p[0]) * 3600 + Number(p[1]) * 60 + Number(p[2]);
