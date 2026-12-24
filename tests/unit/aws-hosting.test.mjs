@@ -71,6 +71,17 @@ test("a path with extra leading slashes never redirects off the site", async () 
   }
 });
 
+test("the addresses feed readers guess go to the feed", async () => {
+  for (const uri of ["/rss.xml", "/feed", "/feed/"]) {
+    const r = await request(uri, { ref: { value: "x" } });
+    assert.equal(r.statusCode, 301, uri);
+    assert.equal(r.headers.location.value, "/feed.xml?ref=x", uri);
+  }
+  assert.equal((await request("/feed.xml")).uri, "/feed.xml");
+  assert.equal((await request("/feed.json")).uri, "/feed.json");
+  assert.equal((await request("/podcast.xml")).uri, "/podcast.xml");
+});
+
 test("a CORS preflight is answered at the edge, for any path", async () => {
   for (const uri of ["/feed.xml", "/feed.json", "/archive/351/", "//example.com/x"]) {
     const r = await request(uri, {}, "OPTIONS");
