@@ -382,18 +382,22 @@ test('a token that expires holds the button again until the widget refreshes it'
 
 test('a refusal or a network failure is shown once, and the next press waits for a new token', async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  await standIn(page, 'pass', 400);
+  // Tokens by hand: a slow machine must not miss the moment the button is held.
+  await standIn(page, 'manual');
   let reply = { status: 403, json: { status: 'turnstile_failed', error: REFUSED } };
   const calls = await librarian(page, () => reply);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('.subscribe-shell').first();
   const button = form.locator('button[type="submit"]');
   await form.locator('input[type="email"]').fill('refused@example.com');
+  await expect.poll(() => widget(page, () => window.__ts && window.__ts.widgets.length)).toBe(1);
+  await widget(page, () => window.__ts.token(0));
   await button.click();
   await expect(form.locator('.subscribe-status')).toHaveText(REFUSED);
   await expect(page).toHaveURL(/127\.0\.0\.1/);
   expect(calls).toEqual([{ action: 'check', email: 'refused@example.com', token: 'token-1' }]);
   await expect(button).toBeDisabled();
+  await widget(page, () => window.__ts.token(0));
   await expect(button).toBeEnabled();
 
   reply = 'abort';
@@ -402,6 +406,7 @@ test('a refusal or a network failure is shown once, and the next press waits for
   expect(calls.map((c) => c.token)).toEqual(['token-1', 'token-2']);
   expect(await widget(page, () => window.__ts.resets)).toBe(2);
   await expect(button).toBeDisabled();
+  await widget(page, () => window.__ts.token(0));
   await expect(button).toBeEnabled();
 });
 
