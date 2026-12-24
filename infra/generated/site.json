@@ -169,6 +169,10 @@
             "OriginOverride": true
           },
           "SecurityHeadersConfig": {
+            "ContentSecurityPolicy": {
+              "ContentSecurityPolicy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://tinylytics.app https://challenges.cloudflare.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; connect-src 'self' https://tinylytics.app https://librarian.thingelstad.com https://files.thingelstad.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+              "Override": true
+            },
             "ContentTypeOptions": {
               "Override": true
             },
