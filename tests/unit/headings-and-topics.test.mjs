@@ -12,7 +12,7 @@ test("a heading's text is plain characters, for the template to escape once", ()
   assert.equal(htmlText(`<a href="https://e.com">Doomers &amp; Hype</a>${ANCHOR}`), "Doomers & Hype");
   // Decoded once only: a heading about the entity itself keeps it.
   assert.equal(htmlText("Writing &amp;lt; in HTML"), "Writing &lt; in HTML");
-  assert.equal(htmlText("a<<b>script>z"), "az");
+  assert.equal(htmlText("a<b<i>c</i></b>z"), "acz");
 });
 
 test("the feed's headings carry no permalink", () => {
