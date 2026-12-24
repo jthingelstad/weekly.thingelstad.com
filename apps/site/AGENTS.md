@@ -14,12 +14,12 @@ deploy workflow's `site` artifact and `scripts/deploy-aws.mjs` read it. **Don't 
 - **Template formats:** `njk`, `md`
 - **Markdown:** `markdown-it` with `markdown-it-anchor` for heading IDs (Pagefind needs them)
 - **Collections:** `issuesByNumber` (ascending), `issuesByDate` (newest first)
-- **Filters:** `dateFormat`, `dateShort`, `currentYear`, `numberFormat`, `year`, `slice`, `truncate`,
-  `issueNumberBase`, `xmlEscape`, `htmlEscape`, `markdownify`, `extractToc`, `groupByYear`, `itunesDuration`, `clock`,
+- **Filters:** `dateFormat`, `dateShort`, `currentYear`, `numberFormat`, `year`, `slice`,
+  `xmlEscape`, `htmlEscape`, `markdownify`, `extractToc`, `groupByYear`, `itunesDuration`, `clock`,
   `siteById` (one entry of `sites.json` by its id), `cardVersion` and `journalCount` (Share images),
   `headingText` and `headingUrl` (the per-issue links feed), `outboundLinks` and `outboundUrl` (an issue's
   ref and UTM tags, `lib/outbound.js`)
-- **Dates are Chicago days.** `dateFormat` (default and `month-year`), `dateShort`, `dateTimeShort`,
+- **Dates are Chicago days.** `dateFormat` (default and `month-year`), `dateShort`,
   `year`, `groupByYear` and `archiveStats` read the day in America/Chicago through `lib/siteTime.js`;
   `dateFormat('iso')` and `('rfc822')` stay UTC instants for feeds and the sitemap. Never slice a UTC
   date for a reader (`tests/unit/date-filters.test.mjs`, run in CI with `TZ=UTC`).

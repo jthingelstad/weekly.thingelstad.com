@@ -84,7 +84,6 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter("dateFormat", dateFilters.dateFormat);
   eleventyConfig.addFilter("dateShort", dateFilters.dateShort);
-  eleventyConfig.addFilter("dateTimeShort", dateFilters.dateTimeShort);
   eleventyConfig.addFilter("latestDate", dateFilters.latestDate);
   eleventyConfig.addFilter("issuesLatestDate", dateFilters.issuesLatestDate);
 
@@ -131,20 +130,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("slice", (arr, start, end) => {
     if (!arr) return [];
     return arr.slice(start, end);
-  });
-
-  // Truncate text
-  eleventyConfig.addFilter("truncate", (str, len) => {
-    if (!str) return "";
-    if (str.length <= len) return str;
-    return str.slice(0, len).replace(/\s+\S*$/, "") + "…";
-  });
-
-  // Get the numeric base of an issue number (handles "140-special" → 140)
-  eleventyConfig.addFilter("issueNumberBase", (num) => {
-    if (typeof num === "number") return num;
-    const m = String(num).match(/^(\d+)/);
-    return m ? parseInt(m[1], 10) : 0;
   });
 
   // JSON stringify for embedding data in templates
