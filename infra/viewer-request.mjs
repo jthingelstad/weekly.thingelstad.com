@@ -41,8 +41,25 @@ function local(uri) {
   return '/' + uri.slice(i);
 }
 
+// A CORS preflight never reaches S3: behind origin access control it would answer 403, which the
+// distribution turns into the 404 page, and a browser reads a 404 as "not allowed". The headers policy
+// already promises every file to any origin for GET and HEAD, so this says the same thing up front.
+function preflight() {
+  return {
+    statusCode: 204,
+    statusDescription: 'No Content',
+    headers: {
+      'access-control-allow-origin': { value: '*' },
+      'access-control-allow-methods': { value: 'GET, HEAD' },
+      'access-control-allow-headers': { value: '*' },
+      'access-control-max-age': { value: '86400' }
+    }
+  };
+}
+
 async function handler(event) {
   var request = event.request;
+  if (request.method === 'OPTIONS') return preflight();
   var uri = request.uri;
   // "//example.com/x" must never reach the slash redirect below: "Location: //example.com/x/" is
   // another site. It goes to its one-slash form on this site instead.
