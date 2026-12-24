@@ -1200,6 +1200,26 @@ test('the front page is an h-feed the card maker can read', async ({ page }) => 
   await expect(feed.locator('.h-entry')).toHaveCount(0);
 });
 
+test('the archive opens on the newest year with an issue, in January before one too', async ({ page, request }) => {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const newest = (await (await request.get('/archive/')).text()).match(/<section class="archive-year" data-year="(\d+)"/)[1];
+  // A new year with no issue yet: the calendar's year is not in the archive.
+  await page.clock.setFixedTime(new Date(`${Number(newest) + 1}-01-03T12:00:00-06:00`));
+  const shown = page.locator('.archive-year:visible');
+  for (const [path, year] of [['/archive/', newest], ['/archive/?year=1999', newest], ['/archive/?year=2019', '2019']]) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await expect(shown, path).toHaveCount(1);
+    await expect(shown, path).toHaveAttribute('data-year', year);
+    await expect(page.locator('.archive-year-tab.is-active'), path).toHaveAttribute('data-year', year);
+  }
+  await page.locator('.archive-year-tab[data-year="all"]').click();
+  expect(await shown.count()).toBeGreaterThan(5);
+  await page.locator('.archive-year-tab[data-year="2018"]').click();
+  await page.goBack();
+  await page.goBack();
+  await expect(shown).toHaveAttribute('data-year', '2019');
+});
+
 test('the archive and each topic page are h-feeds with an h-entry per issue', async ({ page, request }) => {
   // Open-web audit G8, 2026-10-25: classes on the rows already there, so
   // IndieWeb readers can follow the lists. Nothing readers see changes.
