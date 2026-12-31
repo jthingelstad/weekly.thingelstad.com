@@ -71,7 +71,6 @@ const widget = (page, call) => page.evaluate(call);
 test('subscription and membership forms use the native Librarian front door', async ({ page }) => {
   // Intercept the signup flow so this exercises the rendered client without
   // creating subscribers or sending confirmation mail.
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page);
   const calls = await librarian(page);
   for (const path of ['/', '/archive/353/', '/members/']) {
@@ -91,7 +90,6 @@ test('subscription and membership forms use the native Librarian front door', as
 });
 
 test('the widget is drawn, always shown, once the form is in use, and the button waits for its token', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const cloudflare = await standIn(page, 'pass', 1500);
   const calls = await librarian(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -145,7 +143,6 @@ test('the widget is drawn, always shown, once the form is in use, and the button
 });
 
 test('an address edited while its check is out is not the one subscribed', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page);
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
@@ -169,7 +166,6 @@ test('an address edited while its check is out is not the one subscribed', async
 });
 
 test('one press, one request: a second submit while the first is out sends nothing', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page);
   const calls = await librarian(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -186,7 +182,6 @@ for (const [name, mode, sentence] of [
   ['came without its API', 'empty', BLOCKED],
 ]) {
   test(`enforce: Cloudflare's script that ${name} is said before any press, and the button stays held`, async ({ page }) => {
-    await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
     await standIn(page, mode);
     const calls = await librarian(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -205,7 +200,6 @@ for (const [name, mode, sentence] of [
 }
 
 test('enforce: a script that never arrives, a widget that never answers, and a final error are said too', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.clock.install();
   await standIn(page, 'silent');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -221,7 +215,6 @@ test('enforce: a script that never arrives, a widget that never answers, and a f
 });
 
 test('enforce: a widget that gives nothing in 15 seconds, or a code Cloudflare never retries, is STUCK until a token comes', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.clock.install();
   await standIn(page, 'manual');
   const calls = await librarian(page);
@@ -249,7 +242,6 @@ test('enforce: a widget that gives nothing in 15 seconds, or a code Cloudflare n
 });
 
 test('enforce: an unsupported browser is said at once', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page, 'manual');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('.subscribe-shell').first();
@@ -261,7 +253,6 @@ test('enforce: an unsupported browser is said at once', async ({ page }) => {
 });
 
 test('a retryable error keeps the button held while the widget retries; a checkbox is asked for and never given up on', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.clock.install();
   await standIn(page, 'manual');
   const calls = await librarian(page);
@@ -299,7 +290,6 @@ test('a retryable error keeps the button held while the widget retries; a checkb
 });
 
 test('a checkbox that shows after the wait ran out is asked for, not called a failure', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.clock.install();
   await standIn(page, 'manual');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -327,7 +317,6 @@ for (const [name, path, shell] of [
   ['upgrade', '/members/', '.upgrade-shell'],
 ]) {
   test(`${name}: the form waits while a confirmation resend is out, so its token is never sent for another address`, async ({ page }) => {
-    await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
     await standIn(page);
     let release;
     const gate = new Promise((resolve) => { release = resolve; });
@@ -364,7 +353,6 @@ for (const [name, path, shell] of [
 }
 
 test('a token that expires holds the button again until the widget refreshes it', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page, 'manual');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('.subscribe-shell').first();
@@ -381,7 +369,6 @@ test('a token that expires holds the button again until the widget refreshes it'
 });
 
 test('a refusal or a network failure is shown once, and the next press waits for a new token', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   // Tokens by hand: a slow machine must not miss the moment the button is held.
   await standIn(page, 'manual');
   let reply = { status: 403, json: { status: 'turnstile_failed', error: REFUSED } };
@@ -411,7 +398,6 @@ test('a refusal or a network failure is shown once, and the next press waits for
 });
 
 test('observe: a check that cannot run frees the button and says the form still works', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   // The built site enforces; serve the front page as if set to observe.
   await page.route((url) => url.hostname === '127.0.0.1' && url.pathname === '/', async (route) => {
     const response = await route.fetch();
@@ -432,7 +418,6 @@ test('observe: a check that cannot run frees the button and says the form still 
 });
 
 test('the upgrade form waits for the widget too, and so does the check of a remembered address', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const cloudflare = await standIn(page, 'manual');
   const calls = await librarian(page, (body) => ({ json: body.action === 'check' ? { status: 'not_found' } : { status: 'subscribed' } }));
   await page.goto('/members/', { waitUntil: 'domcontentloaded' });
@@ -476,7 +461,6 @@ test('the upgrade form waits for the widget too, and so does the check of a reme
 test('without scripts the forms are as they were: no widget, no words, nothing held', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const shell = page.locator('.subscribe-shell').first();
   await expect(shell.locator('form')).toBeHidden();
@@ -538,7 +522,6 @@ test("the sites strip opens every page, with Weekly Thing marked current", async
   // The strip is rendered at build time from the vendored shared/sites.json
   // (npm run sites:sync). Nothing leaves the machine: every request off
   // 127.0.0.1 (Tinylytics, Google Fonts) is refused.
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const { sites, strip_all: stripAll } = require('../../apps/site/_data/sites.json');
   expect(stripAll.label).toBe('All Things');
   const expected = sites
@@ -640,7 +623,6 @@ test("the sites strip opens every page, with Weekly Thing marked current", async
 test("Jamie's h-card, rel=me and the ref on every link to his other sites", async ({ page }) => {
   // Conventions: thingelstad.com AGENTS.md, "Jamie on every site" and
   // "Links between the sites". Built pages only; nothing leaves the machine.
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const { owner } = require('../../apps/site/_data/sites.json');
 
   for (const path of ['/', '/archive/', '/archive/353/', '/about/', '/podcast/', '/members/', '/search/', '/topics/']) {
@@ -989,7 +971,6 @@ test('llms.txt reads in the llmstxt.org reference parser: one link per line unde
 });
 
 test('a transcript that is not there is said, never an empty panel', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.route(/\.vtt$/, (route) =>
     route.fulfill({ status: 404, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'Not found' }),
   );
@@ -1013,7 +994,6 @@ test('the transcript panel shows WebVTT escapes as the characters they stand for
     '<v Thingy>&lt;img src=x onerror="window.pwned=1"&gt; and &amp;amp; stays one escape.',
     '',
   ].join('\n');
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.route(/\.vtt$/, (route) =>
     route.fulfill({ status: 200, contentType: 'text/vtt', headers: { 'Access-Control-Allow-Origin': '*' }, body: vtt }),
   );
@@ -1053,7 +1033,6 @@ test('Thingy wears his concert outfit on the Membership lines of a transcript, a
     '<v Thingy>Echoes from the archive.',
     '',
   ].join('\n');
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.route(/\.vtt$/, (route) =>
     route.fulfill({ status: 200, contentType: 'text/vtt', headers: { 'Access-Control-Allow-Origin': '*' }, body: vtt }),
   );
@@ -1072,7 +1051,6 @@ test('Thingy wears his concert outfit on the Membership lines of a transcript, a
 });
 
 test('Thingy appears where he has a job, follows his home, and stays off Jamie\'s pages', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const support = require('../../apps/site/_data/support.json');
 
   // He hosts the Members page, from the Concert, with figures from their owner.
@@ -1110,7 +1088,6 @@ test('Thingy appears where he has a job, follows his home, and stays off Jamie\'
 });
 
 test('a firewalled address is told it is under review, on subscribe and on check', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await standIn(page);
   const review = 'This email address was flagged as suspicious and has been recorded for review. It isn’t subscribed yet.';
   let checkAnswer = { status: 200, body: { status: 'not_found' } };
@@ -1240,7 +1217,6 @@ test('the front page is an h-feed the card maker can read', async ({ page }) => 
 });
 
 test('the archive opens on the newest year with an issue, in January before one too', async ({ page, request }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const newest = (await (await request.get('/archive/')).text()).match(/<section class="archive-year" data-year="(\d+)"/)[1];
   // A new year with no issue yet: the calendar's year is not in the archive.
   await page.clock.setFixedTime(new Date(`${Number(newest) + 1}-01-03T12:00:00-06:00`));
@@ -1260,7 +1236,6 @@ test('the archive opens on the newest year with an issue, in January before one 
 });
 
 test('the winter break shows on the home and signed-up pages, and ends by itself at midnight Central on January 16', async ({ page }) => {
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   const line = page.locator('.home-cta-title');
   const expects = page.locator('.subscribed-step', { hasText: 'What to expect' }).locator('p');
   const breakLine = 'I’m on my winter break: the next issue arrives January 16.';

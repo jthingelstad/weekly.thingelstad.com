@@ -14,6 +14,11 @@ module.exports = defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'line',
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
+    // No test reaches another host. The pages link images on
+    // files.thingelstad.com, and until 2026-12-31 every run downloaded them
+    // from the live site (3.6 GB in 30 days). A test that needs an outside
+    // answer stands it in with page.route, which answers before any lookup.
+    launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] },
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
