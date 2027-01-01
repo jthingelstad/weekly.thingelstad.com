@@ -91,7 +91,7 @@ permalink: /members/
   <section class="support-benefits" id="benefits">
     <p class="eyebrow">What comes with it</p>
     <h2>Free for every subscriber</h2>
-    <p>Subscribing to the Weekly Thing costs nothing, and it comes with more than the newsletter.</p>
+    <p>It’s free to subscribe, and you get more than the newsletter.</p>
     <div class="support-benefits-grid">
       {% for b in support.benefits %}{% if b.for == "everyone" %}
       <div class="support-benefit" id="benefit-{{ b.id }}">
@@ -103,7 +103,7 @@ permalink: /members/
 
     <h2 class="support-benefits-members">Supporting Members also get</h2>
     {{ thingy.getYou() }}
-    <p>The reason to join is the giving: 100% of membership fees go to the nonprofit selected each year. None of it pays for these. They are a thank-you on top.</p>
+    <p>Join because you want to give. 100% of membership fees go to the nonprofit, and none of it pays for these. They’re a thank-you.</p>
     <div class="support-benefits-grid">
       {% for b in support.benefits %}{% if b.for == "members" %}
       <div class="support-benefit" id="benefit-{{ b.id }}">

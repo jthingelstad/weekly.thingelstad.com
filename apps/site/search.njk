@@ -7,11 +7,11 @@ permalink: /search/
 <section class="search-hero">
   <div class="container-narrow">
     <p class="eyebrow">Search the archive</p>
-    <h1 class="search-title">Find <em>anything</em> from {{ archiveStats.yearsActive }} years of letters.</h1>
-    <p class="search-lede">Full-text search across every issue I've ever sent. Every link, every note, every rabbit hole.</p>
+    <h1 class="search-title">Search <em>{{ archiveStats.yearsActive }} years</em> of the Weekly Thing.</h1>
+    <p class="search-lede">Every issue I’ve ever sent, including every link and what I said about it.</p>
     <div id="search" class="search-pf-wrap"></div>
     <p id="search-thingy-nudge" class="search-thingy-nudge" hidden>
-      Want a synthesized answer? <a id="search-thingy-link" href="{{ site.thingyUrl }}/chat/?ref=weekly-search" data-tinylytics-event="search.thingy_handoff">Talk to Thingy &rarr;</a>
+      Have a question instead? <a id="search-thingy-link" href="{{ site.thingyUrl }}/chat/?ref=weekly-search" data-tinylytics-event="search.thingy_handoff">Talk to Thingy &rarr;</a>
     </p>
     <div class="search-meta">
       <span><strong>{{ collections.issuesByDate[0].data.number }}</strong> issues</span>

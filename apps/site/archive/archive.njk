@@ -10,8 +10,8 @@ permalink: /archive/
 <section class="archive-hero">
   <div class="container-wide archive-container">
     <p class="eyebrow">The Archive</p>
-    <h1 class="archive-hero-title">{{ archiveStats.yearsActive }} years of <em>weekend letters</em>.</h1>
-    <p class="archive-hero-lede">Every issue I&rsquo;ve sent, going back to May 2017. {{ latestNumber }} letters, {{ archiveStats.totalLinks | numberFormat }} links, {{ archiveStats.totalWords | numberFormat }} words. Browse by year, by topic, or just dip in &mdash; it&rsquo;s all searchable.</p>
+    <h1 class="archive-hero-title">{{ archiveStats.yearsActive }} years of <em>the Weekly Thing</em>.</h1>
+    <p class="archive-hero-lede">Every issue I’ve sent since May 2017. {{ latestNumber }} issues, {{ archiveStats.totalLinks | numberFormat }} links, {{ archiveStats.totalWords | numberFormat }} words. Browse by year or topic, or search for something.</p>
     <div class="archive-hero-actions">
       <a href="/search/" class="btn btn-primary">Search the archive &rarr;</a>
       <a href="{{ site.thingyUrl }}/chat/?from={{ (site.url + '/archive/') | urlencode }}&ref=weekly-archive" class="btn btn-secondary" data-tinylytics-event="archive.thingy">Ask Thingy &#128172;</a>
