@@ -7,5 +7,5 @@
 
 module.exports = {
   eyebrow: "Weekend reading since 2017",
-  title: "A weekend letter<br>about <em>what I&rsquo;m</em><br><em>learning.</em>",
+  title: "Things I find<br><em>fun and interesting</em><br>each week.",
 };

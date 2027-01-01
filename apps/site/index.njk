@@ -21,12 +21,12 @@ permalink: /
       <div class="home-hero-copy">
         <p class="eyebrow p-kicker">{{ homeHero.eyebrow }}</p>
         <h1 class="home-hero-title e-summary">{{ homeHero.title | safe }}</h1>
-        <p class="home-hero-tagline">I&rsquo;m Jamie. Every weekend I send a letter with the things I read and thought about during the week &mdash; technology, AI, the open web, photography, family, whatever caught my attention. It&rsquo;s not a product. It&rsquo;s a letter. I&rsquo;d love it if you read along.</p>
+        <p class="home-hero-tagline">I&rsquo;m Jamie. Every weekend I send an email with the links I found interesting that week and what I thought of them. Technology, AI, the open web, photography, family, whatever caught my attention. I’d love to have you along.</p>
         <div class="home-hero-subscribe">
           {% set subscribeId = "hero" %}
           {% include "partials/subscribe-form.njk" %}
         </div>
-        <p class="home-hero-proof">Free, every weekend &middot; No tracking, no ads &middot; Unsubscribe anytime</p>
+        <p class="home-hero-proof">Free, every weekend &middot; No ads &middot; Unsubscribe anytime</p>
       </div>
       <aside class="home-hero-side">
         {#- The newest issue as its card from cards.thingelstad.com, the same
@@ -92,19 +92,19 @@ permalink: /
     <div class="home-prop-grid">
       <div class="home-prop-main">
         <p class="eyebrow">What this is</p>
-        <h2>A letter, not a product. <em>Sharing what I&rsquo;m learning &mdash; nothing more.</em></h2>
-        <p>I&rsquo;m not chasing growth. I&rsquo;m not selling anything. The Weekly Thing is just a way to share what I read, what I&rsquo;m working on, and what I&rsquo;m puzzling over &mdash; with people who want to read along.</p>
-        <p>Range is the point. A single issue might cover agentic engineering, a cheeseburger review, an Ethereum deep dive, and family photos from Duluth. If something caught my attention, I&rsquo;ll tell you why. That&rsquo;s the whole pitch.</p>
+        <h2>Links I liked, <em>and why I liked them.</em></h2>
+        <p>I read a lot during the week. On the weekend I share the best of it, along with what I’m working on and what I’m still puzzling over. I’m not selling anything, and I’m not trying to make it huge.</p>
+        <p>One issue might have agentic engineering, a cheeseburger review, an Ethereum deep dive, and family photos from Duluth. People tell me they like the mix.</p>
       </div>
       <aside class="home-prop-card">
         <p class="eyebrow">A typical week</p>
         <ul class="home-prop-list">
           <li><span class="home-prop-tag">Currently</span> What I&rsquo;ve been up to</li>
           <li><span class="home-prop-tag">Notable</span> Stories with commentary</li>
-          <li><span class="home-prop-tag">Journal</span> Field notes, photos, small moments</li>
+          <li><span class="home-prop-tag">Journal</span> Posts from my blog</li>
           <li><span class="home-prop-tag">Briefly</span> Quick mentions</li>
-          <li><span class="home-prop-tag">Haiku</span> A small one to leave you with</li>
-          <li><span class="home-prop-tag">Echoes</span> From Thingy, threads back through the archive</li>
+          <li><span class="home-prop-tag">Haiku</span> One near the end</li>
+          <li><span class="home-prop-tag">Echoes</span> Thingy finds older issues that connect to this one</li>
         </ul>
       </aside>
     </div>
@@ -115,7 +115,7 @@ permalink: /
 <section class="home-readers">
   <div class="container-wide">
     <p class="eyebrow">From readers</p>
-    <h2 class="home-h2">It&rsquo;s the kind of letter you actually <em>read</em>.</h2>
+    <h2 class="home-h2">{{ survey.stats.readWholeIssue.value }}% of readers <em>read the whole thing</em>.</h2>
 
     <div class="home-readers-stats">
       <div><strong>{{ survey.stats.recommendationScore.value }}%</strong><span>{{ survey.stats.recommendationScore.label }}</span></div>
@@ -188,8 +188,8 @@ permalink: /
       <div>
         <p class="home-about-greeting">Hi, I&rsquo;m Jamie.</p>
         <h2 class="home-h2">Writing this from Minneapolis.</h2>
-        <p>I&rsquo;m a CTO by day at <a href="https://www.spscommerce.com">SPS Commerce</a>, but this letter isn&rsquo;t about my day job. It&rsquo;s about the rest of it &mdash; the reading, the tinkering, the workshop projects, the family hikes, and the Wikipedia rabbit holes I keep falling into.</p>
-        <p>I&rsquo;ve been writing the Weekly Thing every weekend since 2017. If any of that sounds like your kind of thing, I&rsquo;d love to have you along.</p>
+        <p>I&rsquo;m a CTO by day at <a href="https://www.spscommerce.com">SPS Commerce</a>, but the Weekly Thing isn’t really about my job. It’s the reading, the tinkering, the workshop projects, the family hikes, and the Wikipedia rabbit holes I keep falling into.</p>
+        <p>I&rsquo;ve been writing the Weekly Thing every weekend since 2017. If that sounds like fun, sign up!</p>
         <p><a href="/about/">More about me &rarr;</a></p>
       </div>
     </div>
@@ -201,7 +201,7 @@ permalink: /
 <section class="home-voice">
   <div class="container-wide">
     <p class="eyebrow">How it sounds</p>
-    <h2 class="home-h2">Pulled <em>verbatim</em> from real issues.</h2>
+    <h2 class="home-h2">A few bits <em>from real issues.</em></h2>
     <div class="home-voice-grid">
       {% for sample in voiceSamples %}
       <blockquote class="home-voice-card">
@@ -220,7 +220,7 @@ permalink: /
   <div class="container-wide">
     <p class="eyebrow">Supporting Membership</p>
     <h2 class="home-h2">Free for everyone. <em>Members fund a nonprofit.</em></h2>
-    <p>The Weekly Thing is free for everyone, always. Members contribute to a nonprofit selected each year &mdash; <strong>100% of fees are donated</strong>.</p>
+    <p>The newsletter is always free. If you become a member, <strong>100% of your fee is donated</strong> to a nonprofit I pick each year.</p>
     {% if support.current %}
     <p>This year, supporting <strong><a href="{{ support.current.url }}">{{ support.current.nonprofit }}</a></strong>.{% if stats.amount_raised > 0 %} ${{ stats.amount_raised | round }} raised so far.{% endif %}{% if stats.premium_subscriber_count > 0 %} {{ stats.premium_subscriber_count }} members.{% endif %}</p>
     {% endif %}
@@ -300,7 +300,7 @@ permalink: /
 <section class="home-cta">
   <div class="container-wide">
     <h2 class="home-cta-title" data-winter-break="Read along from {{ winterBreak.returns }}.">Read along this weekend.</h2>
-    <p>Free, every weekend. No tracking, no ads. Unsubscribe anytime.</p>
+    <p>Free, every weekend. No ads. Unsubscribe anytime.</p>
     <div class="home-cta-form">
       {% set subscribeId = "footer" %}
       {% include "partials/subscribe-form.njk" %}

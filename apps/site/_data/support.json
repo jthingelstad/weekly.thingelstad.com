@@ -5,7 +5,7 @@
     "nonprofit": "Signal",
     "short_name": "Signal",
     "url": "https://signal.org",
-    "description": "Signal is built and operated by the nonprofit Signal Technology Foundation. It offers end-to-end encrypted messaging and calling with no ads, no trackers, and no data collection. The app is free, the protocol is open source, and the organization is funded by donations, which keeps it independent and accountable to users instead of advertisers or acquirers.",
+    "description": "Signal is built and operated by the nonprofit Signal Technology Foundation. It offers end-to-end encrypted messaging and calling with no ads, no trackers, and no data collection. The app is free, the protocol is open source, and donations pay for it.",
     "why": {
       "quote": "I'm a Signal user, and I am really happy that we have a service like Signal. Privacy is so important to me and Signal is at the forefront creating software to make that a reality.",
       "source": "WT348",
@@ -55,7 +55,7 @@
       "id": "release-notes",
       "for": "everyone",
       "name": "Release Notes",
-      "line": "A journal that comes to you. Each morning an email arrives with today’s number as the subject, and your reply is the entry: a line or a page, photos, a voice memo. Any stretch of days can become a book to read or print.",
+      "line": "A journal by email. Each morning you get an email with today’s number as the subject. Reply to it and that’s your entry. Write a line or a page, or send photos or a voice memo. You can turn any stretch of days into a book to read or print.",
       "url": "https://notes.yourversionnumber.com/"
     },
     {

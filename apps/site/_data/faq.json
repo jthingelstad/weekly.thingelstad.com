@@ -5,11 +5,11 @@
       "entries": [
         {
           "question": "What is the Weekly Thing?",
-          "answer": "A weekly newsletter curated by [Jamie Thingelstad](/about/). Each issue is a collection of interesting links, commentary, and observations spanning technology, culture, the indie web, and whatever else catches Jamie's eye. It's one person's lens on what's interesting — not an algorithm, not a feed, just considered curation."
+          "answer": "It's an email newsletter I send every weekend. Each issue has the links I found interesting that week and what I thought of them. It's technology, culture, the indie web, and whatever else caught my eye. I'm [Jamie](/about/), and I pick every link myself."
         },
         {
           "question": "How much does it cost?",
-          "answer": "Nothing. The Weekly Thing is free and always will be. If you'd like to go further, [Supporting Members](/members/) contribute to a nonprofit selected each year — but subscribing is always free."
+          "answer": "Nothing. The Weekly Thing is free and always will be. If you want to do more, you can become a [Supporting Member](/members/). That money all goes to a nonprofit I pick each year."
         },
         {
           "question": "When does it come out?",
@@ -17,15 +17,15 @@
         },
         {
           "question": "Are there any scheduled breaks?",
-          "answer": "Yes — two each year, and they're intentional:\n\n- **Summer break** — July and August. No issues.\n- **Winter break** — roughly **December 15 through January 15**. No issues.\n\nOutside of those windows, expect an issue most Saturdays. If it's mid-July or late December and your inbox is quiet, that's why — the newsletter will be back."
+          "answer": "Yes, two a year. I take July and August off for summer, and about December 15 to January 15 for winter. The rest of the year, expect an issue most Saturdays. If it's the middle of July and your inbox is quiet, that's why. I'll be back!"
         },
         {
           "question": "How long has it been running?",
-          "answer": "Since May 2017 — over {{yearsActive}} years and {{issueCount}} issues."
+          "answer": "Since May 2017. That's over {{yearsActive}} years and {{issueCount}} issues."
         },
         {
           "question": "Who writes it?",
-          "answer": "Jamie, apart from two sections. There's no staff, no editor, no syndication deal. Jamie reads every link, writes every comment and sends every issue. Thingy, Jamie's agent sidekick, writes the Supporting Membership section and Echoes, and both carry his name."
+          "answer": "I do, apart from two sections. I read every link, write every comment and send every issue. Thingy, my agent sidekick, writes the Supporting Membership section and Echoes, and his name is on both."
         }
       ]
     },
@@ -34,15 +34,15 @@
       "entries": [
         {
           "question": "How do I subscribe?",
-          "answer": "Enter your email on the [homepage](/) or in any subscribe form on this site. You'll receive a confirmation email. That's it — no account needed."
+          "answer": "Enter your email on the [homepage](/) or in any subscribe form on this site. You'll get an email with a link to confirm. You don't need an account."
         },
         {
           "question": "How do I unsubscribe?",
-          "answer": "Every issue includes an unsubscribe link at the bottom. One click, no questions asked."
+          "answer": "There's an unsubscribe link at the bottom of every issue."
         },
         {
           "question": "Can I read it without subscribing?",
-          "answer": "Yes. The full [archive](/archive/) is public, and you can follow along via [RSS](/feed.xml) without ever giving up your email address."
+          "answer": "Yes. The full [archive](/archive/) is public, and there's an [RSS feed](/feed.xml) if you'd rather not give me your email."
         },
         {
           "question": "Can I read past issues?",
@@ -50,15 +50,15 @@
         },
         {
           "question": "How do I find a specific link or topic from a past issue?",
-          "answer": "Use the [search page](/search/) — it indexes the full text of every issue, including link titles, commentary, and Jamie's notes. Powered by Pagefind, it runs entirely in your browser."
+          "answer": "Use the [search page](/search/). It searches the full text of every issue, including link titles and my comments."
         },
         {
           "question": "Is there an RSS feed?",
-          "answer": "Yes. The main feed is at [/feed.xml](/feed.xml). Each individual issue also has a links feed, like `/archive/343/links.xml`, that lists every link featured in that issue — useful for automation."
+          "answer": "Yes. The main feed is at [/feed.xml](/feed.xml). Each individual issue also has a links feed, like `/archive/343/links.xml`, with every link from that issue. It's handy if you want to automate something."
         },
         {
           "question": "What email client renders it best?",
-          "answer": "The Weekly Thing is designed to look good in plain HTML email clients — Apple Mail, Gmail, Outlook, Fastmail, and reader apps like NetNewsWire via RSS all render it well. It is intentionally not dependent on tracking pixels or web fonts."
+          "answer": "It should look good in all of them. Apple Mail, Gmail, Outlook and Fastmail all show it well, and so do RSS readers like NetNewsWire."
         }
       ]
     },
@@ -67,19 +67,19 @@
       "entries": [
         {
           "question": "What kinds of things show up in the newsletter?",
-          "answer": "A typical issue blends:\n\n- **Technology & web** — interesting tools, platforms, standards, and ideas\n- **Indie web & open standards** — personal sites, RSS, ownership of identity and content\n- **Culture & ideas** — essays, talks, books, and the occasional rabbit hole\n- **Visual** — a photo, illustration, or thing-of-the-week\n- **Personal commentary** — short notes from Jamie on why a link mattered"
+          "answer": "Mostly links, with a few sentences from me on why I liked each one. A lot of them are about technology and the web: tools, standards, personal sites, RSS. Others are essays, talks and books. There's usually a photo, and posts from my blog that week."
         },
         {
           "question": "What's Thingy?",
-          "answer": "[Thingy](https://thingy.thingelstad.com/) is Jamie's sidekick, an AI agent Jamie built. He has read everything Jamie has published: The Weekly Thing newsletter, the thingelstad.com blog, Another Thing podcast transcripts, every project in Things I've Built, and a few reference documents. You don't pick a source; he decides where to look. Ask him to find themes, rediscover links you half-remember, compare sources, or trace what Jamie has written and talked about over time. He answers from the archive with citations, and says so when a question lives outside it."
+          "answer": "[Thingy](https://thingy.thingelstad.com/) is my sidekick, an AI agent I built. He has read the Weekly Thing, my blog, the transcripts of my Another Thing podcast, every project in Things I've Built, and a few reference documents. Ask him to find a link you half remember, or what I've said about something over the years. He links to where each answer came from, and he'll tell you when it isn't in there."
         },
         {
           "question": "Do issues have numbers?",
-          "answer": "Yes. Every issue is sequentially numbered from #1, published in May 2017, onward. URLs follow the pattern `/archive/{number}/` — for example, `/archive/343/` is issue 343. This makes individual issues easy to link to, cite, and reference."
+          "answer": "Yes, starting with #1 in May 2017. The number is in the address too, so `/archive/343/` is issue 343."
         },
         {
           "question": "Does the Weekly Thing follow a fixed format?",
-          "answer": "Roughly, yes — but Jamie reserves the right to break the mold. Some weeks are link-heavy, some lean into a single theme, and some include longer-form commentary. The goal is signal, not formula."
+          "answer": "Mostly. The sections stay about the same, but some weeks have a lot more links, some stick to one theme, and sometimes one link turns into a whole essay."
         }
       ]
     },
@@ -88,19 +88,19 @@
       "entries": [
         {
           "question": "What's a Supporting Member?",
-          "answer": "Supporting Members pay a small annual fee, and 100% of that money goes to a nonprofit selected each year. The newsletter itself remains completely free. Members also get a few thank-yous on top: Thingy answers them with Claude Opus, the strongest model, and double the daily allowance, and Release Notes, the journal that comes with every subscription, can add Claude's commentary to their books and marks each year they give with a badge. Learn more on the [members page](/members/#benefits)."
+          "answer": "Supporting Members pay a small fee each year, and 100% of it goes to a nonprofit I pick. The newsletter is still free for everyone. Members also get a few thank-yous. Thingy answers them with Claude Opus, the strongest model, and their daily allowance is doubled. Release Notes, the journal that comes with every subscription, can add Claude's commentary to their books. It also gives them a badge for each year they give. Learn more on the [members page](/members/#benefits)."
         },
         {
           "question": "How is the nonprofit chosen each year?",
-          "answer": "Jamie selects a nonprofit annually and announces it on the [members page](/members/). Past recipients are digital nonprofits that are doing good things."
+          "answer": "I pick one each year and announce it on the [members page](/members/). So far they have all been digital nonprofits that are doing good things."
         },
         {
           "question": "Are there ads or sponsorships?",
-          "answer": "No. The Weekly Thing has never run ads, sponsored links, or affiliate deals, and that's not changing. Links appear because they're interesting, full stop."
+          "answer": "No. I've never run ads, sponsored links, or affiliate deals, and I'm not going to. If a link is in there, it's because I thought it was interesting."
         },
         {
           "question": "Can a company pay to be featured?",
-          "answer": "No. There is no paid placement of any kind. If something appears in the newsletter, it's because Jamie found it independently and thought it was worth your time."
+          "answer": "No. Nobody can pay to be in it. If something is in the newsletter, it's because I thought it was worth sharing."
         }
       ]
     },
@@ -109,19 +109,19 @@
       "entries": [
         {
           "question": "Can I suggest a link?",
-          "answer": "Absolutely. Just reply to any issue — replies go directly to Jamie's inbox."
+          "answer": "Yes, please do! Reply to any issue and it comes right to me."
         },
         {
           "question": "Is there a community?",
-          "answer": "Not a formal one right now \u2014 the subreddit and Discord from earlier years have wound down. The best channel is the simplest: reply to any issue and it lands with Jamie directly. And for digging into the archive itself, [Thingy](https://thingy.thingelstad.com/) is always up for a conversation."
+          "answer": "Not right now. The subreddit, the Discord and the Weekly Thing Forum have all wound down. Reply to any issue and it comes to me. If you want to dig into the archive, [Thingy](https://thingy.thingelstad.com/) is always up for a conversation."
         },
         {
           "question": "Can I share or repost issues?",
-          "answer": "Yes. Content is published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — you can share, quote, and build on it as long as you provide attribution and share-alike. Linking back to the original issue URL is the easiest way to do this."
+          "answer": "Yes. Content is published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), so you can share it, quote it and build on it. Just credit me and use the same license for what you make. A link back to the issue is the easiest way to give credit."
         },
         {
           "question": "Can I get in touch with Jamie?",
-          "answer": "The simplest path is replying to any issue. You can also find Jamie at [thingelstad.com](https://www.thingelstad.com) and across the open web from there."
+          "answer": "Reply to any issue. You can also find me at [thingelstad.com](https://www.thingelstad.com)."
         }
       ]
     },
@@ -130,15 +130,15 @@
       "entries": [
         {
           "question": "What do you do with my email address?",
-          "answer": "It's used to deliver the newsletter. Nothing else — no resale, no sharing, no cross-promotion with other newsletters."
+          "answer": "I use it to send you the newsletter. I don't sell it, share it, or use it to promote other newsletters. Sometimes another project I build gives newsletter members something extra, especially Supporting Members. [Thingy](https://thingy.thingelstad.com/) and [Release Notes](https://notes.yourversionnumber.com/) do that now, and you sign in to them with the same address."
         },
         {
           "question": "Is there tracking in the emails?",
-          "answer": "Open-tracking and click-tracking are kept minimal and only used in aggregate to understand which issues land. There's no per-reader profiling, and you'll never receive automated re-engagement campaigns."
+          "answer": "As little as I can. I count how many times each issue is opened, because when people don't open a newsletter it gets harder to deliver to everyone. I never track which links you click in it. I don't build a profile of you, and you'll never get an automated \"we miss you\" email."
         },
         {
           "question": "Where is my email stored?",
-          "answer": "Subscriber lists are managed through [Buttondown](https://buttondown.com/), an independent newsletter platform. The custom site at weekly.thingelstad.com handles archives, search, and membership separately."
+          "answer": "In [Buttondown](https://buttondown.com/), an independent newsletter service I use to send the Weekly Thing."
         }
       ]
     },
@@ -147,19 +147,19 @@
       "entries": [
         {
           "question": "How is this site built?",
-          "answer": "The site is a custom static build using [Eleventy (11ty)](https://www.11ty.dev/) for the archive pages, with [Pagefind](https://pagefind.app/) for search and [Tinylytics](https://tinylytics.app/) for lightweight analytics. Issues are stored as individual markdown files, and WT Builder, Jamie's own authoring app, publishes each one. It's an indie-web project, owned end-to-end."
+          "answer": "It's a static site built with [Eleventy](https://www.11ty.dev/), with [Pagefind](https://pagefind.app/) for search and [Tinylytics](https://tinylytics.app/) for simple analytics. Each issue is a markdown file, and I publish it with WT Builder, an app I made for writing the newsletter."
         },
         {
           "question": "Why a custom site instead of using Buttondown's hosted archive?",
-          "answer": "Two reasons. First, ownership — running the archive on Jamie's own domain keeps the URLs, search, and reader experience under his control. Second, flexibility — features like Thingy, per-issue link feeds, and Pagefind search aren't possible on a hosted archive page."
+          "answer": "I like having the archive on my own domain, where I decide how the URLs and everything else work. I can also build things a hosted archive can't do, like Thingy, a links feed for each issue, and this search."
         },
         {
           "question": "Is the source code available?",
-          "answer": "Parts of the tooling and supporting projects are open. Watch [thingelstad.com](https://www.thingelstad.com) for posts about the build."
+          "answer": "Some of it is. I write about building it on [my blog](https://www.thingelstad.com)."
         },
         {
           "question": "Can I read every issue offline or archive my own copy?",
-          "answer": "Yes — the archive is plain HTML, the markdown files are stable, and the RSS feed can be ingested by any reader or archiving tool. Owning your inbox and your reading list is encouraged."
+          "answer": "Yes, please do! The archive is plain HTML, every issue is also a markdown file, and the RSS feed works in any reader or archiving tool."
         }
       ]
     }
