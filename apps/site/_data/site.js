@@ -21,7 +21,7 @@ function envValue(name) {
 
 module.exports = {
   title: 'Weekly Thing',
-  description: 'A weekly collection of interesting links, ideas, and observations from across the internet, curated by Jamie Thingelstad.',
+  description: 'Jamie Thingelstad\'s weekend newsletter, with the links he found interesting that week and what he thought of them.',
   url: 'https://weekly.thingelstad.com',
   thingyUrl: 'https://thingy.thingelstad.com',
   // His stills, from his home, following the newest model (docs/THINGY.md).
